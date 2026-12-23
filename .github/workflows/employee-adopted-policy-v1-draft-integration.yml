@@ -1,0 +1,208 @@
+name: Employee adopted policy v1 main-target draft native integration
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - review/employee-adopted-policy-v1/**
+      - .github/workflows/employee-adopted-policy-v1-draft-integration.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: employee-adopted-policy-v1-draft-integration
+  cancel-in-progress: false
+jobs:
+  integrated-current-focused-review-only:
+    if: github.event.pull_request.head.ref == 'codex/employee-net11-adopted-policy-main-draft-20261223'
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [pagination, metadata, address, signature]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    env:
+      MalievWorkspaceRoot: ${{ github.workspace }}/review/candidate-dependencies
+      MSBUILDDISABLENODEREUSE: '1'
+      DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER: '1'
+      GOTOOLCHAIN: go1.26.8
+      PYTHONDONTWRITEBYTECODE: '1'
+      LANE: ${{ matrix.lane }}
+      INTEGRATED_HEAD: ${{ github.event.pull_request.head.sha }}
+      INTEGRATED_ROOT: ${{ github.workspace }}/review/employee-net11-candidate-v4
+      REVIEWED_POLICY_ROOT: ${{ github.workspace }}/review/employee-reviewed-packet-v1
+    steps:
+      - name: Check out exact integrated main-target PR head and all repository refs
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          path: review/employee-net11-candidate-v4
+          persist-credentials: false
+      - name: Check out independent exact reviewed policy packet
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: fbf4f6872c7a80159b3c8ab075eba1d2a3e7506e
+          path: review/employee-reviewed-packet-v1
+          persist-credentials: false
+      - name: Check out pristine historical full-ref scanner source (no root exception policy)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: c0b3ae0a8eb91cdfa35173934cd26b18f6c22420
+          fetch-depth: 0
+          path: review/employee-v4-history-scan
+          persist-credentials: false
+      - name: Check out exact current Defaults
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: MALIEV-Co-Ltd/Legacy.Maliev.ServiceDefaults
+          ref: f938b4b6cb9976ea94fb190f753f77dc84948b56
+          path: review/candidate-dependencies/Legacy.Maliev.ServiceDefaults
+          persist-credentials: false
+      - name: Check out exact current Contracts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: MALIEV-Co-Ltd/Legacy.Maliev.CompatibilityContracts
+          ref: fe17b8cea8ace3eef5434f8b29c9038f5c975613
+          path: review/candidate-dependencies/Legacy.Maliev.CompatibilityContracts
+          persist-credentials: false
+      - name: Verify exact v4 admission and original historical lane controls
+        working-directory: review
+        run: |
+          mkdir -p runner-fresh-v4
+          python3 -B employee-net11-candidate-v4/review/employee-adopted-policy-v1/qualify_integrated_native_v1.py controls "$LANE" employee-net11-candidate-v4 | tee runner-fresh-v4/historical-controls.json
+          printf '%s\n' '{"sdk":{"version":"11.0.100","rollForward":"disable","allowPrerelease":false}}' > global.json
+      - name: Exercise strict source and native stage refusal controls
+        working-directory: review/employee-net11-candidate-v4/review/employee-adopted-policy-v1
+        run: python3 -B -m unittest -v test_integrated_policy_v1
+      - name: Original all-ref secret scan with only approved exact exception list
+        working-directory: review/employee-v4-history-scan
+        run: |
+          go install github.com/zricethezav/gitleaks/v8@6eaad039603a4de39fddd1cf5f727391efe9974e
+          scanner="$(go env GOPATH)/bin/gitleaks"
+          temp="$(mktemp -d "$RUNNER_TEMP/employee-v4-scan.XXXXXX")"
+          trap 'rm -rf "$temp"' EXIT
+          : > "$temp/empty.gitleaksignore"
+          ignore="$PWD/../employee-net11-candidate-v4/.gitleaksignore"
+          test "$(sha256sum "$ignore" | cut -d' ' -f1)" = e7ad5ff7ae0684ea7d1c13b55b423b49b4377c8f32adefe35bf03e565f34cdeb
+          test ! -e .gitleaksignore
+          set +e
+          "$scanner" git . --redact=100 --gitleaks-ignore-path "$temp/empty.gitleaksignore" --report-format json --report-path "$temp/before.json" --exit-code 1 > "$temp/before.log" 2>&1
+          rc=$?
+          set -e
+          test "$rc" = 1
+          REPORT="$temp/before.json" APPROVED_FILE="$ignore" python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          approved=Path(os.environ['APPROVED_FILE']).read_text().splitlines()
+          observed=[row['Fingerprint'] for row in json.loads(Path(os.environ['REPORT']).read_bytes())]
+          assert len(approved)==len(set(approved))==len(observed)==len(set(observed))==13 and set(observed)==set(approved), 'Unexpected historical finding: refuse'
+          PY
+          "$scanner" git . --redact=100 --gitleaks-ignore-path "$ignore" --report-format json --report-path "$temp/after.json" --exit-code 1
+          REPORT="$temp/after.json" python3 -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ['REPORT'])
+          assert not p.exists() or json.loads(p.read_bytes())==[]
+          PY
+          mkdir "$temp/materialized"
+          git -C ../employee-net11-candidate-v4 archive HEAD | tar -x -C "$temp/materialized"
+          "$scanner" dir "$temp/materialized" --redact=100 --gitleaks-ignore-path "$temp/empty.gitleaksignore" --exit-code 1
+          printf '%s\n' '{"scope":"full-all-ref-exact-approved-fingerprint-set-and-unexcepted-materialized-scan","beforeFindingCount":13,"afterFindingCount":0,"ownerApprovedExactCount":13,"originalFocusedGateSatisfied":false}' > ../runner-fresh-v4/secret-scan-scope.json
+      - name: Set up exact current .NET SDK
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
+        with:
+          dotnet-version: 11.0.100
+      - name: Verify source, process census, physical memory and SDK
+        working-directory: review/employee-net11-candidate-v4
+        run: |
+          python3 -B review/employee-adopted-policy-v1/qualify_integrated_native_v1.py guard "$LANE" . ../candidate-dependencies ../runner-fresh-v4 pre-sdk | tee ../runner-fresh-v4/pre-sdk-guard.jsonl
+          dotnet --version | tee ../runner-fresh-v4/sdk-version.txt
+          test "$(cat ../runner-fresh-v4/sdk-version.txt)" = '11.0.100'
+      - name: Restore exact candidate
+        working-directory: review/employee-net11-candidate-v4
+        timeout-minutes: 4
+        run: |
+          export GITHUB_ACTIONS=false
+          python3 -B review/employee-adopted-policy-v1/qualify_integrated_native_v1.py guard "$LANE" . ../candidate-dependencies ../runner-fresh-v4 restore | tee ../runner-fresh-v4/restore-guard.jsonl
+          timeout --signal=TERM --kill-after=15s 180s dotnet restore Legacy.Maliev.EmployeeService.slnx -p:UseLocalMalievDependencies=true -nodeReuse:false
+      - name: Strict current release build
+        working-directory: review/employee-net11-candidate-v4
+        timeout-minutes: 6
+        run: |
+          export GITHUB_ACTIONS=false
+          python3 -B review/employee-adopted-policy-v1/qualify_integrated_native_v1.py guard "$LANE" . ../candidate-dependencies ../runner-fresh-v4 build | tee ../runner-fresh-v4/build-guard.jsonl
+          timeout --signal=TERM --kill-after=15s 300s dotnet build Legacy.Maliev.EmployeeService.slnx -p:UseLocalMalievDependencies=true -c Release --no-restore --warnaserror -nodeReuse:false -p:UseSharedCompilation=false | tee ../runner-fresh-v4/build.log
+      - name: Audit all current direct and transitive packages
+        working-directory: review/employee-net11-candidate-v4
+        timeout-minutes: 3
+        run: |
+          export GITHUB_ACTIONS=false
+          python3 -B review/employee-adopted-policy-v1/qualify_integrated_native_v1.py guard "$LANE" . ../candidate-dependencies ../runner-fresh-v4 audit | tee ../runner-fresh-v4/audit-guard.jsonl
+          timeout --signal=TERM --kill-after=15s 120s dotnet list Legacy.Maliev.EmployeeService.slnx package --vulnerable --include-transitive --no-restore | tee ../runner-fresh-v4/audit.log
+          test "$(grep -c 'has no vulnerable packages given the current sources' ../runner-fresh-v4/audit.log)" = 5
+      - name: Run exact current native named focused roster
+        working-directory: review/employee-net11-candidate-v4
+        timeout-minutes: 11
+        run: |
+          export GITHUB_ACTIONS=false
+          wrapper=review/employee-adopted-policy-v1/qualify_integrated_native_v1.py
+          for phase in $(python3 -B "$wrapper" phases "$LANE"); do
+            python3 -B "$wrapper" guard "$LANE" . ../candidate-dependencies ../runner-fresh-v4 "test-$phase" | tee "../runner-fresh-v4/test-$phase-guard.jsonl"
+            filter=$(python3 -B "$wrapper" filter "$LANE" "$phase")
+            test -n "$filter"
+            timeout --signal=TERM --kill-after=15s 600s dotnet test Legacy.Maliev.EmployeeService.Tests/Legacy.Maliev.EmployeeService.Tests.csproj -p:UseLocalMalievDependencies=true -c Release --no-build --no-restore -nodeReuse:false --filter "$filter" --logger "trx;LogFileName=$phase.trx" --results-directory "${{ github.workspace }}/review/runner-fresh-v4/$phase"
+          done
+      - name: Fresh final source, dependency and settled native census
+        if: always()
+        working-directory: review/employee-net11-candidate-v4
+        run: |
+          sleep 5
+          python3 -B review/employee-adopted-policy-v1/qualify_integrated_native_v1.py guard "$LANE" . ../candidate-dependencies ../runner-fresh-v4 final | tee ../runner-fresh-v4/final-guard.jsonl
+      - name: Replay unchanged exact raw TRX identities and verify checks
+        working-directory: review/employee-net11-candidate-v4
+        run: python3 -B review/employee-adopted-policy-v1/qualify_integrated_native_v1.py verify "$LANE" . ../candidate-dependencies ../runner-fresh-v4
+      - name: Preserve exact supplemental fresh native evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: employee-adopted-v1-integrated-${{ matrix.lane }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: review/runner-fresh-v4
+          if-no-files-found: warn
+          retention-days: 7
+
+  adopted-policy-evidence-replay-review-only:
+    if: github.event.pull_request.head.ref == 'codex/employee-net11-adopted-policy-main-draft-20261223'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out exact integrated draft source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Check out exact original v4 application source for policy replay
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: a3e1f2f25e04a642784bc8d914aea3cd680fbfda
+          path: review/employee-net11-candidate-v4
+          persist-credentials: false
+      - name: Check out exact old historical source for policy replay
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: c0b3ae0a8eb91cdfa35173934cd26b18f6c22420
+          path: review/employee-net10-predecessor-v1
+          persist-credentials: false
+      - name: Replay adopted exact draft policy evidence without any grant
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: review/employee-net11-successor-v3-0934
+        run: |
+          set -euo pipefail
+          ulimit -v 524288
+          ulimit -t 180
+          python3 -B -m unittest -v test_employee_admission_policy_v1_draft
+          python3 -B verify_employee_admission_policy_v1_draft.py ../employee-net11-candidate-v4 ../employee-net10-predecessor-v1
