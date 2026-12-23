@@ -38,6 +38,13 @@ jobs:
           fetch-depth: 0
           path: review/employee-net11-candidate-v4
           persist-credentials: false
+      - name: Check out pristine historical full-ref scanner source (no root exception policy)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: c0b3ae0a8eb91cdfa35173934cd26b18f6c22420
+          fetch-depth: 0
+          path: review/employee-v4-history-scan
+          persist-credentials: false
       - name: Check out exact current Defaults
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -71,8 +78,9 @@ jobs:
           : > "$temp/empty.gitleaksignore"
           ignore="$PWD/.gitleaksignore"
           test "$(sha256sum "$ignore" | cut -d' ' -f1)" = e7ad5ff7ae0684ea7d1c13b55b423b49b4377c8f32adefe35bf03e565f34cdeb
+          test ! -e ../employee-v4-history-scan/.gitleaksignore
           set +e
-          "$scanner" git . --redact=100 --gitleaks-ignore-path "$temp/empty.gitleaksignore" --report-format json --report-path "$temp/before.json" --exit-code 1 > "$temp/before.log" 2>&1
+          "$scanner" git ../employee-v4-history-scan --redact=100 --gitleaks-ignore-path "$temp/empty.gitleaksignore" --report-format json --report-path "$temp/before.json" --exit-code 1 > "$temp/before.log" 2>&1
           rc=$?
           set -e
           test "$rc" = 1
@@ -83,7 +91,7 @@ jobs:
           observed=[row['Fingerprint'] for row in json.loads(Path(os.environ['REPORT']).read_bytes())]
           assert len(approved)==len(set(approved))==len(observed)==len(set(observed))==13 and set(observed)==set(approved), 'Unexpected historical finding: refuse'
           PY
-          "$scanner" git . --redact=100 --gitleaks-ignore-path "$ignore" --report-format json --report-path "$temp/after.json" --exit-code 1
+          "$scanner" git ../employee-v4-history-scan --redact=100 --gitleaks-ignore-path "$ignore" --report-format json --report-path "$temp/after.json" --exit-code 1
           REPORT="$temp/after.json" python3 -B - <<'PY'
           import json,os
           from pathlib import Path
