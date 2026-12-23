@@ -1,5 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
+using System.Net.Sockets;
+using System.Text;
 using System.Text.Json;
 using Legacy.Maliev.EmployeeService.Domain;
 using Microsoft.EntityFrameworkCore;
@@ -155,12 +157,44 @@ public sealed class EmployeeSignaturePersistenceHttpTests(EmployeeRouteAcceptanc
         fixture.IamTransportEvidence.AssertHealthy();
     }
 
+    /// <summary>Checks the literal terminal query bytes through real Kestrel, without HttpClient URI canonicalization.</summary>
+    /// <returns>A task that completes after the raw authorized POST and exact database persistence check.</returns>
+    [Fact]
+    public async Task TerminalEncodedObjectNamePadding_RawKestrelRequestPreservesExactStoredIdentity()
+    {
+        await SeedAsync(false);
+        using var factory = fixture.NewFactory(withIam: true);
+        factory.UseKestrel(0);
+        using var signed = fixture.Client("legacy-employee.signatures.write", "/employees/17", factory: factory);
+        var endpoint = signed.BaseAddress!;
+        var authorization = signed.DefaultRequestHeaders.Authorization!;
+        const string objectName = "  signatures/ลายเซ็น +%?.png  ";
+        var target = $"/employees/17/signatures?bucket=synthetic-private&objectName={Uri.EscapeDataString(objectName)}";
+        Assert.EndsWith("%20%20", target, StringComparison.Ordinal);
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(20));
+        using var socket = new TcpClient();
+        await socket.ConnectAsync(endpoint.Host, endpoint.Port, timeout.Token);
+        await using var stream = socket.GetStream();
+        var http = $"POST {target} HTTP/1.1\r\nHost: {endpoint.Authority}\r\nAuthorization: {authorization}\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
+        await stream.WriteAsync(Encoding.ASCII.GetBytes(http), timeout.Token);
+        using var reader = new StreamReader(stream, Encoding.ASCII);
+        var status = await reader.ReadLineAsync(timeout.Token);
+        Assert.NotNull(status);
+        Assert.StartsWith("HTTP/1.1 201 ", status, StringComparison.Ordinal);
+        await using var db = fixture.CreateContext();
+        var saved = await db.SignatureImageFiles.AsNoTracking().SingleAsync(row => row.EmployeeId == 17);
+        Assert.Equal("synthetic-private", saved.Bucket);
+        Assert.Equal(objectName, saved.ObjectName);
+        fixture.IamTransportEvidence.AssertHealthy();
+    }
+
     private HttpClient Writer(bool update) => fixture.Client("legacy-employee.signatures.write",
         update ? "/employees/17/signature" : "/employees/17");
 
     private static Task<HttpResponseMessage> SendAsync(HttpClient client, bool update, string bucket, string objectName) => update
         ? client.PutAsJsonAsync("/employees/signatures/17", new { Bucket = bucket, ObjectName = objectName, EmployeeId = 17 })
-        : client.PostAsync($"/employees/17/signatures?bucket={Uri.EscapeDataString(bucket)}&objectName={Uri.EscapeDataString(objectName)}", null);
+        // TestServer canonicalizes the URI; keep encoded terminal whitespace before an ignored parameter.
+        : client.PostAsync($"/employees/17/signatures?bucket={Uri.EscapeDataString(bucket)}&objectName={Uri.EscapeDataString(objectName)}&_fixture=1", null);
 
     private async Task SeedAsync(bool signature)
     {
