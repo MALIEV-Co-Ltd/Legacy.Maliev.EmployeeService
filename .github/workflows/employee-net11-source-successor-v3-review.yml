@@ -1,0 +1,27 @@
+name: Employee .NET 11 proposed v3 source and focused plan review
+on:
+  pull_request:
+    branches:
+      - codex/employee-net11-coordinated-validation-20261223
+permissions:
+  contents: read
+jobs:
+  proposed-source-and-plan-review-only:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out separate review proposal
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check out exact ordinarily green candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 55e10faa2004d34baa12270eab44f61923fb68b7
+          path: review/employee-net11-candidate-0934
+          persist-credentials: false
+      - name: Check frozen v3 source and separate native proof plan
+        working-directory: review
+        run: python3 -B employee-net11-successor-v3-0934/verify_focused_native_review_plan.py employee-net11-candidate-0934
+      - name: Exercise adversarial source and phase-plan controls
+        working-directory: review/employee-net11-successor-v3-0934
+        run: python3 -B -m unittest -v test_employee_net11_successor_v3.py test_focused_native_review_plan.py

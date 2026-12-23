@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "authority": "review-only-no-native",
+  "grants": {"executionGranted": false, "runtimeQualified": false, "sdkGranted": false},
+  "currentCandidate": "55e10faa2004d34baa12270eab44f61923fb68b7",
+  "historicalProofHead": "44bd728a5138497f1072c2d761e32482a28509f1",
+  "toolchains": {
+    "historical": {
+      "sdk": "10.0.403",
+      "tfm": "net10.0",
+      "dependencyRoot": "historical-dependencies",
+      "serviceDefaults": "c40a7f82cea347b949444dcd7fb730f2b8dc3c0e",
+      "compatibilityContracts": "78e48ffc4ee000df0510cba5e7c7a3c4c4d539d7"
+    },
+    "candidate": {
+      "sdk": "11.0.100",
+      "tfm": "net11.0",
+      "dependencyRoot": "candidate-dependencies",
+      "serviceDefaults": "f938b4b6cb9976ea94fb190f753f77dc84948b56",
+      "compatibilityContracts": "fe17b8cea8ace3eef5434f8b29c9038f5c975613"
+    }
+  },
+  "ordinaryCurrentEvidence": {
+    "run": 51229690809, "job": 158239674692, "passed": 2419, "failed": 0, "skipped": 0,
+    "coverageReportSha256": "3b68c818fb01b87190b9e8bdc8043184ee429aee2b1409eaaa01fcc80b996211",
+    "vulnerabilityAudit": "all five projects clean",
+    "focusedAccepted": false
+  },
+  "lanes": [
+    {
+      "lane": "pagination",
+      "historicalRun": 40392628286,
+      "historicalJob": 121817293528,
+      "baseline": null,
+      "historicalPhases": [
+        {"phase": "candidate", "passed": 49, "failed": 0, "trx": "874d9e4e94474fc94494e2da8c2b8e80dacb3aace4a159cbc9df8f9e7e0dd8e2"}
+      ],
+      "proposedNativePhases": [{"phase": "candidate", "toolchain": "candidate", "expectedPassed": 49, "expectedClassifiedFailures": 0, "actualResult": null}]
+    },
+    {
+      "lane": "metadata",
+      "historicalRun": 40392628352,
+      "historicalJob": 121817292209,
+      "baseline": "972cc8f9a8e0cd8da69642f8423c14443f4236f7",
+      "historicalPhases": [
+        {"phase": "baseline", "passed": 88, "failed": 88, "trx": "605be8d6f93e6271446ecbe86291ef947eb7c8f2ac2021f0cb3db91d41ebb5f0"},
+        {"phase": "reader", "passed": 119, "failed": 0, "trx": "9f428a22eaad06e9c5515ad1db5f9f1be5d721cd6372d9121630e9e25980b5ea"},
+        {"phase": "candidate", "passed": 442, "failed": 0, "trx": "4785032f44c7af21c8c232f5b075fedca3a6d41452943bcdedef0312c2009173"}
+      ],
+      "proposedNativePhases": [
+        {"phase": "baseline", "toolchain": "historical", "expectedPassed": 88, "expectedClassifiedFailures": 88, "actualResult": null},
+        {"phase": "reader", "toolchain": "candidate", "expectedPassed": 119, "expectedClassifiedFailures": 0, "actualResult": null},
+        {"phase": "candidate", "toolchain": "candidate", "expectedPassed": 442, "expectedClassifiedFailures": 0, "actualResult": null}
+      ]
+    },
+    {
+      "lane": "address",
+      "historicalRun": 40392628360,
+      "historicalJob": 121817292469,
+      "baseline": "b34700f3d65b5055bc9991a1fd6656b5e3259e87",
+      "historicalPhases": [
+        {"phase": "characterizer", "passed": 347, "failed": 0, "trx": "4fa0aa75a4f370803bfdfd3e995042420f51934f8caf133a672c9b7c1ca1745a"},
+        {"phase": "baseline", "passed": 65, "failed": 53, "trx": "85473d0f0ba2400005826f49fbbc5b0bbc22eb012da66d1df9bce231899ecc9f"},
+        {"phase": "candidate", "passed": 614, "failed": 0, "trx": "5a56fa91f9bd9bced211a5f842a366af5dccea09d0aa1249c09c1432f40a3cbb"}
+      ],
+      "proposedNativePhases": [
+        {"phase": "characterizer", "toolchain": "historical", "expectedPassed": 347, "expectedClassifiedFailures": 0, "actualResult": null},
+        {"phase": "baseline", "toolchain": "historical", "expectedPassed": 65, "expectedClassifiedFailures": 53, "actualResult": null},
+        {"phase": "candidate", "toolchain": "candidate", "expectedPassed": 614, "expectedClassifiedFailures": 0, "actualResult": null}
+      ]
+    },
+    {
+      "lane": "signature",
+      "historicalRun": 40392628360,
+      "historicalJob": 121817292938,
+      "baseline": "a8728b1e7d020695680a23f93438f3cf6b9790e9",
+      "historicalPhases": [
+        {"phase": "characterizer", "passed": 269, "failed": 0, "trx": "9b86e80a40dffeec03803bbf93f08234ba85f68211027ea51c45dd1f04622d6e"},
+        {"phase": "baseline", "passed": 65, "failed": 53, "trx": "d408275fc7e55777949814ba967126f1f14bdc79a79e7e6a523ff987ecb5d99f"},
+        {"phase": "candidate", "passed": 481, "failed": 0, "trx": "b5cb1cb984ce5ee286f5d098b08d57d1f26b7f8ab33942fe10a3145d3b287c6b"}
+      ],
+      "proposedNativePhases": [
+        {"phase": "characterizer", "toolchain": "historical", "expectedPassed": 269, "expectedClassifiedFailures": 0, "actualResult": null},
+        {"phase": "baseline", "toolchain": "historical", "expectedPassed": 65, "expectedClassifiedFailures": 53, "actualResult": null},
+        {"phase": "candidate", "toolchain": "candidate", "expectedPassed": 481, "expectedClassifiedFailures": 0, "actualResult": null}
+      ]
+    }
+  ],
+  "mandatoryControls": {
+    "exactSourceSuccessorReview": true,
+    "separateIsolatedSdkAndDependencyRoots": true,
+    "zeroWarningsOrErrors": true,
+    "vulnerabilityAudit": true,
+    "gitleaks": true,
+    "physicalMemFreeKiBMinimum": 4194304,
+    "authoritativeNativeProcessCensusBeforeEveryPhase": true,
+    "unknownProcessRefusesAdmission": true,
+    "preserveExactTrxJoinsAndClassifiedRedBaseline": true,
+    "freshFinalSourceRecheckAndSettledProcessCensus": true,
+    "historicalReceiptsNeverCurrentEvidence": true,
+    "noOwnerOrRuntimeGrants": true
+  },
+  "blockedUntil": "Independent source successor review, exact historical baseline security servicing if required, and separately authorized focused native workflow integration; do not weaken warning/vulnerability/authority checks."
+}
