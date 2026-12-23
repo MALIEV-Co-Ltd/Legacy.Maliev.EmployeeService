@@ -1,0 +1,7 @@
+# Proposed main-target Employee v4 admission boundary
+
+Review-only, no owner approval or authority asserted. Target source candidate is #113 (225 exact paths). The old immutable v3 and original historical proof contracts remain untouched and fail closed. The fresh v4 native PR is a separate supplemental runner, not a replacement required check.
+
+The actual admission policy must be separately versioned, immutable and explicitly owner-approved after independent technical review. It must bind: exact complete source manifests and predecessor archives; exact candidate and historical dependency identities and separate SDKs; precise scanner exceptions; all original phase/selection/identity/negative and process controls; fresh run/job/attempt/workflow IDs, exact artifact and raw TRX identities and custody; no historical receipts relabelled as fresh. Named original raw parsers must replay all current rosters and classified red historical routes. Any new input, missing receipt, changed policy, missing approval or unknown process refuses. No self-grant or implicit grant by green evidence.
+
+Do not merge #113 while old original focused gates still refuse. Do not mark supplemental CI as required check success. Approval must reference an exact reviewed policy digest, unchanged original historical gate pins and candidate identity; no broad blanket approval, no fake human reviewer. The future main-target integration must receive a separate explicit owner-approved policy, then run fresh original-contract acceptance before main merge. Deployment remains prohibited.
