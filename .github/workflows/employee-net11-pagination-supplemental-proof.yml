@@ -1,0 +1,118 @@
+name: Employee .NET 11 supplemental current pagination proof
+on:
+  pull_request:
+    branches:
+      - codex/employee-net11-source-successor-v3-review-20261223
+permissions:
+  contents: read
+concurrency:
+  group: employee-net11-supplemental-pagination-55e10fa
+  cancel-in-progress: false
+jobs:
+  current-pagination49-review-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    env:
+      MalievWorkspaceRoot: ${{ github.workspace }}/review/candidate-dependencies
+      MSBUILDDISABLENODEREUSE: '1'
+      DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER: '1'
+      GOTOOLCHAIN: go1.26.8
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out supplemental review code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check out exact ordinarily green EmployeeService candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 55e10faa2004d34baa12270eab44f61923fb68b7
+          path: review/employee-net11-candidate-0934
+          persist-credentials: false
+      - name: Check out exact current Defaults
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: MALIEV-Co-Ltd/Legacy.Maliev.ServiceDefaults
+          ref: f938b4b6cb9976ea94fb190f753f77dc84948b56
+          path: review/candidate-dependencies/Legacy.Maliev.ServiceDefaults
+          persist-credentials: false
+      - name: Check out exact current Contracts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: MALIEV-Co-Ltd/Legacy.Maliev.CompatibilityContracts
+          ref: fe17b8cea8ace3eef5434f8b29c9038f5c975613
+          path: review/candidate-dependencies/Legacy.Maliev.CompatibilityContracts
+          persist-credentials: false
+      - name: Check exact current v3 source and independent historical receipts
+        working-directory: review/employee-net11-successor-v3-0934
+        run: python3 -B -m unittest -v test_employee_net11_successor_v3.py test_focused_native_review_plan.py test_qualify_pagination_candidate.py
+      - name: Re-run original historical 52 parser and census controls unchanged
+        working-directory: review
+        run: |
+          mkdir -p runner-pagination
+          python3 -B employee-net11-successor-v3-0934/qualify_pagination_candidate.py controls employee-net11-candidate-0934 | tee runner-pagination/historical-controls.json
+          printf '%s\n' '{"sdk":{"version":"11.0.100","rollForward":"disable","allowPrerelease":false}}' > global.json
+      - name: Set up exact current .NET SDK
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
+        with:
+          dotnet-version: 11.0.100
+      - name: Secret scan exact candidate without credentials
+        working-directory: review/employee-net11-candidate-0934
+        run: |
+          go install github.com/zricethezav/gitleaks/v8@6eaad039603a4de39fddd1cf5f727391efe9974e
+          "$(go env GOPATH)/bin/gitleaks" git --redact --exit-code 1
+      - name: Check source, memory, process census and actual candidate SDK
+        working-directory: review/employee-net11-candidate-0934
+        run: |
+          python3 -B ../employee-net11-successor-v3-0934/qualify_pagination_candidate.py guard . ../candidate-dependencies ../runner-pagination pre-sdk | tee ../runner-pagination/sdk-guard.jsonl
+          dotnet --version | tee ../runner-pagination/sdk-version.txt
+          test "$(cat ../runner-pagination/sdk-version.txt)" = '11.0.100'
+      - name: Restore exact current candidate
+        working-directory: review/employee-net11-candidate-0934
+        timeout-minutes: 4
+        run: |
+          export GITHUB_ACTIONS=false
+          python3 -B ../employee-net11-successor-v3-0934/qualify_pagination_candidate.py guard . ../candidate-dependencies ../runner-pagination restore | tee ../runner-pagination/restore-guard.jsonl
+          timeout --signal=TERM --kill-after=15s 180s dotnet restore Legacy.Maliev.EmployeeService.slnx -p:UseLocalMalievDependencies=true -nodeReuse:false
+      - name: Build exact current Release with zero warnings and errors
+        working-directory: review/employee-net11-candidate-0934
+        timeout-minutes: 6
+        run: |
+          export GITHUB_ACTIONS=false
+          python3 -B ../employee-net11-successor-v3-0934/qualify_pagination_candidate.py guard . ../candidate-dependencies ../runner-pagination build | tee ../runner-pagination/build-guard.jsonl
+          timeout --signal=TERM --kill-after=15s 300s dotnet build Legacy.Maliev.EmployeeService.slnx -p:UseLocalMalievDependencies=true -c Release --no-restore --warnaserror -nodeReuse:false -p:UseSharedCompilation=false | tee ../runner-pagination/build.log
+      - name: Audit exact current direct and transitive packages
+        working-directory: review/employee-net11-candidate-0934
+        timeout-minutes: 3
+        run: |
+          export GITHUB_ACTIONS=false
+          python3 -B ../employee-net11-successor-v3-0934/qualify_pagination_candidate.py guard . ../candidate-dependencies ../runner-pagination audit | tee ../runner-pagination/audit-guard.jsonl
+          timeout --signal=TERM --kill-after=15s 120s dotnet list Legacy.Maliev.EmployeeService.slnx package --vulnerable --include-transitive --no-restore | tee ../runner-pagination/audit.log
+          test "$(grep -c 'has no vulnerable packages given the current sources' ../runner-pagination/audit.log)" = 5
+      - name: Execute current native 49-case focused pagination roster
+        working-directory: review/employee-net11-candidate-0934
+        timeout-minutes: 11
+        run: |
+          export GITHUB_ACTIONS=false
+          python3 -B ../employee-net11-successor-v3-0934/qualify_pagination_candidate.py guard . ../candidate-dependencies ../runner-pagination test | tee ../runner-pagination/test-guard.jsonl
+          timeout --signal=TERM --kill-after=15s 600s dotnet test Legacy.Maliev.EmployeeService.Tests/Legacy.Maliev.EmployeeService.Tests.csproj -p:UseLocalMalievDependencies=true -c Release --no-build --no-restore -nodeReuse:false --filter "FullyQualifiedName~EmployeeDirectoryParityHttpTests|FullyQualifiedName~Application.EmployeeApplicationServiceTests|FullyQualifiedName~EmployeeDefaultPageHttpTests|FullyQualifiedName~EmployeeDocumentationAcceptanceTests.Documentation_ExplainsExistingDirectoryDefaultsAndQueryNames" --logger trx --results-directory "${{ github.workspace }}/review/runner-pagination"
+      - name: Always recheck exact current source and final settled native census
+        if: always()
+        working-directory: review/employee-net11-candidate-0934
+        run: |
+          sleep 5
+          python3 -B ../employee-net11-successor-v3-0934/qualify_pagination_candidate.py guard . ../candidate-dependencies ../runner-pagination final | tee ../runner-pagination/final-guard.jsonl
+      - name: Verify original exact 49 TRX identities, raw joins and strict build
+        working-directory: review/employee-net11-candidate-0934
+        run: python3 -B ../employee-net11-successor-v3-0934/qualify_pagination_candidate.py result . ../candidate-dependencies ../runner-pagination
+      - name: Preserve supplemental native evidence only
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: employee-net11-supplemental-pagination-${{ github.run_id }}-${{ github.run_attempt }}
+          path: review/runner-pagination
+          if-no-files-found: warn
+          retention-days: 7
