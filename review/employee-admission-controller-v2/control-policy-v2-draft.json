@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "state": "review-only-not-activated",
+  "repository": "MALIEV-Co-Ltd/Legacy.Maliev.EmployeeService",
+  "candidateHead": "58d817aa6c0ab56ca97e17f50c7246281fdb8f8b",
+  "candidateTree": "045c6e9cfd3ebb23a98368bccc9bd93402623c9d",
+  "candidateApplicationRows": 225,
+  "candidateIntegratedRows": 268,
+  "adoptedPolicySha256": "3b95367e168c681d8aa1f5a9a42ce0df057c96d963cbdcd67eff448154f3a3e2",
+  "integratedManifestSha256": "f6fe8e1b6e54baa256a75212ce8510e1e17850daf658417a35911c8ea9fbc0aa",
+  "currentNativeRun": {"role":"integrated-current","id":51270230442,"workflowId":465037752,"name":"Employee adopted policy v1 main-target draft native integration","head":"58d817aa6c0ab56ca97e17f50c7246281fdb8f8b","attempt":1,"path":".github/workflows/employee-adopted-policy-v1-draft-integration.yml"},
+  "ordinaryRun": {"role":"ordinary-integrated","id":51270230246,"workflowId":313452100,"name":"PR validation","head":"58d817aa6c0ab56ca97e17f50c7246281fdb8f8b","attempt":1,"path":".github/workflows/pr-validation.yml"},
+  "nativeArtifacts": {
+    "pagination":{"job":158372998540,"artifact":17635794494,"digest":"c80f83800be887e7d4e6745440c61013e0f147c03db3cc4370cf7bc840ad7c91","phases":{"candidate":["37c3169994058df32ed6690df556e5b42b72d28e871b0048c678e0a08339acbd",49,0,{}]}},
+    "metadata":{"job":158372998768,"artifact":17636003893,"digest":"743e52d47d2904c3ade6c00cafbdf13dc535c52dd16890a9fce7cef539aface9","phases":{"reader":["67187adcc7b80bb7527febe00debe80bcc54e4338aae1094c9b684381331326f",119,0,{}],"candidate":["02452b9220768d61c1e77b03fc5ca89df22117cf0009e0e25b93b42cd859e311",442,0,{}]}},
+    "address":{"job":158372998767,"artifact":17635882818,"digest":"14c9d6dc11f14aab85500408a462478b15149bd45844def9617ad4597539fb36","phases":{"candidate":["94172ee1c4362ab0086e69bfdab47c6afd9e2ba2eef6b7ce6fd58660bf9f1d87",614,0,{}]}},
+    "signature":{"job":158372998698,"artifact":17635234124,"digest":"a3a70f51a88ef43af32b3480eb0646d95496b3f02db1d59a5a8286dca719c063","phases":{"candidate":["eb097c0771a9e7e8c0ce574ba53c37dad6193e5e131cab7b7e831a12a2471144",481,0,{}]}}
+  },
+  "owner": {"githubLogin":"natthapolvanasrivilai","githubActorId":18647332},
+  "expectedRuleReadback":{"ruleId":80250550,"branch":"main","requiresPullRequest":true,"requiredChecks":["validate / validate"],"strictUpToDate":true,"conversationResolution":true,"linearHistory":true,"adminBypass":false,"forcePush":false,"delete":false,"requiresSeparateHumanApproval":false,"requiresCodeowners":false,"requiresLatestPushReview":false,"mergeQueue":false,"requiresDeployment":false,"repositoryRulesets":[],"organizationRulesets":[]},
+  "ownerDecisionScope":"Explicit exact-head versioned current admission only; no merge, deployment or branch-rule change",
+  "externalControlsRequired": ["actual-candidate-head-and-tree","actual-control-head-and-tree","controller-file-sha256","future-activation-workflow-file-sha256","exact-policy-sha256","exact-manifest-sha256","genuine-independent-technical-attestation-digest","fresh-repository-rule-readback-digest","authenticated-owner-exact-head-approval","all-exact-native-and-raw-original-evidence"],
+  "authority": {"admissionGranted":false,"deploymentGranted":false,"executionGranted":false,"mergeGranted":false,"originalFocusedGateSatisfied":false,"runtimeQualified":false,"sdkGranted":false}
+}
