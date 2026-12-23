@@ -1,0 +1,1809 @@
+{
+  "authority": "proposed-review-only",
+  "candidateCommit": "66354361a85cfb14f617925d7d7cf4d02067fb9a",
+  "candidateRows": [
+    {
+      "blob": "d5af0a28be33bd79cec97b55069a347d35c1febf",
+      "bytes": 110,
+      "mode": "100644",
+      "path": ".dockerignore",
+      "sha256": "5020f24c72f811edf8c596004b3ecfb09fe472d4874cbc6b991c8c137f914891"
+    },
+    {
+      "blob": "861b98bd64c328cd7d33c64747243d8fb6395d8c",
+      "bytes": 644,
+      "mode": "100644",
+      "path": ".gitattributes",
+      "sha256": "d751a81ed5c9dba85a3151cc8f9daafa6fc34df639d6c130a2d254e92b9d3452"
+    },
+    {
+      "blob": "5d5ada546c8a6bb44570962c0eafbe62b5e7bf38",
+      "bytes": 1169,
+      "mode": "100644",
+      "path": ".github/dependabot.yml",
+      "sha256": "5c18717dff3343e90c585af551f3bd330b31921a05ad6e1cde029017e68a8ef1"
+    },
+    {
+      "blob": "703c0184fc7f210e0df9192df8fbdeab3ae0600b",
+      "bytes": 2209,
+      "mode": "100644",
+      "path": ".github/workflows/_build-and-test.yml",
+      "sha256": "ea7b3da45b4953a0d6e55d47da1ff8ae00fbb5accd7c6a3467d83755138010e4"
+    },
+    {
+      "blob": "c1bf874ecf39eab2864889fb4f2d8b38d1017bb0",
+      "bytes": 247,
+      "mode": "100644",
+      "path": ".github/workflows/ci-develop.yml",
+      "sha256": "55438892e1be3a3f5ff3e3e96aa69d74fc50884f1f465ce0ef1bc7e733ff825f"
+    },
+    {
+      "blob": "56aa263726fd6b3f767e4044c9037b0c7b54d7d5",
+      "bytes": 241,
+      "mode": "100644",
+      "path": ".github/workflows/ci-main.yml",
+      "sha256": "4a5aeebe5da345b1fd15ff1a81197914a8bcd2fdb4c478bf04166ceeca273892"
+    },
+    {
+      "blob": "a069e91ab4fbd614302a6a1f73e1182a181ebb2c",
+      "bytes": 246,
+      "mode": "100644",
+      "path": ".github/workflows/ci-staging.yml",
+      "sha256": "5436292ba9523f34ca9f3801fdd674ed6e7d18b4e4d6e0b72bdb9c2d2fa1c1cd"
+    },
+    {
+      "blob": "0e53cea6c8cf0ed231c009d4142bfa9df9a6485c",
+      "bytes": 18443,
+      "mode": "100644",
+      "path": ".github/workflows/employee-address-input-focused.yml",
+      "sha256": "7aa94a7f313f3ad2d52f30931818fd9c999458332bdb5550ea70bca4acf234de"
+    },
+    {
+      "blob": "c2eb8e7fb3b7b01b3efe1320275274336ffa1987",
+      "bytes": 11650,
+      "mode": "100644",
+      "path": ".github/workflows/employee-authority-hosted-preflight.yml",
+      "sha256": "f147e414362d5e2adbe82536ef7acedc279a3311d5544a9faeebf9b1a89515d3"
+    },
+    {
+      "blob": "d679d78d1056d7845cd49c10f4e6602b7ba776dd",
+      "bytes": 8337,
+      "mode": "100644",
+      "path": ".github/workflows/employee-metadata-focused.yml",
+      "sha256": "2ad6b9be029f44796d8d4d80775722d58acd82fcabdb074d74cf29af1c761694"
+    },
+    {
+      "blob": "e8538bfd199cdf7453fc5f96be62247a5a6cc466",
+      "bytes": 6450,
+      "mode": "100644",
+      "path": ".github/workflows/employee-owned-receipts.yml",
+      "sha256": "45f686539147621c11e952024a627216dcf233c9f7b979978e2da48e89efad0d"
+    },
+    {
+      "blob": "c936418c46a29d71bc527fa8adfd32c0ea177539",
+      "bytes": 3843,
+      "mode": "100644",
+      "path": ".github/workflows/employee-pagination-focused.yml",
+      "sha256": "016074426fb5f20dd4dabaf1cebca5e9361cc8a80db7e6bf49860277a441ad3a"
+    },
+    {
+      "blob": "43f195bd959d7fa259d8dbfc172ecdbcc34c8da4",
+      "bytes": 3252,
+      "mode": "100644",
+      "path": ".github/workflows/employee-qualification-controller.yml",
+      "sha256": "1b3886d18cdc926a58d3bb7cf4d9dc643d494752e20acfe87ae91c36ef02f955"
+    },
+    {
+      "blob": "b99628653b3fadf6888cf4214ea31a2dcb633f54",
+      "bytes": 3056,
+      "mode": "100644",
+      "path": ".github/workflows/employee-source-intake.yml",
+      "sha256": "7c3b9df76c47ed2d4cd32eb7a9e1c398c567675a474cabddeadaf7b810066a5a"
+    },
+    {
+      "blob": "49b784875dd9275866012396c3ff51a0b1f9dee2",
+      "bytes": 293,
+      "mode": "100644",
+      "path": ".github/workflows/pr-validation.yml",
+      "sha256": "8645e3bae51218b468c15c026360f8b2befd29813236e10d30def30bcee68cff"
+    },
+    {
+      "blob": "2f9a52561c3c581388444a9cd01adde978880eaf",
+      "bytes": 1027,
+      "mode": "100644",
+      "path": ".github/workflows/publish-image.yml",
+      "sha256": "efbcea8ea7c3681924a367d0387ba6e108cf3b4e6d4fe20bd6bcb6b9243ae2a5"
+    },
+    {
+      "blob": "968e06b6f0ed18358d0427d0e9b5232c15f58e1a",
+      "bytes": 86,
+      "mode": "100644",
+      "path": ".gitignore",
+      "sha256": "363bbccb4453446e08e3f918755199c089110fd6e784f542a12f2ec0c646330a"
+    },
+    {
+      "blob": "942a549b0b11e10981dd9823433824b9865e6684",
+      "bytes": 1565,
+      "mode": "100644",
+      "path": "AGENTS.md",
+      "sha256": "092884f2ad20f2d3e6f96ea23e094ef281c77e626fa21b973dc51881499de587"
+    },
+    {
+      "blob": "899af90b791979900efae96e651c54ee43b87f3a",
+      "bytes": 515,
+      "mode": "100644",
+      "path": "Directory.Build.props",
+      "sha256": "6c297effd2befe5612e4bc6330bf9c97469dcc9892c5dc8dba5770e70d07dd4e"
+    },
+    {
+      "blob": "fba7601517f5d7d63125e7b93ff67d6ffc756c2f",
+      "bytes": 2652,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Api/Authorization/EmployeePermissions.cs",
+      "sha256": "effb6c9ca1e0666975f2b076dfbe77594825b552ce7f51fa51c04ec17d241eb4"
+    },
+    {
+      "blob": "bec232576eb1bb2acf129e0315eed8cef5305023",
+      "bytes": 6289,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Api/Controllers/AddressesController.cs",
+      "sha256": "2291633e7ede2a9922d52e9864216d2fa269393d75b74b1c874da1177d419ffb"
+    },
+    {
+      "blob": "3f50f27d52a5d369333867f0bd54bb63f82d0917",
+      "bytes": 719,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Api/Controllers/EmployeeEditPrecondition.cs",
+      "sha256": "bb1f6371d89797083c15c75f8ff23ed49a7de02257ab6c81fa1c902ba599dfa1"
+    },
+    {
+      "blob": "56fc136648c6ce6abaa8714a806f878bb1e84579",
+      "bytes": 2169,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Api/Controllers/EmployeeHomeAddressController.cs",
+      "sha256": "3245826d1ef46474eba4883eef89e15306a72a99b61118f10b8cac94cf0fe86c"
+    },
+    {
+      "blob": "69e1962716f7dec2d6ce283f45ab0f8cb5a72c53",
+      "bytes": 7590,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Api/Controllers/EmployeesController.cs",
+      "sha256": "d81e385c91604317a3af9a6277f192695f58361c2980290a779de28699ab56ad"
+    },
+    {
+      "blob": "506e92b3c439d3ca355f00b05587d29825db508a",
+      "bytes": 2813,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Api/Controllers/RolesController.cs",
+      "sha256": "278428917e4b30441f70ab1ffcfcb9b1171ddb82a76453bd79545fd04485fffa"
+    },
+    {
+      "blob": "fb025950208d86820c70c1ad00aa8ad40d4ddf4a",
+      "bytes": 3131,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Api/Controllers/SignaturesController.cs",
+      "sha256": "837df34df11fafd06468df62f7a262bed8aad223ac716cbd9d2c36989aa0af5f"
+    },
+    {
+      "blob": "039bc16a1b12c54d9ff3e75f1f60379b7a773a2e",
+      "bytes": 1398,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Api/Dockerfile",
+      "sha256": "7cbbac28960f186e11a00c46944875f363d5c267f2dd6899f45f89e612dd35f3"
+    },
+    {
+      "blob": "9f74ab9c0f787e15d93b6bdb9825117685d0c51b",
+      "bytes": 1753,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Api/Documentation/EmployeeOpenApi.cs",
+      "sha256": "d81e868b45b38e177d12e517a44737ce62d2a8fb4ccd70f0a2dc2e664a6b2371"
+    },
+    {
+      "blob": "c30c056da0512b8415b94d5b3bb10928253c37cb",
+      "bytes": 7112,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Api/Documentation/EmployeePayload.xml",
+      "sha256": "5017c6c11adaf0602096b4d33584b39e1b17e9593fe026a632eacfc363bbce25"
+    },
+    {
+      "blob": "e1c70dde7d97f287bd0c80169abfc33b5503a3d3",
+      "bytes": 3184,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Api/Legacy.Maliev.EmployeeService.Api.csproj",
+      "sha256": "f7a7d3398be14bf9dc09a58df776c985e8089ce43f63748d3ec21daca40ee365"
+    },
+    {
+      "blob": "9c453e6303dd02d5e994089618c7f1d1626b83f4",
+      "bytes": 6343,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Api/Logging/EmployeeDiagnosticConsoleFormatter.cs",
+      "sha256": "daf4f5b4fb582accf2c44f3c8d29a09ef5aa6c19d6fe9dbc410008f31972a11b"
+    },
+    {
+      "blob": "8e52f722cbb9b157c2c17b2d027017fd5e1dfa8f",
+      "bytes": 915,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Api/Logging/EmployeeDiagnosticLogging.cs",
+      "sha256": "d5e83e49bb2ad4cfd1ebbc0edc8be9b412d493836694ac655332b9023143f610"
+    },
+    {
+      "blob": "7f2f7635f1aef51b50dbe039657455603c3287cc",
+      "bytes": 3619,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Api/Program.cs",
+      "sha256": "3c226f5aa26b109cb8a1cf7c50fe4c03754f6f28ba96f41c5b4b7ab32a5a1377"
+    },
+    {
+      "blob": "5b49ab6aa8f800b7ed4a376abb9ccf0942625251",
+      "bytes": 618,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Api/Properties/launchSettings.json",
+      "sha256": "3d5744d3d6ffce5b0a1a1b30d81543bda5ddc6146fd7ee9d1592c3b769210a40"
+    },
+    {
+      "blob": "0b415c4beced78eb25ed2814501516f579789fe5",
+      "bytes": 5930,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Api/Serialization/EmployeeAddressInputJsonOptions.cs",
+      "sha256": "d5d67f743ee0ea10bf8f01e73bad6e51322dc7b7243920b5daa41a427f6f5a48"
+    },
+    {
+      "blob": "c3ff6e23a7565ac1895fa350f9540f8710da8096",
+      "bytes": 4847,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Api/Serialization/EmployeeMetadataJsonOptions.cs",
+      "sha256": "da3de86af3346a806658b233e07faa460b79083af9355d1cdb37e890e1276fa9"
+    },
+    {
+      "blob": "1ae383dacee45ba97e2ec1670219b12c37cf4897",
+      "bytes": 2340,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Api/Serialization/EmployeeOriginalBodyBinding.cs",
+      "sha256": "505a119eb63fa3161941b8fb5bc18f087a431fd38298ec522a9a29af800b27b6"
+    },
+    {
+      "blob": "7325e5848ffe333ecad88a616432f1a1e35e5e5b",
+      "bytes": 12560,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Api/Serialization/EmployeeOriginalBodyInputFormatter.cs",
+      "sha256": "c93a6f967ce0eaa01f6000a4bef75b0bfa5fe46344fca0c336570b04f6f7bcc8"
+    },
+    {
+      "blob": "caf526e007d2bc96b4f5bbb374574ca9b9ba1b91",
+      "bytes": 3219,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Api/Serialization/EmployeeRoleJsonOptions.cs",
+      "sha256": "5fd8fbdd137f5a7e3eeae265c36ae4e8f9f9250d6ec8aa3c9fe7e62722eea550"
+    },
+    {
+      "blob": "23b506e53b1550b12fb2623bf3ab82158cd5f9db",
+      "bytes": 4057,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Api/Serialization/EmployeeSignatureInputJsonOptions.cs",
+      "sha256": "c86926572b6db5897df534f2c7bf6c819f6363ba56eae65a5b377e8c182e3006"
+    },
+    {
+      "blob": "0c208ae9181e5e5717e47ec1bd59368aebc6066e",
+      "bytes": 119,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Api/appsettings.Development.json",
+      "sha256": "817db0bf2ecca78364c41dbaf7949bf2504cf47a1c3d0d54f3be8178fefc030b"
+    },
+    {
+      "blob": "b057873ee272efdfc5311a0179a6214f4e1768b7",
+      "bytes": 398,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Api/appsettings.json",
+      "sha256": "d23c8ea8e5ec65dc0425ed341a99eb2d4460bc922b42a45b8201ddb6a68d3442"
+    },
+    {
+      "blob": "2a5a15981796de73c832a9106fd9abf9d0632f29",
+      "bytes": 9434,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Application/Interfaces/IEmployeeBoundaries.cs",
+      "sha256": "c78c4751c3ee3fb82a06f42e98c0940fcb40b19f024f510985178a1df116b8c6"
+    },
+    {
+      "blob": "60bee7c1140e28531ea706d9b25b92172972cb9d",
+      "bytes": 476,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Application/Legacy.Maliev.EmployeeService.Application.csproj",
+      "sha256": "7e849c2c399885f6db57cf6def74a529668bca94fe717d1e0adff318fd6a8298"
+    },
+    {
+      "blob": "ad68f4591f4dd8212b26731d2e5200f1f9ae9c2c",
+      "bytes": 2652,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Application/Models/EmployeeEditVersion.cs",
+      "sha256": "5239a4b8e656d13cee90e4096755b7831eb107a3f859418cc57b13de00961ad2"
+    },
+    {
+      "blob": "4993a44290fc63790b2c584fbbfa23dcf1fe9e5c",
+      "bytes": 1932,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Application/Models/EmployeeHomeAddressEdit.cs",
+      "sha256": "e55bca91edda8a00e7f001b4aec31b8c5a565ad888dddf75eb917dc0733859f5"
+    },
+    {
+      "blob": "aed4a360e4f678aefd1d74ce56d89aa4328d338f",
+      "bytes": 3411,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Application/Models/EmployeeModels.cs",
+      "sha256": "83fd034b3385ff3a06238be6957c3fce3ac4760598b6193c98f7ccce2cf51d25"
+    },
+    {
+      "blob": "a2122eb1661c921eb313fb3f9c13ba06291d8ad6",
+      "bytes": 10017,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Application/Services/EmployeeApplicationService.cs",
+      "sha256": "2fddf7ee56b272cb7769968dada146c6f2ae079e5ac46dcee3e006b14a06ba4b"
+    },
+    {
+      "blob": "c9342d57bc2b3f3c67ad254c59b57c0483cb92b6",
+      "bytes": 2616,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Data/DistributedEmployeeCache.cs",
+      "sha256": "da0ececc22e3d0dbfbab11d5baf72d3de86de76bf02b77ac4acd3446f9749510"
+    },
+    {
+      "blob": "d752944a5c94b7d56a663e87efd125708b719a38",
+      "bytes": 4824,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Data/EmployeeDbContext.cs",
+      "sha256": "a1a016ef583cd95245e1ec6af44a5cf0711682ea4482c773518556ce581d1192"
+    },
+    {
+      "blob": "f835643b6e2fcc5ac0ead551a7739c544459b65d",
+      "bytes": 930,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Data/EmployeeDbContextFactory.cs",
+      "sha256": "4e624ae0c384ba32b0c7d5672a84a3ee08033c621caeec601af2a99b57c37f56"
+    },
+    {
+      "blob": "63e5cb0f9b279c12c2844af4b0b05fb6517750e1",
+      "bytes": 22327,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Data/EmployeeRepository.cs",
+      "sha256": "206cfadc5c7e170d9829b88f011fb2afa6dd970638795ba03f00e1f6f4245f8c"
+    },
+    {
+      "blob": "ff4bdd8696d84267e5c301f350d7cfde9e68adf5",
+      "bytes": 980,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Data/Legacy.Maliev.EmployeeService.Data.csproj",
+      "sha256": "edc3538f48579c3101a94f6bcff2ef7eb52473aa3a45a58829beaa9a304ac376"
+    },
+    {
+      "blob": "f82ed9ac464b97ae061bc417d53b6bd83d24feb3",
+      "bytes": 9690,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Data/Migrations/20260715042547_InitialPostgresCompatibility.Designer.cs",
+      "sha256": "67977d84dffce3cd6fe9865656fe80e3df9f9ede063762637d92f973001fda38"
+    },
+    {
+      "blob": "93f998ba11d4b97069a25b7f1415b9f46147ada4",
+      "bytes": 7037,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Data/Migrations/20260715042547_InitialPostgresCompatibility.cs",
+      "sha256": "9d5f51f6d8c9cc741f74a91fdd55c8e69485d0b04c7777eafe15af75e43b2ac8"
+    },
+    {
+      "blob": "d3b2652c3b8dc1c379254e120eef00948ab5fc5e",
+      "bytes": 9858,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Data/Migrations/20260807141323_AlignUtcTimestampColumns.Designer.cs",
+      "sha256": "b7d929d5c6cc54f8776de1d505c3c51d873607ecc9e5985c92ca73098c41fa83"
+    },
+    {
+      "blob": "fc15921ce75bf1be80334eb4744da5879ec87828",
+      "bytes": 5889,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Data/Migrations/20260807141323_AlignUtcTimestampColumns.cs",
+      "sha256": "66d6211c796b85efd8a08e2c12ff4a8e8db5995ec6c5d31bd86b282e90035e69"
+    },
+    {
+      "blob": "c21880d5529a2735001b2f0baeef7c66b96c13a3",
+      "bytes": 9740,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Data/Migrations/EmployeeDbContextModelSnapshot.cs",
+      "sha256": "c51814d189c66c7ec4e5c06f04f1a2e7faed2a7951941c964a4fb93de7938a39"
+    },
+    {
+      "blob": "2b4d2b41b10776fa5ce4450a7a2c9c0a007cfd31",
+      "bytes": 2691,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Data/ScaffoldContext.ps1",
+      "sha256": "a3cfed69182b4f7bcd4ab8c3496d6ac0fa6b9aee6073322a704582f74b54bb4a"
+    },
+    {
+      "blob": "82152637ed05d346eb08bbacfaf8c4ee3ebbf691",
+      "bytes": 3956,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Domain/EmployeeEntities.cs",
+      "sha256": "1576b346b66b17166c70d8df2de41d776ccc5fc46affc1510e1873e28d681392"
+    },
+    {
+      "blob": "895ab2332f7c402753731c11e52f908e5c57359c",
+      "bytes": 327,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Domain/Legacy.Maliev.EmployeeService.Domain.csproj",
+      "sha256": "6304d366851c928e9f23aa67d796211460b9577b73b7775dc56236b71b708d50"
+    },
+    {
+      "blob": "5eaf2f3825073e323e69799cc619e294d37cb450",
+      "bytes": 10442,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/AddressInput/EmployeeAddressInputBindingTests.cs",
+      "sha256": "2650cc643c6c9d72364179d751d0aeda8312980d1fcd2bcfc8f0fb52ba46063b"
+    },
+    {
+      "blob": "73f2ad046abbaa0a37d8523466798c91a4160b6a",
+      "bytes": 21402,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/AddressInput/EmployeeAddressInputCases.cs",
+      "sha256": "c475898bf88a385eceb38f6485440d32d46bc53b35163882f500ee2a5651a694"
+    },
+    {
+      "blob": "d872bb558d375648c38618da10221fe03a02147f",
+      "bytes": 18093,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/AddressInput/EmployeeAddressInputHttpTests.cs",
+      "sha256": "7590a5ca0d241af2e2780a1716f8090aa84deca6363fc388e09a2a210368eaaf"
+    },
+    {
+      "blob": "a910909e38e67b885ed5c55968ce392a3eb8d3c9",
+      "bytes": 5988,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/AddressInput/EmployeeAddressInputOracleTests.cs",
+      "sha256": "f43e0bc561671d2a2aedf8d5b868b8f8b67ce272d0d33c8e22e55a5a595700cd"
+    },
+    {
+      "blob": "a9479c94dd11b086c4b577b40329f181911492d9",
+      "bytes": 14053,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/Application/EmployeeApplicationServiceTests.cs",
+      "sha256": "f258640f2f25f0b48ff565f8f9e6c1b9086d59e8b5916bb3c69cf6f744b8eb2c"
+    },
+    {
+      "blob": "7b77697e6c647f6fd197cef7a796266941d59cf8",
+      "bytes": 5416,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/Caching/DistributedEmployeeCacheTests.cs",
+      "sha256": "264f57ba4c6a05aedeae232b238c3233c496016d28cfe59fbd3453f0f529b808"
+    },
+    {
+      "blob": "7dcb23c50a754b17dd172cac5b8e8e2e095b224d",
+      "bytes": 8495,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/Controllers/EmployeeControllerContractTests.cs",
+      "sha256": "0a7b89f7e108276a7258e682c1a3b1f3d3f0c2ae831beb67b5c253005745fcfc"
+    },
+    {
+      "blob": "268a80c2cb600288bf9a6210f939f52fe0ff8ab9",
+      "bytes": 2348,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/Controllers/EmployeeOriginalAddressNullControllerTests.cs",
+      "sha256": "5e773597933f385a5cdfee8f446a13cdf7062e430fb0bdb43533617cf7d3c019"
+    },
+    {
+      "blob": "4ba40f6fc07d5fa99b96d773860038ea853f766c",
+      "bytes": 2337,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/Controllers/EmployeeOriginalRoleNullControllerTests.cs",
+      "sha256": "b429b2cceb277c61b68e72600325626ffc9169f0fb5743540793a85cc38b86ca"
+    },
+    {
+      "blob": "be5d4477d8bc8d940671ffb0d4cc414d83d5fca2",
+      "bytes": 4742,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/Data/EmployeeModelCompatibilityTests.cs",
+      "sha256": "ed3ef1f947a991e698149554ad61589673fd1082af27007916b1a149ffa193ea"
+    },
+    {
+      "blob": "4cbadc12dda6870b920928c95fdb2a186bf127cc",
+      "bytes": 3792,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/Data/EmployeePostgresMigrationTests.cs",
+      "sha256": "c7300a8d92712575c3e42b1be1485aa2fc37f15802d9ad3239844adc583eaa85"
+    },
+    {
+      "blob": "8c0391d402ff13d62dbf3b545d31b4e93a2b65e1",
+      "bytes": 4996,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/Data/EmployeeSelfProfilePostgresTests.cs",
+      "sha256": "a08d7ee846497a4ce73b116919dce9e51917e413f06c2b109f626a79286b9ade"
+    },
+    {
+      "blob": "4d8aac9f47b9b1e003965023fb4e472c5ba4e4f3",
+      "bytes": 7885,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/DeliveryContractTests.cs",
+      "sha256": "2d730a7c8f81eb89f708863291e66e8903df5fb2c1f433f0e1fc2f3b78b76f48"
+    },
+    {
+      "blob": "52fe169dc75f4f865159046161049800bba68d69",
+      "bytes": 3144,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/Documentation/EmployeeGeneratedDocumentationIsolationTests.cs",
+      "sha256": "d7475e4d4e5715ad146fca3932552efb7bdd7ea0301ea3607fb4e10305d8b543"
+    },
+    {
+      "blob": "2062f42266ac318e82f2b5a1d67420ac80d5df9e",
+      "bytes": 10957,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeAddressPersistenceHttpTests.cs",
+      "sha256": "dbebaa6e6bf77962c5252739317bfb2575ce47240e5dcc25927a47df5c885229"
+    },
+    {
+      "blob": "1e30d0490ec062c482ff70581ac8d2923fe7b14c",
+      "bytes": 19136,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeAdministrativeEmailLiteralHttpTests.cs",
+      "sha256": "bc1337f5854421d58b3b62b0269778bdb7c7c9d8efb14bcc04a82ea9ee2bb970"
+    },
+    {
+      "blob": "291b7fc0874406beb86d04158eb380cb90c3476f",
+      "bytes": 16859,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeAdministrativeLiteralNameHttpTests.cs",
+      "sha256": "637420d4c6c26ef2c7f3f7e2bead3f9589462fa625dd3899c4735e38cd6295bc"
+    },
+    {
+      "blob": "1b0f0087a3b6ad91a31ad081b778e7ba5a51bd14",
+      "bytes": 10595,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeAdministrativePersistenceHttpTests.cs",
+      "sha256": "23cb60b589b6dc5a916ad951073cf742b910734a4f33c301f1ac271c73d59180"
+    },
+    {
+      "blob": "0cd5e67b1bad5c17c919be6ae7d7fb1eeb5b0010",
+      "bytes": 8130,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeAdministrativeProfileLifecycleHttpTests.cs",
+      "sha256": "c63f2def63710278ccbc703a10d77d78c3d5c4e9e13175227a7726c223c6e912"
+    },
+    {
+      "blob": "67eb093d3a0c7fdb299daf88588e5ddf7e93c826",
+      "bytes": 25993,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeConditionalEditHttpTests.cs",
+      "sha256": "d79cd3ad8e7d3961d56fe85bc283392849df1872ba1c899140c23d8c3ee8831d"
+    },
+    {
+      "blob": "9f4729e0e3663dae6a7d427678aa4465d51c6b5c",
+      "bytes": 13829,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeDefaultPageHttpTests.cs",
+      "sha256": "2c69cb0d0cf935813553bf322625c3464c24c4420732cb247b0b522c738190b4"
+    },
+    {
+      "blob": "f1860c3983dd1bece52c9869e11fc024588f1b50",
+      "bytes": 8066,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeDirectoryOffsetHttpTests.cs",
+      "sha256": "e39fe267438f8a3aff97160f8540cb39ba2a3123165d72f7e39ee9da1cf2b0ec"
+    },
+    {
+      "blob": "8c346f91580e5209eeab0ca8ede87dcd3f43a99d",
+      "bytes": 11779,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeDirectoryParityFixture.cs",
+      "sha256": "c78caee3ad19bd71a88082996fc298484ea9eb7a8f89dceda4f814641decdfd3"
+    },
+    {
+      "blob": "84d23913158939e8d6a260ffed0f81ade45fa5a4",
+      "bytes": 17054,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeDirectoryParityHttpTests.cs",
+      "sha256": "5638e557186bc2796adfb7ed5fc726c687f9c8cda8c1f6e415ee929609cfbc72"
+    },
+    {
+      "blob": "0094532ec76fac01df05404280e19f734dc30d77",
+      "bytes": 12708,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeDocumentationAcceptanceTests.cs",
+      "sha256": "b792b00a32ad27cab62406f9c48c14a880d6c8da0e150657a25afeaca8ec5fb6"
+    },
+    {
+      "blob": "1f9aef816e8d7789b4d596f25cbf8c86f982a23b",
+      "bytes": 29538,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeHomeAddressConditionalEditHttpTests.cs",
+      "sha256": "407768971c1dd89bd65f57daf1d8b5bc0a2b7582f4c43ebfcfef1ef04d84d4c9"
+    },
+    {
+      "blob": "7e2a33e436c58d7baf5532be161b244bf1021078",
+      "bytes": 6850,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeIamTransportEvidenceTests.cs",
+      "sha256": "d0a33a5cd37a0798b21009c758b5d01f1e96b7bd4e646185c0183888c183ad92"
+    },
+    {
+      "blob": "aa21dc5cf495a8f3a8579c26aa624b4a9eb79c2c",
+      "bytes": 6544,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeJwtExternalizationTests.cs",
+      "sha256": "679af900bd04b8abe52b96c2710e99234b821c835a16551d1b2034f75be645bd"
+    },
+    {
+      "blob": "cf11ff0fd574dbe0d344eecee0a89229c43f5fc7",
+      "bytes": 27634,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeProductionPipelineHttpTests.cs",
+      "sha256": "093cf1476c0c7040456d31028cef605b802d1d48cb9175db735fe3b06371a874"
+    },
+    {
+      "blob": "a1b72415d9fa435ae5412d85f6b938c819a17d77",
+      "bytes": 14986,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeProfileDeletionIsolationHttpTests.cs",
+      "sha256": "9a60d8dbe3fa866204a49f943b615119efc5303a4d2dc8bba7bc44e8ec118650"
+    },
+    {
+      "blob": "4848cc49bdb295ad9959128c24bcd41b3cb13740",
+      "bytes": 9227,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeRelationshipRollbackHttpTests.cs",
+      "sha256": "bb21bc07c520bc4acea4d98a12d284b3b68ec937c4afd0c6affa7800a69565e1"
+    },
+    {
+      "blob": "1f8b762b4f449afd2fe1c5fab132a232990e8cf9",
+      "bytes": 20809,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeRouteAcceptanceFixture.cs",
+      "sha256": "76655e82100a15533f829490688f2a0d6af98ec13395d84cda40da9aafc171d6"
+    },
+    {
+      "blob": "bd92a9405908b46eaa273c16327b84a3ccff66c1",
+      "bytes": 46495,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeRouteAcceptanceHttpTests.cs",
+      "sha256": "e00a6b988c97f85ab2ac4adce1f0d3899ca2ad8449d50d1505d0ff264fd59702"
+    },
+    {
+      "blob": "d0635ec54634d96c356e6aef916c797a86239159",
+      "bytes": 26213,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeScaffoldRuntimeProof.cs",
+      "sha256": "3c895b5623a2b28e2794abf6d03f8d2023a471db1528ca6d3c7d93b62337c933"
+    },
+    {
+      "blob": "3a915d420c3bc2dd8e5b2d525c749ebd06579c03",
+      "bytes": 21506,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeSelfProfileNullablePhoneTests.cs",
+      "sha256": "9d04a0f325ed98ab2f6bc5b8d9ceb6cdc41f761401c4dd8760106f3f156c9d85"
+    },
+    {
+      "blob": "6742c440e0bf8acfdeadf4a0d82ba44edc299725",
+      "bytes": 7989,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeSharedAddressHttpTests.cs",
+      "sha256": "79767fb52a302959e0ef0fb5394dd815448735743dc2b513edcfc178e9582d79"
+    },
+    {
+      "blob": "936fc6be862c53fae3539d420189433fad16d766",
+      "bytes": 11673,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeSharedRoleHttpTests.cs",
+      "sha256": "4cef2ad41f04b08ce08762f356788cbb140e4b4ea27167e9caedfc53504c14de"
+    },
+    {
+      "blob": "fe6d68cb6490d39933c3f8fbec816c80da3404c7",
+      "bytes": 12486,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeSignatureAmbiguityHttpTests.cs",
+      "sha256": "d01104d595814b8d98d56eafd4a546d538ab9e2062aad5f6696cd80ecb2ca722"
+    },
+    {
+      "blob": "8a95b4082fb61d38773c29d10481d174dfe3344f",
+      "bytes": 20049,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeSignatureBucketLiteralHttpTests.cs",
+      "sha256": "62109d3803c9311d1e063d78034cd476251d4e0d46b6911d34ce95e380f4c90a"
+    },
+    {
+      "blob": "b1cd6a87b92f702fde5c16e50331cc0ace28c029",
+      "bytes": 7221,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeSignatureDeletionTruthHttpTests.cs",
+      "sha256": "f1080e8cb4388a17b97089407769d83f9fed01422c2f6b2c11d7e2a7329e9ba2"
+    },
+    {
+      "blob": "7cfcae1f3238f84279327701fee41976aaadaaad",
+      "bytes": 13006,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeSignaturePersistenceHttpTests.cs",
+      "sha256": "19e5de5a65c5454184fa47c813237c939eab12a5349c59fc4eef8772d29d8661"
+    },
+    {
+      "blob": "21d5c1e9ba0f2fe10f79ba68bde572ef767e198b",
+      "bytes": 5035,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeSignificantSearchHttpTests.cs",
+      "sha256": "391e849109f94a37e0217d16b54d65e0e4610fb58ec951ef895c736a2940827b"
+    },
+    {
+      "blob": "41079b5d6f914a79db7b327c235fcf54d1898a07",
+      "bytes": 4700,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeUnhealthyReadinessHttpTests.cs",
+      "sha256": "9895f08e2101c3f59fd81c20c89039412da7793e0937fef824547e6b06a70534"
+    },
+    {
+      "blob": "dc0f40ca0e5779703e4afb0f315f8709c5958290",
+      "bytes": 796,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/IamTransportContractEvidence.cs",
+      "sha256": "5d8f6fd56fd1321845a6efa3f369419c01a3c5e959f1e65ed7bca24d10a3c62a"
+    },
+    {
+      "blob": "28226781d47dceaa29a2f08296bbb9f592b0aab2",
+      "bytes": 1765,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/Legacy.Maliev.EmployeeService.Tests.csproj",
+      "sha256": "e33f494a08cf0adc8f72fc12abe529fc87166428483ec3a569875eda8caa6adf"
+    },
+    {
+      "blob": "c6147748155b35896e60f80f980fb4d2ea25ad44",
+      "bytes": 12570,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/Metadata/EmployeeMetadataBindingCases.cs",
+      "sha256": "e35809b01ad8474fb2d8951f0a0bcf18b000c72838e35e62936f50c13c8074fb"
+    },
+    {
+      "blob": "6a0831d776e35007c54726ae0f37fd43ecc8c2f7",
+      "bytes": 17477,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/Metadata/EmployeeMetadataBindingHttpTests.cs",
+      "sha256": "561da0a9323ea9d6b63decfe78944f161a4fcded3016b3702826e1670e9f847b"
+    },
+    {
+      "blob": "dd5c772c8a71a7a59ebdf925494b3818a4c94349",
+      "bytes": 12943,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/Metadata/EmployeeMetadataOpenApiTests.cs",
+      "sha256": "94062d21c05f9e2332f85e20ca113e984a53b6c2ab4bf3ea5506788e3eef606d"
+    },
+    {
+      "blob": "d2f7354bd7d4acfe7dd64dd9d9fbdccaf9e5e796",
+      "bytes": 2910,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/Metadata/EmployeeMetadataPublicReaderTests.cs",
+      "sha256": "349b9e02908333d115cb58df68e3abae678de17fea1d3e00f37b2b831e58f8d3"
+    },
+    {
+      "blob": "4e1d6115a64c61a81118a7991c4e82980b135954",
+      "bytes": 16199,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/Metadata/EmployeeMetadataRequestBindingTests.cs",
+      "sha256": "476d90e7e1783437b97dc1c8d9600ea2b0d5b57abb7f36c17d115be3f117f541"
+    },
+    {
+      "blob": "747b353d2cc02c7302f7b965dc06749ce6d1424c",
+      "bytes": 16888,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/OriginalInput/EmployeeOriginalBodyBindingTests.cs",
+      "sha256": "d63dd9b333c53eac8d4ea960f28261635d408406b79e815165f22019783c674a"
+    },
+    {
+      "blob": "87b1d123e31750234ef522c5b0eced289d589602",
+      "bytes": 18001,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/OriginalInput/EmployeeOriginalBodyBoundaryTests.cs",
+      "sha256": "14a66a84d76ecbbd11f018c5b6f061e73ba4e5ff1403a75f04a393ad5733f6ae"
+    },
+    {
+      "blob": "b44ef3c0b7abd47c55f77ae8cdce2b5ab81ab650",
+      "bytes": 30378,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/OriginalInput/EmployeeOriginalBodyHttpTests.cs",
+      "sha256": "268d1fe17ff6540c8774402f614cf937b1c478ff89aae9cd5dec2b83f06ec050"
+    },
+    {
+      "blob": "04c7b151c01570da68024179721ceb27866b4048",
+      "bytes": 3673,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/OriginalInput/EmployeeOriginalBodyNative.cs",
+      "sha256": "33612b8405b0fbbcdddd78be8c50d57cfaf1b6d713c65ea619531372f565aa14"
+    },
+    {
+      "blob": "fa1fca8bfe597e1c22b974699d756dd08bc00127",
+      "bytes": 23408,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/OriginalInput/EmployeeOriginalBodyReaderTests.cs",
+      "sha256": "f9b23c8c2b3bc9a896b7086cd17f10e0c8181d21e53062bef69c2e2db172f4a6"
+    },
+    {
+      "blob": "77f2bd7557e1236f9513253d6c4c3ceda2d01d64",
+      "bytes": 9103,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/OriginalInput/EmployeeOriginalBodyResourceTests.cs",
+      "sha256": "9b041133a2f37fba22840db79164e6b9c17a6225852aa3818f9a4540cd43e361"
+    },
+    {
+      "blob": "a7664820947b67989bcb407e2d0596d7a2d02cff",
+      "bytes": 7646,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/OriginalInput/EmployeeOriginalInputOracle.cs",
+      "sha256": "ccd83de19e5dd5e0b3768b243f8093427a2a66131dcda9305a40e5a6448b49dc"
+    },
+    {
+      "blob": "674a7e0fe891f41dbc1a78bf8e294fe5cf5fff65",
+      "bytes": 2550,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/PublishWorkflowPermissionContractTests.cs",
+      "sha256": "d88923899be2afa1fe03d7d25c7f195228c12a56d6a76b62008ef6b7e7c1a74f"
+    },
+    {
+      "blob": "d9cbbfdad1e4aeb558ff4f06579a19e80ed43347",
+      "bytes": 5962,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/RoleBinding/RoleBindingCases.cs",
+      "sha256": "e95864b0cb6678701c71c36f55736b7ceff0e9538dda7b61e6ae05beddc266b2"
+    },
+    {
+      "blob": "3702709a39f60fa3cae5059d2d08fd9568811528",
+      "bytes": 20451,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/RoleBinding/RoleBindingTests.cs",
+      "sha256": "3919b26e2e9c16eacb4a4cfc1ed70dd939b4280e43cfc90630967d34061c148e"
+    },
+    {
+      "blob": "091409dae39df77dcc758a4c4ca8415dfee27926",
+      "bytes": 10280,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/SignatureInput/EmployeeSignatureInputBindingTests.cs",
+      "sha256": "ad61cd87bf43c4ce51d73d3058481dc77b8b207860d6717fb693c3b04d25b0a5"
+    },
+    {
+      "blob": "f3e6ca74fa99b3a5ec65de381e3e93d8105adb0d",
+      "bytes": 10563,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/SignatureInput/EmployeeSignatureInputCases.cs",
+      "sha256": "ae1e7ce802ad11de187e487e2da3970234933a24fedc5a5399300150a29583e3"
+    },
+    {
+      "blob": "2d6375150b75714bbbee0ebd77a15287e2a18b82",
+      "bytes": 12433,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/SignatureInput/EmployeeSignatureInputHttpTests.cs",
+      "sha256": "f9b508e540e7ac25d01779eeb702e1d8001e70ef8c89f99f021244f39ceeff01"
+    },
+    {
+      "blob": "65c9ba4544f3ebfaa7a709b137a97d7a25bdacb7",
+      "bytes": 3470,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/SignatureInput/EmployeeSignatureInputOracleTests.cs",
+      "sha256": "b94106eb70712ed04919e3f9b446fc909209e275e5ffc3edd0ab4258e3ea5571"
+    },
+    {
+      "blob": "4c333c094fc4043a7d7f8ff8b42b95835a1b4e0f",
+      "bytes": 25739,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/Startup/EmployeeDiagnosticConsoleFormatterTests.cs",
+      "sha256": "a684f9ec452a972a0a05b9b796c8678299bbbd8f09eb17f1767ae33891be6c2a"
+    },
+    {
+      "blob": "158c2ef2c00c5d400383e64a5c404a7ea863a8bd",
+      "bytes": 12788,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/Startup/StartupFailureAcceptanceTests.cs",
+      "sha256": "51a7fc6e15eee4f41f9577f68ae56c8657c8729aeb860b80bf3b83573ec8b4ad"
+    },
+    {
+      "blob": "94e069fd313e7b66a22912df41c15cda6ca8db0f",
+      "bytes": 2867,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/Workflows/DependabotConfigurationContractTests.cs",
+      "sha256": "1749c7391d7de27526ac8a4221e49fb97c146842203fa37722491467c2262484"
+    },
+    {
+      "blob": "c1512981893eb98e7116d6405d6eec088a2d4d4f",
+      "bytes": 22783,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.Tests/Workflows/WorkflowContractTests.cs",
+      "sha256": "e87b922aa21de52ee66f41dc37ae2f76f620e5b9b4c489ba6ccab2d86c1d8827"
+    },
+    {
+      "blob": "bbe22dd2cdaeba7edcf0e2778d522e81f91a0e2a",
+      "bytes": 531,
+      "mode": "100644",
+      "path": "Legacy.Maliev.EmployeeService.slnx",
+      "sha256": "a15a96da04818867fe10e249f61351e8f5b8b63ccaca9e8ca9aff4c16c92bf5b"
+    },
+    {
+      "blob": "d37ca7d3fc67b60ae56d127370087847c63fa75e",
+      "bytes": 6516,
+      "mode": "100644",
+      "path": "README.md",
+      "sha256": "408ee2d6eaab6b3a32cead0494056d443c509c5ce28ad78c65009d9038076bf9"
+    },
+    {
+      "blob": "2e6388d2ce05c31cbe2b7de5514d3cff838d549d",
+      "bytes": 2382,
+      "mode": "100644",
+      "path": "deploy/README.md",
+      "sha256": "7e2bc054fb2645023c942797fc63e846d811eed84bca16fa1e05e391454ea943"
+    },
+    {
+      "blob": "0d67140c2473ac056e7c106d64c8ad68234017b4",
+      "bytes": 1985,
+      "mode": "100644",
+      "path": "deploy/base/deployment.yaml",
+      "sha256": "a1123ff3ca87378f6c34741468e7bfc386fa70aec7c0a456667a1d609abeb483"
+    },
+    {
+      "blob": "6a693dbe647ba19cf1393c355a175c19f3f50d22",
+      "bytes": 375,
+      "mode": "100644",
+      "path": "deploy/base/kustomization.yaml",
+      "sha256": "55e6770982c09f8d319d4870b7d7065c5dbe73f800ecfbccd8f5649f62c55a0b"
+    },
+    {
+      "blob": "f883ec7384e6d0749b37febd7b8eb29ac4a1d4e0",
+      "bytes": 828,
+      "mode": "100644",
+      "path": "deploy/base/network-policy.yaml",
+      "sha256": "e9cde7531bb7f10435accda92c279c965d4247c9f7ae53d14b286444345d31c0"
+    },
+    {
+      "blob": "a2ad4e30f2b5f20e6e3ca7d760c24cfe210b074d",
+      "bytes": 140,
+      "mode": "100644",
+      "path": "deploy/base/service-account.yaml",
+      "sha256": "96d618f0bafe2f51cb98eec59ab0f9de5aa07bffd938499db7dc71897aa6059c"
+    },
+    {
+      "blob": "30f07e52e22f429167116e3b9558aacd114df571",
+      "bytes": 246,
+      "mode": "100644",
+      "path": "deploy/base/service.yaml",
+      "sha256": "ead0548f9fd003fb137216e23b383b41d427cba76e0efd4731e07a76d0405253"
+    },
+    {
+      "blob": "afdfe143b06bfbc49e83bfb9e673dcd61bfe64f9",
+      "bytes": 5454,
+      "mode": "100644",
+      "path": "docs/administrative-conditional-edits.md",
+      "sha256": "061bee4c5c190c90b96df0292deb0887a163179c3784308e84c226fcd5676b75"
+    },
+    {
+      "blob": "939e9b5742285c3e9700dae05c02147b5f5b96f0",
+      "bytes": 3514,
+      "mode": "100644",
+      "path": "docs/coupled-home-address-edits.md",
+      "sha256": "50867c512423bfbc67112c615115b0aba712bfdbc253b8a1de1373ffde8546eb"
+    },
+    {
+      "blob": "b0faeb18a45df62d6b1682cd6e1c7fd7339dbf9b",
+      "bytes": 2926,
+      "mode": "100644",
+      "path": "docs/employee-actual-scaffold-proof-20261006.md",
+      "sha256": "13254cd881665ed782e75b4a2a2a3747572e1d6899d069562c3c5396a91ff4d9"
+    },
+    {
+      "blob": "44dec997f6dd7b724026c932e32374820db916ef",
+      "bytes": 5236,
+      "mode": "100644",
+      "path": "docs/employee-address-input-proof.md",
+      "sha256": "234835bafac2a5c07ff2dd7fe0708b3bc396c07ac3fb6f5ce3583f833f40a419"
+    },
+    {
+      "blob": "70166a03527f5f0fd7ab1f168b7007902cc9826e",
+      "bytes": 2331,
+      "mode": "100644",
+      "path": "docs/employee-administrative-email-literal-source-20261011.md",
+      "sha256": "a52cd0ec6d503b20922671c84a97750ccd570af0188ce58426efe6988cb9caec"
+    },
+    {
+      "blob": "abd59fd079e53809c0f6923472a1f506db53ed9a",
+      "bytes": 4015,
+      "mode": "100644",
+      "path": "docs/employee-authority-readonly-preflight.md",
+      "sha256": "ee05f28ffc29b2a58dceb672da204cf99ec1173ddb822b8148e6e1728bc738b6"
+    },
+    {
+      "blob": "283df12696a46f8d5c72732a75dbd652646386d6",
+      "bytes": 12392,
+      "mode": "100644",
+      "path": "docs/employee-directory-parity-design-20261001.md",
+      "sha256": "fb1f436987c8c9dcdbe5b52700ea764998d4b40ec6f8fb7abe28563678be68d4"
+    },
+    {
+      "blob": "b2d494089932c916a5b73553c4ef663873e9c190",
+      "bytes": 9176,
+      "mode": "100644",
+      "path": "docs/employee-fixture-compatibility.md",
+      "sha256": "6f65cf86efed6dfdffb0247139662e11039b076934387be4c0b36fe99267c65a"
+    },
+    {
+      "blob": "3938357df60ca69e3e18bdb38ab147721bf47542",
+      "bytes": 5708,
+      "mode": "100644",
+      "path": "docs/employee-linux-custody.md",
+      "sha256": "96209a68f6dda92e7dbe65052f9d70593e89435a3e7255d9b4f838ee8b34b768"
+    },
+    {
+      "blob": "1a1f02f1049c9867f57b13872031dd516860889f",
+      "bytes": 8235,
+      "mode": "100644",
+      "path": "docs/employee-metadata-proof.md",
+      "sha256": "73058ecda9b666e52ae3d8803796711bf87a9acc5c68fd4a10d8ad03f81b1bba"
+    },
+    {
+      "blob": "d3c64a813015ab066521f798a9ee7b2356fec963",
+      "bytes": 2157,
+      "mode": "100644",
+      "path": "docs/employee-no-sdk-controller.md",
+      "sha256": "d46bb53f4a5c2483102c4442b9abf4bb1ce7f0664a9521e8b2b2ef5bfb8082c3"
+    },
+    {
+      "blob": "e09daaaa2a1cfab1341dfc1f2b79bbea5e119e99",
+      "bytes": 3887,
+      "mode": "100644",
+      "path": "docs/employee-owned-receipts.md",
+      "sha256": "b056f48d5dd632d77e0b9c9792b7b8e10016907b1222adbbadbee29791fdd10e"
+    },
+    {
+      "blob": "a4d949e49c7eea01e1fc26e33e596e6cf2732809",
+      "bytes": 3863,
+      "mode": "100644",
+      "path": "docs/employee-owner-source-intake.md",
+      "sha256": "23987da66f7f49e5a928ec9ec7d9de490ec4f2c9aeaa2ec0e22776d76c7088e7"
+    },
+    {
+      "blob": "b47289d31341592410e00b075eb6b019c0eb86c7",
+      "bytes": 3013,
+      "mode": "100644",
+      "path": "docs/employee-qualification-controller.md",
+      "sha256": "622051a770b65a7c815b7b5ecf2497abb4dd846fc8f410c00141865f25c95279"
+    },
+    {
+      "blob": "1abd2284af5b44d22e5b85ca2b62baf55f3195ee",
+      "bytes": 16633,
+      "mode": "100644",
+      "path": "docs/employee-route-acceptance-design-20261001.md",
+      "sha256": "96ac56a26987cd9f6b560398068701dd54531a382cdf2f1df5aa0b9300af067d"
+    },
+    {
+      "blob": "36db0948a5d1ba04cbd14a0b8d268ef4b15d41d8",
+      "bytes": 10090,
+      "mode": "100644",
+      "path": "docs/employee-self-profile-null-phone-20261001.md",
+      "sha256": "3df617d7edadd259e7affbfee06fdf026d5b6481cc9631b03693fe500c6daf32"
+    },
+    {
+      "blob": "9fac083de5955cb1b7dab8e9fdb2023c2fe4539f",
+      "bytes": 2290,
+      "mode": "100644",
+      "path": "docs/employee-signature-bucket-literal-source-20261011.md",
+      "sha256": "04bcdbe2299bd380628b54ade1e8bbd57fbbaa28558d168635f7009cd0ff78e1"
+    },
+    {
+      "blob": "0d785576739657579c652b3d0cbb9f0aab64b1e7",
+      "bytes": 2850,
+      "mode": "100644",
+      "path": "docs/employee-signature-input-proof.md",
+      "sha256": "f7b7cc50ec7ce53040305f449a25d7842b07bda358d9f3e1737b53d3fff51311"
+    },
+    {
+      "blob": "782432c89953bf94d25a039869783dd40f18b7ae",
+      "bytes": 1928,
+      "mode": "100644",
+      "path": "docs/employee-significant-search-source-20261006.md",
+      "sha256": "62d0c11e54411d2597179745f549f5bcb381aa17a3eda6568b676b7eb1827926"
+    },
+    {
+      "blob": "0a31b6b98ee95b353b69ff3e5b4a113cf3f8c879",
+      "bytes": 2165,
+      "mode": "100644",
+      "path": "docs/employee-stored-search-field-proof-20261006.md",
+      "sha256": "10fb384ad1889957cc3ef9b1dbd4c029d2ca3464677e4e1c3ed50139efb07342"
+    },
+    {
+      "blob": "6164594c18838fa1f4864146bc7302a0e0d65118",
+      "bytes": 10973,
+      "mode": "100644",
+      "path": "docs/original-native-logging-source-cohort.json",
+      "sha256": "39be4a381527a88ef41f1761a4c821a4741ad4a095934c83c98a1e85cd0df4b3"
+    },
+    {
+      "blob": "3596485a0e20fb922bffc68579fc7a9e2062763b",
+      "bytes": 759,
+      "mode": "100644",
+      "path": "docs/original-native-logging-source-cohort.md",
+      "sha256": "71f0f0dbb386da9beddbcd155dc84ed32599b871d3a96ffd28d8877a62548020"
+    },
+    {
+      "blob": "765346e5343d46ac83654843869dc06b65b2bdc4",
+      "bytes": 197,
+      "mode": "100644",
+      "path": "nuget.config",
+      "sha256": "aec93b5637ab6d62470979a008990a4a336a287ab83a3f2541849ae735674055"
+    },
+    {
+      "blob": "b47c8d23651f11ea8366bb63f4520fb8de6c6df3",
+      "bytes": 515,
+      "mode": "100644",
+      "path": "scripts/dependency-predecessors/main5f-00.bin",
+      "sha256": "b03b93e505f9bd0f5d396c5041d9b35d6cfccb454384ba8151e55e05edf45083"
+    },
+    {
+      "blob": "4198649b29c8b5260e37cd03ff312a8db3cfff2b",
+      "bytes": 3008,
+      "mode": "100644",
+      "path": "scripts/dependency-predecessors/main5f-01.bin",
+      "sha256": "07326d6bfcc3501cbc1fbd7838b31c85191bfc3f297179fb4677aea8c8a6106a"
+    },
+    {
+      "blob": "2a670ed11a288fc73f65344cedcb48055afe7fe2",
+      "bytes": 1170,
+      "mode": "100644",
+      "path": "scripts/dependency-predecessors/main5f-02.bin",
+      "sha256": "9a2a6618927467a2abf194f72e5adc91a12c8d0c3842b2b4b720ccea330c89a3"
+    },
+    {
+      "blob": "de3666bf2716b65b452449cf715cc9bd17d69a0d",
+      "bytes": 26237,
+      "mode": "100644",
+      "path": "scripts/dependency-predecessors/main5f-03.bin",
+      "sha256": "b865e2d071daecc8fadf2714d08efa95d1a041f1081efd1277522f649daeb07f"
+    },
+    {
+      "blob": "45f046f70f50c7fcfef01e5895476339bd41feed",
+      "bytes": 22393,
+      "mode": "100644",
+      "path": "scripts/dependency-predecessors/main5f-04.bin",
+      "sha256": "d868ac9911bab66380edd31fa2c3693bf62094fbe83390539e9838dec9c607cb"
+    },
+    {
+      "blob": "7fca9132e3f8507e5712cd95e3094d14846b77fc",
+      "bytes": 175392,
+      "mode": "100644",
+      "path": "scripts/dependency-predecessors/main5f-05.bin",
+      "sha256": "10550cd1c29de6279e5daa0669bf9a8bdc18a5dd9f04962c82dfe542e4fce77c"
+    },
+    {
+      "blob": "4cb4073a1269f883f6c396056a6adbd88202e144",
+      "bytes": 81339,
+      "mode": "100644",
+      "path": "scripts/dependency-predecessors/main5f-06.bin",
+      "sha256": "78abbc26b74b8854cff5dbc13cb71607619067c8e0b7253be19fde589e017b32"
+    },
+    {
+      "blob": "227a4ff556f4acc1139f6798936ca354fe7e4273",
+      "bytes": 9396,
+      "mode": "100644",
+      "path": "scripts/dependency-predecessors/main5f-07.bin",
+      "sha256": "f9b6397773af87a557fb2162f74b7799c983e3b6121dc3946605ff9aab37c152"
+    },
+    {
+      "blob": "f5bed6b3a0c3df0feb80d3ecfe83725506cc33c9",
+      "bytes": 44724,
+      "mode": "100644",
+      "path": "scripts/dependency-predecessors/main5f-08.bin",
+      "sha256": "321f05bb6d9461bba41a52561aae12a8e384f9cba4cedd9b56731552f0bf603c"
+    },
+    {
+      "blob": "f3ae2ddcfc020883f7dc05a414db8292904089db",
+      "bytes": 16161,
+      "mode": "100644",
+      "path": "scripts/dependency-predecessors/main5f-09.bin",
+      "sha256": "b2500a824600e88cd3c5a16eec78570ec2ba5df151443da826f3ddb3b34084d9"
+    },
+    {
+      "blob": "6a9dfa44bd61e3f76098147e1c72aed570dbfb58",
+      "bytes": 22091,
+      "mode": "100644",
+      "path": "scripts/dependency-predecessors/main5f-10.bin",
+      "sha256": "18040dc2f18178ca9d9508ac948b066e2b6bda94e8eb838d48da3dda5e5316c0"
+    },
+    {
+      "blob": "ca97645ef6d3441123726b7689ed1f6bc3eb2b3f",
+      "bytes": 28228,
+      "mode": "100644",
+      "path": "scripts/dependency-predecessors/main5f-11.bin",
+      "sha256": "2bc98b97de2b8a9622a38222635442e8958699252737168640b1fe254eb4fdb8"
+    },
+    {
+      "blob": "475804f75dbbe49b07bec93b35465198cbd9bc1f",
+      "bytes": 9830,
+      "mode": "100644",
+      "path": "scripts/dependency-predecessors/main5f-12.bin",
+      "sha256": "d1c28a01d050e9fbaefcef7d0450892a39233cdfb251be82f5f99fbcdf9bbb21"
+    },
+    {
+      "blob": "408eb6e8a5022c57ad4e11221de78eb717595789",
+      "bytes": 254408,
+      "mode": "100644",
+      "path": "scripts/employee-address-input-proof.json",
+      "sha256": "1cc82290e49adbf1c2817fc50ce116f96fa3036115e201b7a6766db8a7dcbd11"
+    },
+    {
+      "blob": "09d54b198c80f95237d59756cc4a25d75a5e29c8",
+      "bytes": 751,
+      "mode": "100644",
+      "path": "scripts/employee-authority-hosted-requirements.txt",
+      "sha256": "773b8a829b5ba11dd3f7fd107835058f5403fa4bb457f64b1118ad088b8bc49f"
+    },
+    {
+      "blob": "4932749bf6d83ddf3b56dada38986e1e7fefe67c",
+      "bytes": 143021,
+      "mode": "100644",
+      "path": "scripts/employee-metadata-roster.json",
+      "sha256": "02d71b13deb87f1ecbb9ec25e33b847e9babc6094991fdf81ee07eb39abb1979"
+    },
+    {
+      "blob": "65e1eabee3eeb86b13745bbafcea510f1ab69c35",
+      "bytes": 183524,
+      "mode": "100644",
+      "path": "scripts/employee-metadata-source-successor.json",
+      "sha256": "385d8c12fbbe13d7a21db88620fbe12eace8d6b57d3716137da9970e6310c5d8"
+    },
+    {
+      "blob": "dc95e553f8887fe29a9013a505d09f57d7c95c03",
+      "bytes": 89005,
+      "mode": "100644",
+      "path": "scripts/employee-pagination-focused-manifest.json",
+      "sha256": "82124d3ae700708894025f950e01463c2f5a34b288f653c0c584067e79375790"
+    },
+    {
+      "blob": "45bd70de06821f3273692204dd4d700a43d28a2a",
+      "bytes": 208593,
+      "mode": "100644",
+      "path": "scripts/employee-signature-input-proof.json",
+      "sha256": "3077ca5beeed96da1ad5458f567a5f19a0af81da3aead3b5cffcef9c674b74ab"
+    },
+    {
+      "blob": "cdaede4e7e7f684043910394d862eab0a986f95c",
+      "bytes": 178090,
+      "mode": "100644",
+      "path": "scripts/employee-source-packet/baseline.zip",
+      "sha256": "9cb9ef36baef00167a82b9654bb6902f21762406dc9e7d5fa1ceb0495e36d843"
+    },
+    {
+      "blob": "6de816d32edeb0998c9915817946f9cc91bf182d",
+      "bytes": 178143,
+      "mode": "100644",
+      "path": "scripts/employee-source-packet/candidate.zip",
+      "sha256": "dd87ece9ef841e8cee48c691224ad78367eebc9895c897cdae7d44ae7942e57e"
+    },
+    {
+      "blob": "b0aad7d0d6c52f553cc449dbf5847c895c4b034a",
+      "bytes": 261264,
+      "mode": "100644",
+      "path": "scripts/employee-source-packet/dependencies.zip",
+      "sha256": "703a4134194b5c895afb2e5f55117dcb13a9a51df7e285309a519e8a30e380a2"
+    },
+    {
+      "blob": "67794ba553ec5478f8aa56ba2b37435f9381ac68",
+      "bytes": 200627,
+      "mode": "100644",
+      "path": "scripts/employee-source-policy.json",
+      "sha256": "88507d27eeee6b7b4095bb556a5c7d1fc2d1b859786d0d5ba891c5bada0be895"
+    },
+    {
+      "blob": "227a4ff556f4acc1139f6798936ca354fe7e4273",
+      "bytes": 9396,
+      "mode": "100644",
+      "path": "scripts/employee_artifact_transport_profile.py",
+      "sha256": "f9b6397773af87a557fb2162f74b7799c983e3b6121dc3946605ff9aab37c152"
+    },
+    {
+      "blob": "d64ba282b5457ca7e78ddd24517d458808f8adc2",
+      "bytes": 9407,
+      "mode": "100644",
+      "path": "scripts/employee_authority.py",
+      "sha256": "1d19033025cf0a7a7cee56259f34fe91519356a47a04b2b8ef35e1668bbacc25"
+    },
+    {
+      "blob": "509e90f6fd2cf3578c59217baf69ed08de2dc1e8",
+      "bytes": 33549,
+      "mode": "100644",
+      "path": "scripts/employee_dependency_profile.py",
+      "sha256": "6113db137bb6bb5d1b74f0ddbae64d6b53b7fd8b5c07b8ce80569ba62532beb0"
+    },
+    {
+      "blob": "6d2d309b75ab87fe9d5f3dc6d173b28d52087bc7",
+      "bytes": 55741,
+      "mode": "100644",
+      "path": "scripts/employee_fixture_compatibility.py",
+      "sha256": "2d8dd9f007bd4657949c654f0ce12afd17e516a5f413a7875f2ebe05fbee9f5f"
+    },
+    {
+      "blob": "4935e2a1e2107229cc77e56db56e2dbb642f20b6",
+      "bytes": 15006,
+      "mode": "100644",
+      "path": "scripts/employee_fixture_registry_compatibility.py",
+      "sha256": "ce1ae3e47800c8dbb66fd8d3ed0658e10ac66d5c170df76e15f60fe38f24e15c"
+    },
+    {
+      "blob": "580bfa5d9835bb3365ef31d68a2a0b27ec2e82d2",
+      "bytes": 39148,
+      "mode": "100644",
+      "path": "scripts/employee_linux_custody.py",
+      "sha256": "8c3e7d9f4e17a0e4ede890b64c039f106c82d1d5be10e86a1bd607c3b4c47e5b"
+    },
+    {
+      "blob": "d4e704cb79fdcae3685bb8c052e08de42733d009",
+      "bytes": 11323,
+      "mode": "100644",
+      "path": "scripts/employee_linux_qualification.py",
+      "sha256": "b9e5ac35f11ecf0b06fcd8ff3b7793a10fbd59010935d78c4611fe698bb7988a"
+    },
+    {
+      "blob": "a6d614ebaf4df717b78366fdc94d9ccd1eb6adcb",
+      "bytes": 8864,
+      "mode": "100644",
+      "path": "scripts/employee_linux_readonly_helpers.py",
+      "sha256": "10696261b8ea4291593993cfd9070ceb3b9843b494f08067a2013330b148b1af"
+    },
+    {
+      "blob": "69b69b196159bea8eb9b735e4108da5753643e67",
+      "bytes": 44102,
+      "mode": "100644",
+      "path": "scripts/employee_linux_sdk_owner.py",
+      "sha256": "8618a2ca9bd01f02e108303b78cfafd9a8b68d6a987026381e24bb7ea5c77d69"
+    },
+    {
+      "blob": "0c89aa6e8de92feba1a4c9419439b3e2f44395bd",
+      "bytes": 4825,
+      "mode": "100644",
+      "path": "scripts/employee_no_sdk_controller.py",
+      "sha256": "10388dadf5fe5c1ebf0dcfeda25098652644ecc658a30c449ecc3ddb7b06ddc9"
+    },
+    {
+      "blob": "fe605c5c0889757c9014a1b10a4c4edc158300d6",
+      "bytes": 6805,
+      "mode": "100644",
+      "path": "scripts/employee_owned_receipts.py",
+      "sha256": "3b3a97c3ea9b96dbdd712effddec9a2db2ae0877fd20df6b6d789b1864ba646f"
+    },
+    {
+      "blob": "9fd7137e326ee0f6a1c8a84e6755826813b70aba",
+      "bytes": 15302,
+      "mode": "100644",
+      "path": "scripts/employee_phase_contract.py",
+      "sha256": "a0100ee0a6c54f9f561e0c57e06b1aa49f5f9ed32d45b381347cea642ee0745c"
+    },
+    {
+      "blob": "431f79bb4227cb40b901fe26fdf429ada20ddd9f",
+      "bytes": 8692,
+      "mode": "100644",
+      "path": "scripts/employee_qualification_controller.py",
+      "sha256": "8c99d2270dfe2b714b9a0260585705e182289dc8eb5298c4c9c67a89bc9195c7"
+    },
+    {
+      "blob": "8b061ce57af4d64de69ed1445f0dd3aeb0b81045",
+      "bytes": 8151,
+      "mode": "100644",
+      "path": "scripts/employee_source_intake.py",
+      "sha256": "04f8c9c52da26684429f9d006c7f55569215eb12c8cf9a99b6fa091c3394bb6c"
+    },
+    {
+      "blob": "cab6997ff2af48bdd4ac7e9240cd12d01e5b3190",
+      "bytes": 12296,
+      "mode": "100644",
+      "path": "scripts/sealed_source_capsule.py",
+      "sha256": "44a8a5accac9da11422d606be02fe28487642215df511b5f1c4284296a453ee2"
+    },
+    {
+      "blob": "b9f6e8369c65e93f18a6940bd2881970002aa43a",
+      "bytes": 10206,
+      "mode": "100644",
+      "path": "scripts/test_employee_address_input_proof.py",
+      "sha256": "db653d716ad207aeaea2327e0a5231787cbe2e102e879f7d12b7b9e49a87bf31"
+    },
+    {
+      "blob": "a7c33aa2e31235211ceff64e01b17bb099134969",
+      "bytes": 8598,
+      "mode": "100644",
+      "path": "scripts/test_employee_authority.py",
+      "sha256": "9bdbe6638e850bb54a7bf960e21e40eb87367887cb25ff37da99aa0d1c7fff05"
+    },
+    {
+      "blob": "2c7806460e9f3a82eb659e933c98797855588c14",
+      "bytes": 7336,
+      "mode": "100644",
+      "path": "scripts/test_employee_custody_descriptors.py",
+      "sha256": "2d37530a194e96c1fc703df704c0034eac526269aff2ed73ce13a45351c648fc"
+    },
+    {
+      "blob": "c50d7f360f9612b761832fc1721abec5e24c43f6",
+      "bytes": 13833,
+      "mode": "100644",
+      "path": "scripts/test_employee_dependency_profile.py",
+      "sha256": "6e56c5f69dba1eb34bb2327769d2cd58eb04dc11e6aa74a794fdafe360b7d4b7"
+    },
+    {
+      "blob": "eb75f2a0b1dfadaf39fe21cd927c5c98b7a5b81c",
+      "bytes": 26842,
+      "mode": "100644",
+      "path": "scripts/test_employee_fixture_compatibility.py",
+      "sha256": "1101b5d432625d9df8af56562062439fcae49ee522a5a74312fede7ca107e367"
+    },
+    {
+      "blob": "1e4f93f5de70270ed4f94c57982f21b92ad35632",
+      "bytes": 9135,
+      "mode": "100644",
+      "path": "scripts/test_employee_fixture_registry_compatibility.py",
+      "sha256": "e8a4c6c572ee6d27445bdfb7a0548d413437c37865b6bee1302395de24981f3f"
+    },
+    {
+      "blob": "ec075b3faca43c2d20707235757f0024b3f2f85c",
+      "bytes": 16995,
+      "mode": "100644",
+      "path": "scripts/test_employee_linux_custody.py",
+      "sha256": "00bab4eafe9d194cc08d6f5d4df9769f861df9ebbfb3a17a48be6b2df7b37fbb"
+    },
+    {
+      "blob": "8640eef6bcb1aae775b80f48dc607c9bc2ec1f9e",
+      "bytes": 10407,
+      "mode": "100644",
+      "path": "scripts/test_employee_linux_qualification.py",
+      "sha256": "37295ec2837c7bbbad51db93b872fbb283e194a425a6247145f03d4023f067c9"
+    },
+    {
+      "blob": "6bfa51ec2cabb5ae38d7e631617c110468d14b32",
+      "bytes": 14879,
+      "mode": "100644",
+      "path": "scripts/test_employee_linux_sdk_owner.py",
+      "sha256": "80732e58ed650f7b6b01386ca1b8fc5262416674ec85d4ca874b4b3431d509b5"
+    },
+    {
+      "blob": "e4685baccfbe3c198eca7f043216f7616a432de9",
+      "bytes": 44851,
+      "mode": "100644",
+      "path": "scripts/test_employee_metadata_proof.py",
+      "sha256": "00e0425ed56d99a28a0ad8db3871d44450dcc10b2161b0e481d42203f552db5b"
+    },
+    {
+      "blob": "7a1d3bf94d6383db1c9a478f86d0740d39cd69ac",
+      "bytes": 7377,
+      "mode": "100644",
+      "path": "scripts/test_employee_no_sdk_controller.py",
+      "sha256": "a213787720101554ae273f8d9a819ce5d120096d1afe1aa19d871d60b9286ae9"
+    },
+    {
+      "blob": "499931184caa6a200ca1c72d07814dbd29dc7f97",
+      "bytes": 11466,
+      "mode": "100644",
+      "path": "scripts/test_employee_owned_receipts.py",
+      "sha256": "21e13f8a4fbab691d3c4ad2fb267ce079664281e621a96e6f016b5b89db0dcac"
+    },
+    {
+      "blob": "b45fb421e0073eda89f22b9eddd373e89b39eb05",
+      "bytes": 16288,
+      "mode": "100644",
+      "path": "scripts/test_employee_pagination_focused_validator.py",
+      "sha256": "27f244d5ea9d0980fcb0b1e8cff9af5ef125e033c6e49e755157757fd5ce84f4"
+    },
+    {
+      "blob": "749bdb14dc6027fe45204e09a0c903c2c6564281",
+      "bytes": 9366,
+      "mode": "100644",
+      "path": "scripts/test_employee_phase_contract.py",
+      "sha256": "1b863c4370309696b42649dcb800ada80f967c5474ef5d91ce82fd40eda4727e"
+    },
+    {
+      "blob": "2c35183cf469e838833d091ede1c644bb0983001",
+      "bytes": 6615,
+      "mode": "100644",
+      "path": "scripts/test_employee_qualification_controller.py",
+      "sha256": "d0dba3f7f2194b38c42b77a8411eae5b707cd1078c8a04bd8c4174dec0259738"
+    },
+    {
+      "blob": "e7740a839ca5dcbc4ab121291aa7c7f0f17572a3",
+      "bytes": 10208,
+      "mode": "100644",
+      "path": "scripts/test_employee_signature_input_proof.py",
+      "sha256": "10f6da521f9414bb4583ec55fe15ae5c0075b3d36fd68e0b1a393200f75f8eff"
+    },
+    {
+      "blob": "46992796020f0a8fca4ecc375559605388000d20",
+      "bytes": 5892,
+      "mode": "100644",
+      "path": "scripts/test_employee_source_intake.py",
+      "sha256": "009663d5d1441a9abfac32d9a37978f6ed7efaf1c532acab0b2fd24306f57863"
+    },
+    {
+      "blob": "25c8cdfc529260865733c371eec24a54cdc65db7",
+      "bytes": 166836,
+      "mode": "100644",
+      "path": "scripts/transport-predecessors/employee-metadata-before-artifact7.json",
+      "sha256": "8a3e3b4023fa9c7b3c30b7ab592b34bded58a3cadca1c7ec2f90ebae967ffbe4"
+    },
+    {
+      "blob": "d856be3d5bc42e7d122208884aca51a159f9345c",
+      "bytes": 76414,
+      "mode": "100644",
+      "path": "scripts/transport-predecessors/employee-pagination-before-artifact7.json",
+      "sha256": "426ad58ed350a3f8e84a8de737b783b39306b2d2c443137fbc20e163c04cdddf"
+    },
+    {
+      "blob": "2c3fbba3b8f251e561f298ad80bac4c1a40ac9cf",
+      "bytes": 22225,
+      "mode": "100644",
+      "path": "scripts/transport-predecessors/workflow-contract-before-artifact7.cs.txt",
+      "sha256": "b52d36f9fc6784d9e6ab767c5639e71d018a11a2561d4423c0a3894fbe4f84ca"
+    },
+    {
+      "blob": "6aae67d556e087177a75a80478abe37943c717a5",
+      "bytes": 2073,
+      "mode": "100644",
+      "path": "scripts/verify-runner-coverage.py",
+      "sha256": "c28c0eaf27c0c781110cf2130cb94bc042ff2e7e22f587d684d3caef763a64ae"
+    },
+    {
+      "blob": "82cb49ddf77c2d90bf940cb65b95c2d079ff5e30",
+      "bytes": 22100,
+      "mode": "100644",
+      "path": "scripts/verify_employee_address_input_proof.py",
+      "sha256": "617882a3825ec108f55d920383c247fd41870844a35eb74b74b250fb27a9cacf"
+    },
+    {
+      "blob": "91e5bd995956de831a78de8f0bdb4a60ce19202c",
+      "bytes": 28239,
+      "mode": "100644",
+      "path": "scripts/verify_employee_metadata_proof.py",
+      "sha256": "8b5153693f71495ee61db8f4791e899f74e52166f5251d8c0178db46c5cb2194"
+    },
+    {
+      "blob": "b122e90617e1a5371c9f14d4e9ad8f54057fb202",
+      "bytes": 9822,
+      "mode": "100644",
+      "path": "scripts/verify_employee_pagination_focused.py",
+      "sha256": "64efa0311fe97911a2fc4ecbb03316f412de4ee434ab9fc79e48aef1421d8c0b"
+    },
+    {
+      "blob": "a82e3c565be68e2c345ae212515059ce08d0c481",
+      "bytes": 8904,
+      "mode": "100644",
+      "path": "scripts/verify_employee_signature_input_proof.py",
+      "sha256": "a00f29ec275cd032dcfed51ac8aaf079a5d70ee45a5a511a95b69fdc51f01990"
+    },
+    {
+      "blob": "4084d5406237df28bb094ccf6bba129fbdad7b2e",
+      "bytes": 10503,
+      "mode": "100644",
+      "path": "tooling/Test-EmployeeScaffoldContract.ps1",
+      "sha256": "35525b46c92841f3637343ac88cea263d77ff926d383c789ab744b91b6d4c07f"
+    }
+  ],
+  "exactTransforms": [
+    {
+      "after": {
+        "blob": "703c0184fc7f210e0df9192df8fbdeab3ae0600b",
+        "bytes": 2209,
+        "mode": "100644",
+        "path": ".github/workflows/_build-and-test.yml",
+        "sha256": "ea7b3da45b4953a0d6e55d47da1ff8ae00fbb5accd7c6a3467d83755138010e4"
+      },
+      "archive": "predecessor/00.bin",
+      "before": {
+        "blob": "cebf77c6cbd72e27aa90195c20c55ac2e6cece09",
+        "bytes": 2174,
+        "mode": "100644",
+        "path": ".github/workflows/_build-and-test.yml",
+        "sha256": "66c34cd0b01b5a750a172842183c865d6d295f715bf153ef6369241c377008c4"
+      },
+      "path": ".github/workflows/_build-and-test.yml"
+    },
+    {
+      "after": {
+        "blob": "899af90b791979900efae96e651c54ee43b87f3a",
+        "bytes": 515,
+        "mode": "100644",
+        "path": "Directory.Build.props",
+        "sha256": "6c297effd2befe5612e4bc6330bf9c97469dcc9892c5dc8dba5770e70d07dd4e"
+      },
+      "archive": "predecessor/01.bin",
+      "before": {
+        "blob": "da83d69d946c60539143c7009ffa5adc953f76ad",
+        "bytes": 515,
+        "mode": "100644",
+        "path": "Directory.Build.props",
+        "sha256": "e67e4d1fcc79cd080b065e8abb8b7b88898462e22389a1c1de7232b305f2bf79"
+      },
+      "path": "Directory.Build.props"
+    },
+    {
+      "after": {
+        "blob": "039bc16a1b12c54d9ff3e75f1f60379b7a773a2e",
+        "bytes": 1398,
+        "mode": "100644",
+        "path": "Legacy.Maliev.EmployeeService.Api/Dockerfile",
+        "sha256": "7cbbac28960f186e11a00c46944875f363d5c267f2dd6899f45f89e612dd35f3"
+      },
+      "archive": "predecessor/02.bin",
+      "before": {
+        "blob": "1c74f50b72e71bc10c0b5c5b8f5625215373b990",
+        "bytes": 1193,
+        "mode": "100644",
+        "path": "Legacy.Maliev.EmployeeService.Api/Dockerfile",
+        "sha256": "a6a627c1b7b6669d1d5167b3d73cf47e18a99a77cedec22320bc16e40efa0df4"
+      },
+      "path": "Legacy.Maliev.EmployeeService.Api/Dockerfile"
+    },
+    {
+      "after": {
+        "blob": "e1c70dde7d97f287bd0c80169abfc33b5503a3d3",
+        "bytes": 3184,
+        "mode": "100644",
+        "path": "Legacy.Maliev.EmployeeService.Api/Legacy.Maliev.EmployeeService.Api.csproj",
+        "sha256": "f7a7d3398be14bf9dc09a58df776c985e8089ce43f63748d3ec21daca40ee365"
+      },
+      "archive": "predecessor/03.bin",
+      "before": {
+        "blob": "caaa14009746e9006004980563ebb273e2242757",
+        "bytes": 3185,
+        "mode": "100644",
+        "path": "Legacy.Maliev.EmployeeService.Api/Legacy.Maliev.EmployeeService.Api.csproj",
+        "sha256": "50bdfb2c763f644e5706d8e76bf74e264919a78380c3447005077db9d11fcf1d"
+      },
+      "path": "Legacy.Maliev.EmployeeService.Api/Legacy.Maliev.EmployeeService.Api.csproj"
+    },
+    {
+      "after": {
+        "blob": "60bee7c1140e28531ea706d9b25b92172972cb9d",
+        "bytes": 476,
+        "mode": "100644",
+        "path": "Legacy.Maliev.EmployeeService.Application/Legacy.Maliev.EmployeeService.Application.csproj",
+        "sha256": "7e849c2c399885f6db57cf6def74a529668bca94fe717d1e0adff318fd6a8298"
+      },
+      "archive": "predecessor/04.bin",
+      "before": {
+        "blob": "690ac5c28dcedd9ea951b031bfd9deddbbc9bcaa",
+        "bytes": 476,
+        "mode": "100644",
+        "path": "Legacy.Maliev.EmployeeService.Application/Legacy.Maliev.EmployeeService.Application.csproj",
+        "sha256": "6bfd68d42a5fc4c333efbaf9e1597ce86703e5a8bc65721c07cc797eee74da6f"
+      },
+      "path": "Legacy.Maliev.EmployeeService.Application/Legacy.Maliev.EmployeeService.Application.csproj"
+    },
+    {
+      "after": {
+        "blob": "ff4bdd8696d84267e5c301f350d7cfde9e68adf5",
+        "bytes": 980,
+        "mode": "100644",
+        "path": "Legacy.Maliev.EmployeeService.Data/Legacy.Maliev.EmployeeService.Data.csproj",
+        "sha256": "edc3538f48579c3101a94f6bcff2ef7eb52473aa3a45a58829beaa9a304ac376"
+      },
+      "archive": "predecessor/05.bin",
+      "before": {
+        "blob": "e8e53e8abf9dc3344124a4e2e82c1f03b8fd6e81",
+        "bytes": 1170,
+        "mode": "100644",
+        "path": "Legacy.Maliev.EmployeeService.Data/Legacy.Maliev.EmployeeService.Data.csproj",
+        "sha256": "f44dec95237a218847ff3f2e6368b8f74da340cfee96180ff4d9a23dda0460df"
+      },
+      "path": "Legacy.Maliev.EmployeeService.Data/Legacy.Maliev.EmployeeService.Data.csproj"
+    },
+    {
+      "after": {
+        "blob": "895ab2332f7c402753731c11e52f908e5c57359c",
+        "bytes": 327,
+        "mode": "100644",
+        "path": "Legacy.Maliev.EmployeeService.Domain/Legacy.Maliev.EmployeeService.Domain.csproj",
+        "sha256": "6304d366851c928e9f23aa67d796211460b9577b73b7775dc56236b71b708d50"
+      },
+      "archive": "predecessor/06.bin",
+      "before": {
+        "blob": "51addf44ecf979d69d9d77527d402f14c06a4fa5",
+        "bytes": 327,
+        "mode": "100644",
+        "path": "Legacy.Maliev.EmployeeService.Domain/Legacy.Maliev.EmployeeService.Domain.csproj",
+        "sha256": "0aec8d23fc31d062753209091db0c1b51aef9b67e0ed3626bf0dee66e38dc118"
+      },
+      "path": "Legacy.Maliev.EmployeeService.Domain/Legacy.Maliev.EmployeeService.Domain.csproj"
+    },
+    {
+      "after": {
+        "blob": "4d8aac9f47b9b1e003965023fb4e472c5ba4e4f3",
+        "bytes": 7885,
+        "mode": "100644",
+        "path": "Legacy.Maliev.EmployeeService.Tests/DeliveryContractTests.cs",
+        "sha256": "2d730a7c8f81eb89f708863291e66e8903df5fb2c1f433f0e1fc2f3b78b76f48"
+      },
+      "archive": "predecessor/07.bin",
+      "before": {
+        "blob": "9d7010b47777c248217672e238ef925903297c95",
+        "bytes": 7727,
+        "mode": "100644",
+        "path": "Legacy.Maliev.EmployeeService.Tests/DeliveryContractTests.cs",
+        "sha256": "e997edafc5a7f907b3d39db087a9cac01d1e499e1d8aeb5892d4f65e672220ba"
+      },
+      "path": "Legacy.Maliev.EmployeeService.Tests/DeliveryContractTests.cs"
+    },
+    {
+      "after": {
+        "blob": "d0635ec54634d96c356e6aef916c797a86239159",
+        "bytes": 26213,
+        "mode": "100644",
+        "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeScaffoldRuntimeProof.cs",
+        "sha256": "3c895b5623a2b28e2794abf6d03f8d2023a471db1528ca6d3c7d93b62337c933"
+      },
+      "archive": "predecessor/08.bin",
+      "before": {
+        "blob": "f3d9f67c3da4a080a36e902451197c8f3d228f55",
+        "bytes": 26237,
+        "mode": "100644",
+        "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeScaffoldRuntimeProof.cs",
+        "sha256": "72be4a6c10406a11c6461a989ee702b94586ae8724dceaf05d1f6c21b5bbf665"
+      },
+      "path": "Legacy.Maliev.EmployeeService.Tests/EmployeeScaffoldRuntimeProof.cs"
+    },
+    {
+      "after": {
+        "blob": "28226781d47dceaa29a2f08296bbb9f592b0aab2",
+        "bytes": 1765,
+        "mode": "100644",
+        "path": "Legacy.Maliev.EmployeeService.Tests/Legacy.Maliev.EmployeeService.Tests.csproj",
+        "sha256": "e33f494a08cf0adc8f72fc12abe529fc87166428483ec3a569875eda8caa6adf"
+      },
+      "archive": "predecessor/09.bin",
+      "before": {
+        "blob": "2b5fa9c4152e6ff5a6579e846790b0073883af38",
+        "bytes": 1765,
+        "mode": "100644",
+        "path": "Legacy.Maliev.EmployeeService.Tests/Legacy.Maliev.EmployeeService.Tests.csproj",
+        "sha256": "1af678daefa30a199fe78731b352e7ae4a705496992c875910814a62806c8474"
+      },
+      "path": "Legacy.Maliev.EmployeeService.Tests/Legacy.Maliev.EmployeeService.Tests.csproj"
+    },
+    {
+      "after": {
+        "blob": "158c2ef2c00c5d400383e64a5c404a7ea863a8bd",
+        "bytes": 12788,
+        "mode": "100644",
+        "path": "Legacy.Maliev.EmployeeService.Tests/Startup/StartupFailureAcceptanceTests.cs",
+        "sha256": "51a7fc6e15eee4f41f9577f68ae56c8657c8729aeb860b80bf3b83573ec8b4ad"
+      },
+      "archive": "predecessor/10.bin",
+      "before": {
+        "blob": "f37682d2d40c1fcc0572fb73610f21e510ecce4a",
+        "bytes": 12788,
+        "mode": "100644",
+        "path": "Legacy.Maliev.EmployeeService.Tests/Startup/StartupFailureAcceptanceTests.cs",
+        "sha256": "edeb25101ff60f473e0b5d2b9cccb6b4a24790fdb2285e8f0445c7c114cad2a6"
+      },
+      "path": "Legacy.Maliev.EmployeeService.Tests/Startup/StartupFailureAcceptanceTests.cs"
+    },
+    {
+      "after": {
+        "blob": "c1512981893eb98e7116d6405d6eec088a2d4d4f",
+        "bytes": 22783,
+        "mode": "100644",
+        "path": "Legacy.Maliev.EmployeeService.Tests/Workflows/WorkflowContractTests.cs",
+        "sha256": "e87b922aa21de52ee66f41dc37ae2f76f620e5b9b4c489ba6ccab2d86c1d8827"
+      },
+      "archive": "predecessor/11.bin",
+      "before": {
+        "blob": "660f29f031bb7592a2f08910e3711c9eb4e5e50d",
+        "bytes": 22393,
+        "mode": "100644",
+        "path": "Legacy.Maliev.EmployeeService.Tests/Workflows/WorkflowContractTests.cs",
+        "sha256": "85e735a18abbe0df1944b55cad52fbac0115f84cdcb8f4e853ae4bd1c094175f"
+      },
+      "path": "Legacy.Maliev.EmployeeService.Tests/Workflows/WorkflowContractTests.cs"
+    }
+  ],
+  "grants": {
+    "executionGranted": false,
+    "runtimeQualified": false,
+    "sdkGranted": false
+  },
+  "historicalManifest": {
+    "blob": "65e1eabee3eeb86b13745bbafcea510f1ab69c35",
+    "bytes": 183524,
+    "mode": "100644",
+    "path": "scripts/employee-metadata-source-successor.json",
+    "sha256": "385d8c12fbbe13d7a21db88620fbe12eace8d6b57d3716137da9970e6310c5d8"
+  },
+  "kind": "metadata successor",
+  "paginationSha256": "208bbcc0d654afbd47cc15aea7380bf4c81d0f14b7a616eee04cd8449182efaf",
+  "predecessorCommit": "c0b3ae0a8eb91cdfa35173934cd26b18f6c22420",
+  "profile": "employee-net11-6635436",
+  "schemaVersion": 2
+}

@@ -1,0 +1,27 @@
+name: Employee .NET 11 proposed source successor review
+on:
+  pull_request:
+    branches:
+      - codex/employee-net11-coordinated-validation-20261223
+permissions:
+  contents: read
+jobs:
+  proposed-source-match-only:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out separate review proposal
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check out exact candidate for review
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 66354361a85cfb14f617925d7d7cf4d02067fb9a
+          path: review/employee-net11-candidate-0922
+          persist-credentials: false
+      - name: Check frozen candidate and historical predecessor controls
+        working-directory: review
+        run: python3 -B employee-net11-successor-v2-0922/employee_net11_successor_v2.py employee-net11-candidate-0922 employee-net11-successor-v2-0922
+      - name: Exercise adversarial proposed-source controls
+        working-directory: review/employee-net11-successor-v2-0922
+        run: python3 -B -m unittest -v test_employee_net11_successor_v2.py

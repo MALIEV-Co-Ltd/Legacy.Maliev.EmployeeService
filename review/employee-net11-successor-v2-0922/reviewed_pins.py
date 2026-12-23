@@ -1,0 +1,3 @@
+# Candidate pins require independent review. No authority.
+METADATA_SHA256 = "3705f55aa9c1183c9a1653c8e8eaa11d8650054c6e09e87df6a41838e8758a11"
+PAGINATION_SHA256 = "208bbcc0d654afbd47cc15aea7380bf4c81d0f14b7a616eee04cd8449182efaf"
