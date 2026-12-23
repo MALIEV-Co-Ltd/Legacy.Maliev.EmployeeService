@@ -4,7 +4,10 @@ using System.Net.Sockets;
 using System.Text;
 using System.Text.Json;
 using Legacy.Maliev.EmployeeService.Domain;
+using Microsoft.AspNetCore.Hosting.Server;
+using Microsoft.AspNetCore.Hosting.Server.Features;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Legacy.Maliev.EmployeeService.Tests;
 
@@ -164,9 +167,14 @@ public sealed class EmployeeSignaturePersistenceHttpTests(EmployeeRouteAcceptanc
     {
         await SeedAsync(false);
         using var factory = fixture.NewFactory(withIam: true);
-        factory.UseKestrel(0);
+        factory.UseKestrel(options => options.Listen(IPAddress.Loopback, 0));
         using var signed = fixture.Client("legacy-employee.signatures.write", "/employees/17", factory: factory);
-        var endpoint = signed.BaseAddress!;
+        // The fixture supplies explicit HttpClient options; its BaseAddress need not be Kestrel's actual bound port.
+        var addresses = factory.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>();
+        Assert.NotNull(addresses);
+        var endpoint = new Uri(Assert.Single(addresses.Addresses));
+        Assert.True(endpoint.IsLoopback);
+        Assert.InRange(endpoint.Port, 1, 65535);
         var authorization = signed.DefaultRequestHeaders.Authorization!;
         const string objectName = "  signatures/ลายเซ็น +%?.png  ";
         var target = $"/employees/17/signatures?bucket=synthetic-private&objectName={Uri.EscapeDataString(objectName)}";
