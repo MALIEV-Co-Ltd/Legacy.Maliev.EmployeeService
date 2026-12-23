@@ -69,18 +69,18 @@ jobs:
         working-directory: review/employee-net11-successor-v3-0934
         run: python3 -B -m unittest -v test_qualify_fresh_v4_native
       - name: Original all-ref secret scan with only approved exact exception list
-        working-directory: review/employee-net11-candidate-v4
+        working-directory: review/employee-v4-history-scan
         run: |
           go install github.com/zricethezav/gitleaks/v8@6eaad039603a4de39fddd1cf5f727391efe9974e
           scanner="$(go env GOPATH)/bin/gitleaks"
           temp="$(mktemp -d "$RUNNER_TEMP/employee-v4-scan.XXXXXX")"
           trap 'rm -rf "$temp"' EXIT
           : > "$temp/empty.gitleaksignore"
-          ignore="$PWD/.gitleaksignore"
+          ignore="$PWD/../employee-net11-candidate-v4/.gitleaksignore"
           test "$(sha256sum "$ignore" | cut -d' ' -f1)" = e7ad5ff7ae0684ea7d1c13b55b423b49b4377c8f32adefe35bf03e565f34cdeb
-          test ! -e ../employee-v4-history-scan/.gitleaksignore
+          test ! -e .gitleaksignore
           set +e
-          "$scanner" git ../employee-v4-history-scan --redact=100 --gitleaks-ignore-path "$temp/empty.gitleaksignore" --report-format json --report-path "$temp/before.json" --exit-code 1 > "$temp/before.log" 2>&1
+          "$scanner" git . --redact=100 --gitleaks-ignore-path "$temp/empty.gitleaksignore" --report-format json --report-path "$temp/before.json" --exit-code 1 > "$temp/before.log" 2>&1
           rc=$?
           set -e
           test "$rc" = 1
@@ -91,7 +91,7 @@ jobs:
           observed=[row['Fingerprint'] for row in json.loads(Path(os.environ['REPORT']).read_bytes())]
           assert len(approved)==len(set(approved))==len(observed)==len(set(observed))==13 and set(observed)==set(approved), 'Unexpected historical finding: refuse'
           PY
-          "$scanner" git ../employee-v4-history-scan --redact=100 --gitleaks-ignore-path "$ignore" --report-format json --report-path "$temp/after.json" --exit-code 1
+          "$scanner" git . --redact=100 --gitleaks-ignore-path "$ignore" --report-format json --report-path "$temp/after.json" --exit-code 1
           REPORT="$temp/after.json" python3 -B - <<'PY'
           import json,os
           from pathlib import Path
@@ -99,7 +99,7 @@ jobs:
           assert not p.exists() or json.loads(p.read_bytes())==[]
           PY
           mkdir "$temp/materialized"
-          git archive HEAD | tar -x -C "$temp/materialized"
+          git -C ../employee-net11-candidate-v4 archive HEAD | tar -x -C "$temp/materialized"
           "$scanner" dir "$temp/materialized" --redact=100 --gitleaks-ignore-path "$temp/empty.gitleaksignore" --exit-code 1
           printf '%s\n' '{"scope":"full-all-ref-exact-approved-fingerprint-set-and-unexcepted-materialized-scan","beforeFindingCount":13,"afterFindingCount":0,"ownerApprovedExactCount":13,"originalFocusedGateSatisfied":false}' > ../runner-fresh-v4/secret-scan-scope.json
       - name: Set up exact current .NET SDK
