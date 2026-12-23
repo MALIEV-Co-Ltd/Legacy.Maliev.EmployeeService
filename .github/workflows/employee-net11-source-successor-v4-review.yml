@@ -1,0 +1,30 @@
+name: Employee .NET 11 proposed v4 exact source admission review
+on:
+  pull_request:
+    branches:
+      - codex/employee-net11-source-successor-v3-review-20261223
+permissions:
+  contents: read
+jobs:
+  proposed-source-admission-review-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out separate review proposal
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check out exact clean main-target candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: a3e1f2f25e04a642784bc8d914aea3cd680fbfda
+          path: review/employee-net11-candidate-v4
+          persist-credentials: false
+      - name: Verify exact additive source and unchanged v3 custody
+        working-directory: review/employee-net11-successor-v3-0934
+        run: |
+          set -euo pipefail
+          ulimit -v 524288
+          ulimit -t 90
+          python3 -B employee_net11_successor_v4.py ../employee-net11-candidate-v4
+          python3 -B -m unittest -v test_employee_net11_successor_v4
