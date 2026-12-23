@@ -1,0 +1,34 @@
+name: Employee v4 proposed evidence dispatcher integrity review
+on:
+  pull_request:
+    branches:
+      - codex/employee-net11-source-successor-v4-review-20261223
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evidence-dispatch-review-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check out exact v4 source candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: a3e1f2f25e04a642784bc8d914aea3cd680fbfda
+          path: review/employee-net11-candidate-v4
+          persist-credentials: false
+      - name: Refuse invalid dispatch roles, artifacts, archive and grants
+        working-directory: review/employee-net11-successor-v3-0934
+        run: python3 -B -m unittest -v test_employee_v4_dispatcher
+      - name: Verify exact archive bytes and ten distinct current and historical phase identities
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: review/employee-net11-successor-v3-0934
+        run: |
+          set -euo pipefail
+          ulimit -v 524288
+          ulimit -t 150
+          python3 -B employee_v4_dispatcher.py ../employee-net11-candidate-v4
