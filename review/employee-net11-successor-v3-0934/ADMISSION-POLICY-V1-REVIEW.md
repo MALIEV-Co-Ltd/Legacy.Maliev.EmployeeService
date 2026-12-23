@@ -1,0 +1,11 @@
+# Employee admission policy v1 — unapproved draft, review only
+
+The owner authorized preparing this draft, not actual admission or merge, nor deployment or branch/ruleset edits. JSON policy SHA256 is `3b95367e168c681d8aa1f5a9a42ce0df057c96d963cbdcd67eff448154f3a3e2`. The scope is #113 exact source a3e1f2f and 225 candidate paths, plus 58 unchanged original historical, source, focused and publication gate files. Original workflows and validators are never replaced or silently re-sealed. Exact historical SDK10/current SDK11 and security overlays remain separately bound; 13 approved exact historical scanner findings only, no new exceptions.
+
+The verifier checks all five hosted workflow ID/name/path/head/attempt/success identities, exact artifact IDs/digests and ten named raw TRX phases, re-runs the original current and historical parser code (including classified red notices), checks strict build/audit, scan evidence and per-phase/final authoritative process and physical-memory receipts. No proof is interpreted as approval.
+
+## Required subsequent decision and reviewer attestation
+
+Independent technical reviewer must review this exact policy digest AND exact draft commit and separately report scope, findings, and remaining blockers. Reviewer attestation must be a genuine, attributable independent technical review; it is not a second human GitHub review or a fake identity. The draft deliberately leaves this exact-policy attestation absent. Previously independently reviewed source and evidence proposals are inputs only.
+
+The owner must explicitly approve a *separately versioned final admission policy digest and exact final main-target integration head* after technical review, actual repository rules/required-check readback and native contract acceptance. This is not an approval of this draft and none is asserted. If current repository rules require another human reviewer, stop and report the exact requirement; do not fabricate approval or bypass or amend protections. Any change in policy, evidence, candidate, dependency, required check or rule requires new review and explicit owner approval. A future final approved policy must be developed and tested separately; this draft has no code path to admit, merge, publish, deploy, or grant runtime/SDK/execution authority.
