@@ -44,6 +44,10 @@ class DispatcherControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'raw TRX'):check_phase(row,'baseline',expected,self.fixture())
     def test_unsafe_xml(self):
         with self.assertRaisesRegex(ValueError,'unsafe'):counts(b'<!DOCTYPE root>',1,0)
+    def test_redirect_origin_and_credentials(self):
+        allowed_artifact_redirect('https://a.blob.core.windows.net/signed')
+        for url in ('http://a.blob.core.windows.net/signed','https://evil.example/signed','https://me:pass@a.blob.core.windows.net/signed'):
+            with self.assertRaises(ValueError):allowed_artifact_redirect(url)
     def test_counter_drift(self):
         with self.assertRaisesRegex(ValueError,'counter drift'):counts(self.fixture(1,0),2,0)
 if __name__=='__main__':unittest.main()

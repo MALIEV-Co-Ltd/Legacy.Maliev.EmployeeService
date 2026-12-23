@@ -6,6 +6,9 @@ dual-serviced SDK10 native receipts are never relabelled as v4 native proof.
 from pathlib import Path, PurePosixPath
 import hashlib, io, json, os, re, stat, subprocess, sys, zipfile
 import xml.etree.ElementTree as ET
+from urllib.request import Request, build_opener, HTTPRedirectHandler
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlsplit
 from employee_net11_successor_v4 import validate as verify_source
 from employee_net11_successor_v3 import require, parse, GRANTS, HEAD
 REPO='MALIEV-Co-Ltd/Legacy.Maliev.EmployeeService'
@@ -106,9 +109,34 @@ def verify_archive(data,role,lane):
         rows=receipt['historicalReceipts'];require(set(rows)==set(phases),'historical phase mismatch')
         for phase,expected in phases.items():check_phase(rows[phase],phase,expected,trx[expected[0]])
     return {'role':role,'lane':lane,'sdk':SDK[role],'run':identity[0],'job':identity[1],'artifact':identity[2],'phases':len(phases),'passed':sum(p[1] for p in phases.values()),'classifiedFailures':sum(p[2] for p in phases.values())}
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):return None
+def bounded_get(opener, request):
+    with opener.open(request,timeout=30) as response:
+        raw=response.read(4*1024*1024+1)
+        require(len(raw)<=4*1024*1024,'GitHub API response limit exceeded')
+        return raw
+def allowed_artifact_redirect(url):
+    loc=urlsplit(url); host=loc.hostname or ''
+    require(loc.scheme=='https' and not loc.username and not loc.password and loc.port in (None,443),'invalid artifact redirect')
+    require(host.endswith(('.actions.githubusercontent.com','.blob.core.windows.net','.s3.amazonaws.com')),'unrecognized GitHub artifact storage origin')
 def api(path):
-    p=subprocess.run(['gh','api','--method','GET',f'repos/{REPO}/actions/{path}'],capture_output=True,timeout=60,check=True)
-    return p.stdout
+    require(re.fullmatch(r'(?:artifacts|jobs)/[0-9]+(?:/zip)?',path),'closed GitHub artifact endpoint')
+    token=os.environ.get('GH_TOKEN','')
+    require(bool(token),'GitHub read-only action token missing')
+    opener=build_opener(NoRedirect())
+    request=Request(f'https://api.github.com/repos/{REPO}/actions/{path}',headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'EmployeeEvidenceReview'})
+    try:return bounded_get(opener,request)
+    except HTTPError as error:
+        if error.code not in (301,302,303,307,308) or not path.endswith('/zip'):
+            raise ValueError('GitHub artifact API refused with HTTP '+str(error.code)) from None
+        url=error.headers.get('Location','')
+        allowed_artifact_redirect(url)
+        # The signed storage URL is fetched with NO GitHub Authorization header.
+        try:return bounded_get(opener,Request(url,headers={'User-Agent':'EmployeeEvidenceReview'}))
+        except HTTPError as storage_error:raise ValueError('GitHub artifact storage refused with HTTP '+str(storage_error.code)) from None
+        except (URLError,TimeoutError):raise ValueError('GitHub artifact storage connection failed') from None
+    except (URLError,TimeoutError):raise ValueError('GitHub artifact API connection failed') from None
 def review(candidate):
     require(os.environ.get('GITHUB_REPOSITORY')==REPO,'exact hosted repo required')
     source=verify_source(candidate)
