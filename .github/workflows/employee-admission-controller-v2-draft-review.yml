@@ -6,6 +6,8 @@ on:
 permissions:
   contents: read
   actions: read
+  pull-requests: read
+  checks: read
 jobs:
   actual-draft-denial-and-simulated-authorization-review:
     runs-on: ubuntu-latest

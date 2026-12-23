@@ -6,7 +6,9 @@ unchanged; current admission never grants merge/deploy/SDK/runtime authority.
 """
 from pathlib import Path
 from datetime import datetime,timezone,timedelta
-import hashlib,json,os,re,sys
+import base64,hashlib,json,os,re,subprocess,sys,tempfile
+from urllib.request import Request,build_opener
+from urllib.error import HTTPError,URLError
 HERE=Path(__file__).resolve().parent
 INTEGRATED=HERE.parent/'employee-adopted-policy-v1'
 sys.path.insert(0,str(INTEGRATED))
@@ -14,7 +16,7 @@ import verify_integrated_source_v1 as integ
 import qualify_integrated_native_v1 as native
 from verify_integrated_source_v1 import v3,v4,policy,old
 import employee_v4_dispatcher as evidence
-CONFIG_SHA='cd7518b6c51642d0bce1127321300015582eeebf6f5e6b34d9f091f1ad786ae4'
+CONFIG_SHA='b69dad21a73580d336e0aeeb13751dfe11f44c643151fd76827b0461c69bdcfa'
 ROOT='review/employee-admission-controller-v2'
 CONTROLLER=ROOT+'/admission_controller_v2.py'
 TEMPLATE=ROOT+'/employee-admission-controller-v2-activation.yml.template'
@@ -33,6 +35,7 @@ def config():
     need(p['repository']==old.REPOSITORY and p['candidateApplicationRows']==225 and p['candidateIntegratedRows']==268 and p['adoptedPolicySha256']==policy.POLICY_SHA,'exact adopted policy scope required')
     need(set(p['nativeArtifacts'])=={'pagination','metadata','address','signature'} and sum(x[1] for r in p['nativeArtifacts'].values() for x in r['phases'].values())==1705,'exact integrated named roster required')
     need(len({x[0] for r in p['nativeArtifacts'].values() for x in r['phases'].values()})==5,'distinct fresh integrated receipts required')
+    need(p['externalTrust']=={'trustedLauncher':None,'reviewerPublicKey':None,'rulesReadbackPublicKey':None,'trustManifestSha256':None,'actualActivationAllowed':False,'requireDistinctExternallyTrustedEd25519Signers':True,'requireAuthenticatedLivePullRequestMainAndRequiredCheckReadback':True},'draft trust anchors must remain unprovisioned')
     return p
 def inspect_control(root,head,active=False):
     p=config();root=Path(root).resolve()
@@ -40,7 +43,6 @@ def inspect_control(root,head,active=False):
     need(old.git(root,'status','--porcelain','--untracked-files=all')=='','control source drift')
     need(old.git(root,'rev-parse',p['candidateHead']+'^{tree}')==p['candidateTree'],'exact frozen candidate tree required')
     old.git(root,'merge-base','--is-ancestor',p['candidateHead'],'HEAD')
-    if not active:need(old.git(root,'rev-list','--parents','-n','1','HEAD').split()==[head,p['candidateHead']],'one exact draft control commit atop candidate required')
     actual=set(old.git(root,'diff','--name-only',p['candidateHead'],'HEAD').splitlines())
     expected=DRAFT_PATHS|({ACTIVE_WORKFLOW} if active else set())
     need(actual==expected,'closed external controller file roster required')
@@ -81,19 +83,41 @@ def authenticate_owner_context(p,ctx,pins):
     owner=p['owner']
     need(ctx=={'eventName':'workflow_dispatch','actor':owner['githubLogin'],'actorId':str(owner['githubActorId']),'triggeringActor':owner['githubLogin'],'senderId':owner['githubActorId'],'repository':p['repository'],'runAttempt':'1','workflowSha':pins['controlHead'],'workflowRef':p['repository']+'/'+ACTIVE_WORKFLOW+'@'+ctx.get('ref',''),'ref':ctx.get('ref','')},'authenticated exact owner manual activation required')
     need(ctx['ref'].startswith('refs/heads/') and pins['activationFilePresent'] is True,'review draft event cannot activate')
-def verify_owner_envelope(p,ctx,envelope,pins,proof,now):
+def verify_signature(public_pem,message,signature):
+    need(isinstance(public_pem,str) and public_pem.startswith('-----BEGIN PUBLIC KEY-----') and len(public_pem)<4096,'trusted public key required')
+    try:raw=base64.b64decode(signature,validate=True)
+    except Exception:raise ValueError('invalid external signature encoding') from None
+    need(len(raw)==64,'exact Ed25519 detached signature required')
+    with tempfile.TemporaryDirectory(prefix='employee-external-review-signature-') as td:
+        d=Path(td);(d/'public.pem').write_text(public_pem);(d/'message').write_bytes(canonical(message));(d/'signature').write_bytes(raw)
+        key=subprocess.run(['openssl','pkey','-pubin','-in',str(d/'public.pem'),'-outform','DER'],capture_output=True,timeout=10,check=False)
+        need(key.returncode==0 and len(key.stdout)==44 and key.stdout[:12]==bytes.fromhex('302a300506032b6570032100'),'trusted key must be canonical Ed25519')
+        proc=subprocess.run(['openssl','pkeyutl','-verify','-pubin','-inkey',str(d/'public.pem'),'-rawin','-in',str(d/'message'),'-sigfile',str(d/'signature')],capture_output=True,timeout=10,check=False)
+        need(proc.returncode==0,'independently signed external receipt refused')
+        return sha(key.stdout)
+def verify_external_signed_receipts(trust,envelope,base,ctx):
+    expected=set(base)|{'reviewerPublicKey','rulesReadbackPublicKey','reviewerIdentity','rulesSignerIdentity','launcher'}
+    need(set(trust)==expected and all(trust[k]==v for k,v in base.items()),'externally pinned trusted launcher manifest mismatch')
+    need(trust['launcher']=={'repository':ctx['repository'],'workflowRef':ctx['workflowRef'],'workflowSha':ctx['workflowSha']},'externally trusted launcher identity mismatch')
+    need(trust['reviewerPublicKey']!=trust['rulesReadbackPublicKey'] and trust['reviewerIdentity']!=trust['rulesSignerIdentity'],'distinct independent trusted receipt signers required')
+    need(envelope['independentAttestation']['reviewerIdentity']==trust['reviewerIdentity'] and envelope['repositoryRuleReadback']['signerIdentity']==trust['rulesSignerIdentity'],'external receipt signer identity drift')
+    reviewer_key=verify_signature(trust['reviewerPublicKey'],envelope['independentAttestation'],envelope['independentAttestationSignature'])
+    rules_key=verify_signature(trust['rulesReadbackPublicKey'],envelope['repositoryRuleReadback'],envelope['repositoryRuleReadbackSignature'])
+    need(reviewer_key!=rules_key,'distinct canonical external signer keys required')
+def verify_owner_envelope(p,ctx,envelope,pins,proof,now,trust,live):
     """Pure external authorization contract. Not a source of trusted actor identity."""
     authenticate_owner_context(p,ctx,pins)
     owner=p['owner']
     base={'candidateHead':p['candidateHead'],'candidateTree':p['candidateTree'],'adoptedPolicySha256':p['adoptedPolicySha256'],'integratedManifestSha256':p['integratedManifestSha256'],'controlHead':pins['controlHead'],'controlRef':ctx['ref'],'controlTree':pins['controlTree'],'controllerSha256':pins['controllerSha256'],'activationWorkflowSha256':pins['activationWorkflowSha256'],'controlPolicySha256':pins['controlPolicySha256']}
-    required=set(base)|{'independentAttestation','independentAttestationSha256','repositoryRuleReadback','repositoryRuleReadbackSha256','ownerDecisionScope','ownerFinalApprovalPhrase','ownerAuthenticatesIndependentTechnicalAttestation'}
+    required=set(base)|{'independentAttestation','independentAttestationSha256','independentAttestationSignature','repositoryRuleReadback','repositoryRuleReadbackSha256','repositoryRuleReadbackSignature','ownerDecisionScope','ownerFinalApprovalPhrase','ownerAuthenticatesIndependentTechnicalAttestation'}
     need(set(envelope)==required and all(envelope[k]==v for k,v in base.items()),'external exact-head/code/policy pin mismatch')
     need(proof['exactEvidenceVerified'] is True and proof['authority']==NO_GRANTS and proof['candidateHead']==base['candidateHead'] and proof['candidateTree']==base['candidateTree'] and proof['policySha256']==base['adoptedPolicySha256'] and proof['manifestSha256']==base['integratedManifestSha256'] and proof['integratedNativePassed']==1705 and proof['originalPolicyReplayPhases']==10,'actual exact proof required')
     att=envelope['independentAttestation'];rules=envelope['repositoryRuleReadback']
     need(digest(att)==envelope['independentAttestationSha256'] and digest(rules)==envelope['repositoryRuleReadbackSha256'],'externally pinned attestation/readback digest required')
     expected_att={**base,'reviewerIdentity':att.get('reviewerIdentity'),'reviewerKind':'independent-technical-review','reviewedExactHead':True,'criticalFindings':[],'namedOriginalProofReviewed':True,'notHumanGitHubApproval':True,'reviewedAtUtc':att.get('reviewedAtUtc')}
     need(att==expected_att and isinstance(att['reviewerIdentity'],str) and bool(att['reviewerIdentity'].strip()) and att['reviewerIdentity']!=owner['githubLogin'],'independent exact-control technical attestation required')
-    need(rules=={'observedAtUtc':rules.get('observedAtUtc'),'rule':p['expectedRuleReadback']},'external protection-rule readback drift')
+    need(rules=={'observedAtUtc':rules.get('observedAtUtc'),'signerIdentity':rules.get('signerIdentity'),'rule':p['expectedRuleReadback'],'liveCandidate':live},'external protection-rule and live-candidate readback drift')
+    verify_external_signed_receipts(trust,envelope,base,ctx)
     def time(s):
         need(isinstance(s,str) and re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ',s),'bounded UTC timestamp required')
         return datetime.strptime(s,'%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc)
@@ -104,25 +128,46 @@ def verify_owner_envelope(p,ctx,envelope,pins,proof,now):
     return True
 def trusted_context(event):
     return {'eventName':os.environ.get('GITHUB_EVENT_NAME'),'actor':os.environ.get('GITHUB_ACTOR'),'actorId':os.environ.get('GITHUB_ACTOR_ID'),'triggeringActor':os.environ.get('GITHUB_TRIGGERING_ACTOR'),'senderId':event.get('sender',{}).get('id'),'repository':os.environ.get('GITHUB_REPOSITORY'),'runAttempt':os.environ.get('GITHUB_RUN_ATTEMPT'),'workflowSha':os.environ.get('GITHUB_WORKFLOW_SHA'),'workflowRef':os.environ.get('GITHUB_WORKFLOW_REF'),'ref':os.environ.get('GITHUB_REF')}
+def live_api(path):
+    # Closed GitHub REST and read-only GraphQL requests.
+    p=config();repo=p['repository'];head=p['candidateHead']
+    allowed={f'repos/{repo}/pulls/118',f'repos/{repo}/git/ref/heads/main',f'repos/{repo}/commits/{head}/check-runs?per_page=100','graphql'}
+    need(path in allowed,'closed live repository readback endpoint')
+    token=os.environ.get('GH_TOKEN','');need(bool(token),'read-only GitHub token required')
+    headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'EmployeeAdmissionControllerDraft'}
+    if path=='graphql':
+        query='query { repository(owner:"MALIEV-Co-Ltd",name:"Legacy.Maliev.EmployeeService") { pullRequest(number:118) { headRefOid baseRefOid reviewThreads(first:100) { pageInfo { hasNextPage } nodes { isResolved } } } } }'
+        raw=json.dumps({'query':query}).encode();headers['Content-Type']='application/json'
+        req=Request('https://api.github.com/graphql',data=raw,headers=headers,method='POST')
+    else:req=Request('https://api.github.com/'+path,headers=headers)
+    try:return v3.parse(evidence.bounded_get(build_opener(evidence.NoRedirect()),req))
+    except HTTPError as error:raise ValueError('GitHub readback refused with HTTP '+str(error.code)) from None
+    except (URLError,TimeoutError):raise ValueError('GitHub readback connection failed') from None
+def validate_live_candidate(p,pr,main,checks,threads):
+    c=p['liveCandidate'];head=p['candidateHead'];base=c['baseHead']
+    need(pr['number']==c['pr'] and pr['head']['sha']==head and pr['base']['sha']==base and pr['base']['ref']==c['baseRef'] and pr['state']=='open' and pr['draft'] is True and pr['merged'] is False,'live PR head/base/draft state mismatch')
+    need(main['ref']=='refs/heads/main' and main['object']['sha']==base,'live main base advanced')
+    need('errors' not in threads,'live review thread query refused')
+    t=threads['data']['repository']['pullRequest'];need(t['headRefOid']==head and t['baseRefOid']==base and t['reviewThreads']['pageInfo']['hasNextPage'] is False and all(r['isResolved'] is True for r in t['reviewThreads']['nodes']),'unresolved or incomplete live review conversations')
+    need(checks['total_count']<=100,'incomplete live required check roster')
+    matched=[r for r in checks['check_runs'] if r['name']==c['requiredCheck'] and r['head_sha']==head and r['app']['slug']=='github-actions']
+    need(len(matched)==1 and matched[0]['status']=='completed' and matched[0]['conclusion']=='success','actual required current-head check not uniquely green')
+    return {'pr':118,'head':head,'baseHead':base,'baseRef':'main','openDraft':True,'mainHead':base,'checkName':c['requiredCheck'],'checkId':matched[0]['id'],'checkConclusion':'success','allReviewThreadsResolved':True}
+def live_readback(p):
+    repo=p['repository'];head=p['candidateHead']
+    return validate_live_candidate(p,live_api(f'repos/{repo}/pulls/118'),live_api(f'repos/{repo}/git/ref/heads/main'),live_api(f'repos/{repo}/commits/{head}/check-runs?per_page=100'),live_api('graphql'))
 def review(control,candidate,reviewed,application,historical):
     p=config();pins=inspect_control(control,os.environ['CONTROL_HEAD'],False)
+    live=live_readback(p)
     proof=integrated_replay(p,candidate,reviewed,application,historical)
     need(os.environ.get('GITHUB_EVENT_NAME')=='pull_request','draft verification is PR review only')
-    return {'result':'employee-admission-controller-v2-draft-review-only','pins':pins,'proof':proof,'actualActivationDenied':True,'reason':'draft PR event is not authenticated owner final-head activation','authority':NO_GRANTS,'finalOwnerApproval':None}
+    return {'result':'employee-admission-controller-v2-draft-review-only','pins':pins,'proof':proof,'liveCandidateReadback':live,'externalTrustProvisioned':False,'actualActivationDenied':True,'reason':'draft PR event is not authenticated owner final-head activation','authority':NO_GRANTS,'finalOwnerApproval':None}
 def activate(control,candidate,reviewed,application,historical):
-    # Inactive template only, no draft event can use this path.
+    # Draft cannot activate even on a manual event with caller-controlled JSON.
     need(os.environ.get('GITHUB_EVENT_NAME')=='workflow_dispatch','actual draft event denied')
-    p=config();pins=inspect_control(control,os.environ['CONTROL_HEAD'],True)
-    event_path=Path(os.environ['GITHUB_EVENT_PATH']);need(event_path.stat().st_size<1024*1024,'bounded trusted event payload required')
-    event=v3.parse(event_path.read_bytes());ctx=trusted_context(event)
-    authenticate_owner_context(p,ctx,pins)
-    envelope=v3.parse(event['inputs']['authorizationEnvelope'])
-    # Replay all original and fresh integrated proofs in the actual owner run.
-    proof=integrated_replay(p,candidate,reviewed,application,historical)
-    need(verify_owner_envelope(p,ctx,envelope,pins,proof,datetime.now(timezone.utc)),'external authority refused')
-    # This is versioned current-source admission only, never claim original
-    # historical focused gate success nor issue runtime/merge/deploy grants.
-    return {'result':'employee-current-admission-v2-owner-authorized','pins':pins,'proof':proof,'authority':{**NO_GRANTS,'admissionGranted':True},'originalFocusedGateSatisfied':False}
+    p=config()
+    need(p['externalTrust']['actualActivationAllowed'] is True and p['externalTrust']['trustManifestSha256'] is not None,'external trusted launcher and independently controlled signing keys unprovisioned; actual activation denied')
+    raise ValueError('draft cannot install or provision external trust; separately reviewed activated version required')
 if __name__=='__main__':
     need(len(sys.argv)==7 and sys.argv[1] in {'review','activate'},'closed versioned controller mode')
     fn=review if sys.argv[1]=='review' else activate
