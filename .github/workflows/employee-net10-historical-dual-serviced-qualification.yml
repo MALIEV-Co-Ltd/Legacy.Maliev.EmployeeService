@@ -1,0 +1,190 @@
+name: Employee historical SDK10 exact dual security-serviced baseline evidence
+on:
+  pull_request:
+    branches:
+      - codex/employee-historical-materialized-native-proof-20261223
+permissions:
+  contents: read
+concurrency:
+  group: employee-historical-dual-serviced-baselines-c0b3ae0
+  cancel-in-progress: false
+jobs:
+  dual-serviced-historical-native-only:
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [metadata, address, signature]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    env:
+      MalievWorkspaceRoot: ${{ github.workspace }}/review/historical-dependencies
+      MSBUILDDISABLENODEREUSE: '1'
+      DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER: '1'
+      GOTOOLCHAIN: go1.26.8
+      PYTHONDONTWRITEBYTECODE: '1'
+      HISTORICAL_SOURCE: ${{ github.workspace }}/review/employee-net10-predecessor
+      HISTORICAL_DEPS: ${{ github.workspace }}/review/historical-dependencies
+      HISTORICAL_RESULTS: ${{ github.workspace }}/review/runner-historical
+      HISTORICAL_WRAPPER: ${{ github.workspace }}/review/employee-net11-successor-v3-0934/qualify_historical_bcl_serviced_baseline.py
+      HISTORICAL_LANE: ${{ matrix.lane }}
+    steps:
+      - name: Check out supplemental historical review code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check out exact accepted historical source and all frozen baseline objects
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: c0b3ae0a8eb91cdfa35173934cd26b18f6c22420
+          fetch-depth: 0
+          path: review/employee-net10-predecessor
+          persist-credentials: false
+      - name: Check out exact old Defaults
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: MALIEV-Co-Ltd/Legacy.Maliev.ServiceDefaults
+          ref: c40a7f82cea347b949444dcd7fb730f2b8dc3c0e
+          path: review/historical-dependencies/Legacy.Maliev.ServiceDefaults
+          persist-credentials: false
+      - name: Check out exact old Contracts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: MALIEV-Co-Ltd/Legacy.Maliev.CompatibilityContracts
+          ref: 78e48ffc4ee000df0510cba5e7c7a3c4c4d539d7
+          path: review/historical-dependencies/Legacy.Maliev.CompatibilityContracts
+          persist-credentials: false
+      - name: Reconstruct exact original historical baselines using immutable prepare scripts
+        working-directory: review/employee-net10-predecessor
+        run: |
+          mkdir -p "$HISTORICAL_RESULTS"
+          mkdir .metadata-baseline
+          git archive 972cc8f9a8e0cd8da69642f8423c14443f4236f7 | tar -x -C .metadata-baseline
+          python3 -B scripts/verify_employee_metadata_proof.py prepare-baseline "$HISTORICAL_SOURCE/.metadata-baseline" | tee "$HISTORICAL_RESULTS/metadata-original-preparation.json"
+          for lane in address signature; do
+            head=$(python3 -B "$HISTORICAL_WRAPPER" baseline "$lane")
+            baseline="$RUNNER_TEMP/employee-$lane-input-native-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+            test ! -e "$baseline"
+            mkdir "$baseline"
+            git archive "$head" | tar -x -C "$baseline"
+            python3 -B "scripts/verify_employee_${lane}_input_proof.py" prepare-baseline "$baseline" | tee "$HISTORICAL_RESULTS/$lane-original-preparation.json"
+          done
+          export EMPLOYEE_HISTORICAL_TEST_SOURCE="$HISTORICAL_SOURCE"
+          export EMPLOYEE_HISTORICAL_TEST_METADATA="$HISTORICAL_SOURCE/.metadata-baseline"
+          export EMPLOYEE_HISTORICAL_TEST_ADDRESS="$RUNNER_TEMP/employee-address-input-native-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          export EMPLOYEE_HISTORICAL_TEST_SIGNATURE="$RUNNER_TEMP/employee-signature-input-native-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          cd "$(dirname "$HISTORICAL_WRAPPER")"
+          python3 -B -m unittest -v test_historical_servicing_overlay.py
+          case "$HISTORICAL_LANE" in
+            metadata) baseline="$EMPLOYEE_HISTORICAL_TEST_METADATA"; policy="$GITHUB_WORKSPACE/review/global.json" ;;
+            address) baseline="$EMPLOYEE_HISTORICAL_TEST_ADDRESS"; policy="$RUNNER_TEMP/global.json" ;;
+            signature) baseline="$EMPLOYEE_HISTORICAL_TEST_SIGNATURE"; policy="$RUNNER_TEMP/global.json" ;;
+            *) exit 1 ;;
+          esac
+          test ! -e "$policy"
+          printf '%s\n' '{"sdk":{"version":"10.0.403","rollForward":"disable","allowPrerelease":false}}' > "$policy"
+          echo "HISTORICAL_BASELINE=$baseline" >> "$GITHUB_ENV"
+          python3 -B "$HISTORICAL_WRAPPER" apply "$HISTORICAL_LANE" "$HISTORICAL_SOURCE" "$baseline" "$HISTORICAL_DEPS" | tee "$HISTORICAL_RESULTS/test-security-overlay.json"
+          EMPLOYEE_HISTORICAL_TEST_DEPS="$HISTORICAL_DEPS" python3 -B -m unittest -v test_historical_bcl_servicing.py
+          python3 -B "$HISTORICAL_WRAPPER" apply-bcl "$HISTORICAL_LANE" "$HISTORICAL_SOURCE" "$baseline" "$HISTORICAL_DEPS" | tee "$HISTORICAL_RESULTS/dependency-security-overlay.json"
+      - name: Set up exact historical .NET SDK
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
+        with:
+          dotnet-version: 10.0.403
+      - name: Verify exact owner-approved historical locator exception and clean materialized sources
+        working-directory: review/employee-net10-predecessor
+        run: |
+          go install github.com/zricethezav/gitleaks/v8@6eaad039603a4de39fddd1cf5f727391efe9974e
+          scanner="$(go env GOPATH)/bin/gitleaks"
+          exact="$(mktemp -d "$RUNNER_TEMP/employee-exact-source.XXXXXX")"
+          trap 'rm -rf "$exact"' EXIT
+          ignore="$GITHUB_WORKSPACE/.gitleaksignore"
+          approved='978d9eeca603d8535a52ca2cb9939bd3f0107d89:scripts/employee-metadata-roster.json:sourcegraph-access-token:4'
+          test "$(wc -l < "$ignore")" = 1
+          test "$(cat "$ignore")" = "$approved"
+          set +e
+          "$scanner" git --redact=100 --report-format json --report-path "$exact/history-before.json" --exit-code 1 > "$exact/history-before.log" 2>&1
+          before_rc=$?
+          set -e
+          test "$before_rc" = 1
+          REPORT="$exact/history-before.json" APPROVED="$approved" python3 -B - <<'PY_CHECK'
+          import json,os
+          from pathlib import Path
+          rows=json.loads(Path(os.environ['REPORT']).read_bytes())
+          assert len(rows)==1 and rows[0]['Fingerprint']==os.environ['APPROVED'], 'Unexpected history finding; refuse native proof'
+          print('Unexcepted full-history scan: exactly the one owner-approved Git locator fingerprint')
+          PY_CHECK
+          "$scanner" git --redact=100 --gitleaks-ignore-path "$ignore" --report-format json --report-path "$exact/history-after.json" --exit-code 1
+          REPORT="$exact/history-after.json" python3 -B - <<'PY_CHECK'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ['REPORT'])
+          assert not p.exists() or json.loads(p.read_bytes())==[], 'Unexpected remaining history finding'
+          print('Full-history scan with exact approved fingerprint: zero remaining findings')
+          PY_CHECK
+          mkdir "$exact/predecessor"
+          git archive c0b3ae0a8eb91cdfa35173934cd26b18f6c22420 | tar -x -C "$exact/predecessor"
+          "$scanner" dir "$exact/predecessor" --redact=100 --exit-code 1
+          "$scanner" dir "$HISTORICAL_BASELINE" --redact=100 --exit-code 1
+          printf '%s\n' '{"scope":"full-history-exact-approved-fingerprint-plus-unchanged-materialized-source-scans","priorHistoryFindingCount":1,"remainingHistoryFindings":0,"ownerApprovedExactFingerprint":true,"originalFocusedGateSatisfied":false}' > "$HISTORICAL_RESULTS/secret-scan-scope.json"
+      - name: Guard source and exact actual historical SDK
+        run: |
+          cd "$HISTORICAL_BASELINE"
+          python3 -B "$HISTORICAL_WRAPPER" guard "$HISTORICAL_LANE" "$HISTORICAL_SOURCE" "$HISTORICAL_BASELINE" "$HISTORICAL_DEPS" "$HISTORICAL_RESULTS" pre-sdk | tee "$HISTORICAL_RESULTS/sdk-guard.jsonl"
+          dotnet --version | tee "$HISTORICAL_RESULTS/sdk-version.txt"
+          test "$(cat "$HISTORICAL_RESULTS/sdk-version.txt")" = '10.0.403'
+      - name: Restore exact historical serviced baseline
+        timeout-minutes: 4
+        run: |
+          export GITHUB_ACTIONS=false
+          cd "$HISTORICAL_BASELINE"
+          python3 -B "$HISTORICAL_WRAPPER" guard "$HISTORICAL_LANE" "$HISTORICAL_SOURCE" "$HISTORICAL_BASELINE" "$HISTORICAL_DEPS" "$HISTORICAL_RESULTS" restore | tee "$HISTORICAL_RESULTS/restore-guard.jsonl"
+          timeout --signal=TERM --kill-after=15s 180s dotnet restore Legacy.Maliev.EmployeeService.slnx -p:UseLocalMalievDependencies=true -nodeReuse:false
+      - name: Build historical baseline Release with zero warnings and errors
+        timeout-minutes: 6
+        run: |
+          export GITHUB_ACTIONS=false
+          cd "$HISTORICAL_BASELINE"
+          python3 -B "$HISTORICAL_WRAPPER" guard "$HISTORICAL_LANE" "$HISTORICAL_SOURCE" "$HISTORICAL_BASELINE" "$HISTORICAL_DEPS" "$HISTORICAL_RESULTS" build | tee "$HISTORICAL_RESULTS/build-guard.jsonl"
+          timeout --signal=TERM --kill-after=15s 300s dotnet build Legacy.Maliev.EmployeeService.slnx -p:UseLocalMalievDependencies=true -c Release --no-restore --warnaserror -nodeReuse:false -p:UseSharedCompilation=false | tee "$HISTORICAL_RESULTS/build.log"
+      - name: Audit all historical direct and transitive packages without suppression
+        timeout-minutes: 3
+        run: |
+          export GITHUB_ACTIONS=false
+          cd "$HISTORICAL_BASELINE"
+          python3 -B "$HISTORICAL_WRAPPER" guard "$HISTORICAL_LANE" "$HISTORICAL_SOURCE" "$HISTORICAL_BASELINE" "$HISTORICAL_DEPS" "$HISTORICAL_RESULTS" audit | tee "$HISTORICAL_RESULTS/audit-guard.jsonl"
+          timeout --signal=TERM --kill-after=15s 120s dotnet list Legacy.Maliev.EmployeeService.slnx package --vulnerable --include-transitive --no-restore | tee "$HISTORICAL_RESULTS/audit.log"
+          test "$(grep -c 'has no vulnerable packages given the current sources' "$HISTORICAL_RESULTS/audit.log")" = 5
+      - name: Execute exact historical characterizer and originally classified RED phases
+        timeout-minutes: 11
+        run: |
+          export GITHUB_ACTIONS=false
+          cd "$HISTORICAL_BASELINE"
+          for phase in $(python3 -B "$HISTORICAL_WRAPPER" phases "$HISTORICAL_LANE"); do
+            python3 -B "$HISTORICAL_WRAPPER" guard "$HISTORICAL_LANE" "$HISTORICAL_SOURCE" "$HISTORICAL_BASELINE" "$HISTORICAL_DEPS" "$HISTORICAL_RESULTS" "test-$phase" | tee "$HISTORICAL_RESULTS/test-$phase-guard.jsonl"
+            filter=$(python3 -B "$HISTORICAL_WRAPPER" filter "$HISTORICAL_LANE" "$phase")
+            expected=$(python3 -B "$HISTORICAL_WRAPPER" exit-code "$HISTORICAL_LANE" "$phase")
+            set +e
+            timeout --signal=TERM --kill-after=15s 600s dotnet test Legacy.Maliev.EmployeeService.Tests/Legacy.Maliev.EmployeeService.Tests.csproj -p:UseLocalMalievDependencies=true -c Release --no-build --no-restore -nodeReuse:false --filter "$filter" --logger "trx;LogFileName=$phase.trx" --results-directory "$HISTORICAL_RESULTS/$phase"
+            actual=$?
+            set -e
+            printf '%s\n' "$actual" > "$HISTORICAL_RESULTS/$phase-exit-code.txt"
+            test "$actual" = "$expected"
+          done
+      - name: Always recheck source-only security overlay and final settled census
+        if: always()
+        run: |
+          sleep 5
+          python3 -B "$HISTORICAL_WRAPPER" guard "$HISTORICAL_LANE" "$HISTORICAL_SOURCE" "$HISTORICAL_BASELINE" "$HISTORICAL_DEPS" "$HISTORICAL_RESULTS" final | tee "$HISTORICAL_RESULTS/final-guard.jsonl"
+      - name: Require original exact baseline TRX categories and failure notice joins
+        run: python3 -B "$HISTORICAL_WRAPPER" result "$HISTORICAL_LANE" "$HISTORICAL_SOURCE" "$HISTORICAL_BASELINE" "$HISTORICAL_DEPS" "$HISTORICAL_RESULTS"
+      - name: Preserve separately labeled historical native evidence only
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: employee-historical-dual-serviced-${{ matrix.lane }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: review/runner-historical
+          if-no-files-found: warn
+          retention-days: 7
