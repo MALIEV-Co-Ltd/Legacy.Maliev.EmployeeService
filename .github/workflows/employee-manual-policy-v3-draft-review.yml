@@ -1,0 +1,61 @@
+name: Employee manual owner approval v3 draft review
+on:
+  pull_request:
+    branches:
+      - codex/employee-admission-controller-v2-draft-review-20261223
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+  checks: read
+jobs:
+  actual-denial-and-synthetic-manual-stage-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      CONTROL_HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Check out exact manual approval controller draft
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          path: control
+          persist-credentials: false
+      - name: Check out frozen integrated application candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 58d817aa6c0ab56ca97e17f50c7246281fdb8f8b
+          fetch-depth: 0
+          path: candidate
+          persist-credentials: false
+      - name: Check out independent reviewed policy packet
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: fbf4f6872c7a80159b3c8ab075eba1d2a3e7506e
+          path: reviewed
+          persist-credentials: false
+      - name: Check out exact original application for policy replay
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: a3e1f2f25e04a642784bc8d914aea3cd680fbfda
+          path: application
+          persist-credentials: false
+      - name: Check out exact historical source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: c0b3ae0a8eb91cdfa35173934cd26b18f6c22420
+          path: historical
+          persist-credentials: false
+      - name: Test synthetic Stage A and Stage B controls and actual draft denial
+        working-directory: control/review/employee-manual-admission-v3
+        run: python3 -B -m unittest -v test_manual_admission_v3
+      - name: Replay exact current and historical proof; no actual owner comments or authorization
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: control/review/employee-manual-admission-v3
+        run: |
+          set -euo pipefail
+          ulimit -v 524288
+          ulimit -t 180
+          python3 -B manual_admission_v3.py ../.. ../../../candidate ../../../reviewed ../../../application ../../../historical
