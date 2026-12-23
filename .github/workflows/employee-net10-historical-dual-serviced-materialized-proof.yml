@@ -93,19 +93,44 @@ jobs:
         uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
         with:
           dotnet-version: 10.0.403
-      - name: Check exact materialized predecessor and serviced baseline; preserve all-ref scan blocker
+      - name: Verify all-ref history precisely matches approved fingerprint set and materialized source stays clean
         working-directory: review/employee-net10-predecessor
         run: |
           go install github.com/zricethezav/gitleaks/v8@6eaad039603a4de39fddd1cf5f727391efe9974e
           scanner="$(go env GOPATH)/bin/gitleaks"
           exact="$(mktemp -d "$RUNNER_TEMP/employee-exact-source.XXXXXX")"
           trap 'rm -rf "$exact"' EXIT
+          : > "$exact/empty.gitleaksignore"
+          ignore="$GITHUB_WORKSPACE/.gitleaksignore"
+          test "$(sha256sum "$ignore" | cut -d' ' -f1)" = e7ad5ff7ae0684ea7d1c13b55b423b49b4377c8f32adefe35bf03e565f34cdeb
+          test "$(wc -l < "$ignore")" = 13
+          set +e
+          "$scanner" git "$HISTORICAL_SOURCE" --redact=100 --gitleaks-ignore-path "$exact/empty.gitleaksignore" --report-format json --report-path "$exact/history-before.json" --exit-code 1 > "$exact/history-before.log" 2>&1
+          before_rc=$?
+          set -e
+          test "$before_rc" = 1
+          REPORT="$exact/history-before.json" APPROVED_FILE="$ignore" python3 -B - <<'PY_CHECK'
+          import json,os
+          from pathlib import Path
+          rows=json.loads(Path(os.environ['REPORT']).read_bytes())
+          approved=Path(os.environ['APPROVED_FILE']).read_text().splitlines()
+          actual=[row['Fingerprint'] for row in rows]
+          assert len(approved)==len(set(approved))==13 and len(actual)==len(set(actual))==13 and set(actual)==set(approved), 'Unapproved history finding; refuse native proof'
+          print('Unexcepted full all-ref scan: exactly all 13 independently verified owner-approved locators')
+          PY_CHECK
+          "$scanner" git "$HISTORICAL_SOURCE" --redact=100 --gitleaks-ignore-path "$ignore" --report-format json --report-path "$exact/history-after.json" --exit-code 1
+          REPORT="$exact/history-after.json" python3 -B - <<'PY_CHECK'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ['REPORT'])
+          assert not p.exists() or json.loads(p.read_bytes())==[], 'Unexpected remaining history finding'
+          print('Full all-ref scan with only the 13 exact approved fingerprints: zero remaining findings')
+          PY_CHECK
           mkdir "$exact/predecessor"
           git archive HEAD | tar -x -C "$exact/predecessor"
-          : > "$exact/empty.gitleaksignore"
           "$scanner" dir "$exact/predecessor" --redact=100 --gitleaks-ignore-path "$exact/empty.gitleaksignore" --exit-code 1
           "$scanner" dir "$HISTORICAL_BASELINE" --redact=100 --gitleaks-ignore-path "$exact/empty.gitleaksignore" --exit-code 1
-          printf '%s\n' '{"scope":"materialized-source-and-serviced-baseline-only","priorAllRefHistoryGate":"RED-13-findings-including-one-owner-approved-locator","additionalHistoryFindingsApproved":false,"fullHistoryGateSatisfied":false,"originalFocusedGateSatisfied":false}' > "$HISTORICAL_RESULTS/secret-scan-scope.json"
+          printf '%s\n' '{"scope":"full-all-ref-exact-approved-fingerprint-set-and-unexcepted-materialized-scans","beforeFindingCount":13,"afterFindingCount":0,"ownerApprovedExactCount":13,"originalFocusedGateSatisfied":false}' > "$HISTORICAL_RESULTS/secret-scan-scope.json"
       - name: Guard source and exact actual historical SDK
         run: |
           cd "$HISTORICAL_BASELINE"
