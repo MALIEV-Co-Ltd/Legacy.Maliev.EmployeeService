@@ -1,0 +1,40 @@
+name: Employee exact admission policy v1 draft review
+on:
+  pull_request:
+    branches:
+      - codex/employee-fresh-v4-native-review-20261223
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-draft-policy-review-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check out exact main-target v4 source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: a3e1f2f25e04a642784bc8d914aea3cd680fbfda
+          path: review/employee-net11-candidate-v4
+          persist-credentials: false
+      - name: Check out exact unchanged historical proof source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: c0b3ae0a8eb91cdfa35173934cd26b18f6c22420
+          path: review/employee-net10-predecessor-v1
+          persist-credentials: false
+      - name: Exercise exact policy refusal and no-grant controls
+        working-directory: review/employee-net11-successor-v3-0934
+        run: python3 -B -m unittest -v test_employee_admission_policy_v1_draft
+      - name: Verify pinned workflow identities and replay current and historical original raw TRX
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: review/employee-net11-successor-v3-0934
+        run: |
+          set -euo pipefail
+          ulimit -v 524288
+          ulimit -t 180
+          python3 -B verify_employee_admission_policy_v1_draft.py ../employee-net11-candidate-v4 ../employee-net10-predecessor-v1
