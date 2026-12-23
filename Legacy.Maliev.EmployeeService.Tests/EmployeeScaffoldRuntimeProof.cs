@@ -292,7 +292,7 @@ internal static class EmployeeScaffoldRuntimeProof
         var packages = document.RootElement.GetProperty("Items").GetProperty("PackageReference").EnumerateArray().ToArray();
         var readers = packages.Where(item => item.GetProperty("Identity").GetString() == "Newtonsoft.Json").ToArray();
         Assert.Single(readers);
-        Assert.Equal(designTime ? "13.0.4" : "13.0.3", readers[0].GetProperty("Version").GetString());
+        Assert.Equal("13.0.4", readers[0].GetProperty("Version").GetString());
         var designers = packages.Where(item => item.GetProperty("Identity").GetString() == "Microsoft.EntityFrameworkCore.Design").ToArray();
         if (designTime)
         {
