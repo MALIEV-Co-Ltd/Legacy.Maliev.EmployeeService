@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "status": "authenticated-owner-adoption-for-draft-integration-only",
+  "decision": "Adopt both for draft integration",
+  "decisionSource": "Authenticated owner selection communicated in the private assistant conversation",
+  "repository": "MALIEV-Co-Ltd/Legacy.Maliev.EmployeeService",
+  "adoptedPolicyDraftSha256": "3b95367e168c681d8aa1f5a9a42ce0df057c96d963cbdcd67eff448154f3a3e2",
+  "reviewedPolicyHead": "fbf4f6872c7a80159b3c8ab075eba1d2a3e7506e",
+  "finalOwnerApproval": null,
+  "finalIndependentTechnicalAttestation": null,
+  "genuineHumanGitHubApproval": false,
+  "mergeAuthorized": false,
+  "deploymentAuthorized": false,
+  "branchRuleChangeAuthorized": false
+}

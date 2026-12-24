@@ -1,0 +1,262 @@
+{
+  "artifacts": [
+    {
+      "digest": "sha256:743e52d47d2904c3ade6c00cafbdf13dc535c52dd16890a9fce7cef539aface9",
+      "id": 17636003893,
+      "name": "employee-adopted-v1-integrated-metadata-51270230442-1",
+      "rawTrx": {
+        "02452b9220768d61c1e77b03fc5ca89df22117cf0009e0e25b93b42cd859e311": 813128,
+        "67187adcc7b80bb7527febe00debe80bcc54e4338aae1094c9b684381331326f": 219423
+      },
+      "receipt": {
+        "applicationRows": 225,
+        "applicationSource": "a3e1f2f25e04a642784bc8d914aea3cd680fbfda",
+        "currentReceipts": {
+          "candidate": {
+            "baselineFailureNoticesJoined": 0,
+            "categories": {},
+            "executionGranted": false,
+            "failed": 0,
+            "measured": true,
+            "passed": 442,
+            "phase": "candidate",
+            "runtimeQualified": false,
+            "sdkGranted": false,
+            "selected": 442,
+            "trxSha256": "02452b9220768d61c1e77b03fc5ca89df22117cf0009e0e25b93b42cd859e311"
+          },
+          "reader": {
+            "baselineFailureNoticesJoined": 0,
+            "categories": {},
+            "executionGranted": false,
+            "failed": 0,
+            "measured": true,
+            "passed": 119,
+            "phase": "reader",
+            "runtimeQualified": false,
+            "sdkGranted": false,
+            "selected": 119,
+            "trxSha256": "67187adcc7b80bb7527febe00debe80bcc54e4338aae1094c9b684381331326f"
+          }
+        },
+        "finalOwnerApproval": null,
+        "freshIntegratedNativeProof": true,
+        "integratedHead": "58d817aa6c0ab56ca97e17f50c7246281fdb8f8b",
+        "integrationManifestSha256": "f6fe8e1b6e54baa256a75212ce8510e1e17850daf658417a35911c8ea9fbc0aa",
+        "lane": "metadata",
+        "originalFocusedGateSatisfied": false,
+        "policySha256": "3b95367e168c681d8aa1f5a9a42ce0df057c96d963cbdcd67eff448154f3a3e2",
+        "result": "fresh-adopted-policy-v1-current-native-review-only",
+        "runAttempt": "1",
+        "runId": "51270230442",
+        "sdk": "11.0.100",
+        "sealedGrants": {
+          "admissionGranted": false,
+          "deploymentGranted": false,
+          "executionGranted": false,
+          "mergeGranted": false,
+          "originalFocusedGateSatisfied": false,
+          "runtimeQualified": false,
+          "sdkGranted": false
+        },
+        "sourceRows": 268,
+        "tfm": "net11.0"
+      }
+    },
+    {
+      "digest": "sha256:14c9d6dc11f14aab85500408a462478b15149bd45844def9617ad4597539fb36",
+      "id": 17635882818,
+      "name": "employee-adopted-v1-integrated-address-51270230442-1",
+      "rawTrx": {
+        "94172ee1c4362ab0086e69bfdab47c6afd9e2ba2eef6b7ce6fd58660bf9f1d87": 1114609
+      },
+      "receipt": {
+        "applicationRows": 225,
+        "applicationSource": "a3e1f2f25e04a642784bc8d914aea3cd680fbfda",
+        "currentReceipts": {
+          "candidate": {
+            "baselineFailureNoticesJoined": 0,
+            "categories": {},
+            "executionGranted": false,
+            "failed": 0,
+            "measured": true,
+            "passed": 614,
+            "phase": "candidate",
+            "runtimeQualified": false,
+            "sdkGranted": false,
+            "selected": 614,
+            "trxSha256": "94172ee1c4362ab0086e69bfdab47c6afd9e2ba2eef6b7ce6fd58660bf9f1d87"
+          }
+        },
+        "finalOwnerApproval": null,
+        "freshIntegratedNativeProof": true,
+        "integratedHead": "58d817aa6c0ab56ca97e17f50c7246281fdb8f8b",
+        "integrationManifestSha256": "f6fe8e1b6e54baa256a75212ce8510e1e17850daf658417a35911c8ea9fbc0aa",
+        "lane": "address",
+        "originalFocusedGateSatisfied": false,
+        "policySha256": "3b95367e168c681d8aa1f5a9a42ce0df057c96d963cbdcd67eff448154f3a3e2",
+        "result": "fresh-adopted-policy-v1-current-native-review-only",
+        "runAttempt": "1",
+        "runId": "51270230442",
+        "sdk": "11.0.100",
+        "sealedGrants": {
+          "admissionGranted": false,
+          "deploymentGranted": false,
+          "executionGranted": false,
+          "mergeGranted": false,
+          "originalFocusedGateSatisfied": false,
+          "runtimeQualified": false,
+          "sdkGranted": false
+        },
+        "sourceRows": 268,
+        "tfm": "net11.0"
+      }
+    },
+    {
+      "digest": "sha256:c80f83800be887e7d4e6745440c61013e0f147c03db3cc4370cf7bc840ad7c91",
+      "id": 17635794494,
+      "name": "employee-adopted-v1-integrated-pagination-51270230442-1",
+      "rawTrx": {
+        "37c3169994058df32ed6690df556e5b42b72d28e871b0048c678e0a08339acbd": 124994
+      },
+      "receipt": {
+        "applicationRows": 225,
+        "applicationSource": "a3e1f2f25e04a642784bc8d914aea3cd680fbfda",
+        "currentReceipts": {
+          "candidate": {
+            "baselineFailureNoticesJoined": 0,
+            "categories": {},
+            "executionGranted": false,
+            "failed": 0,
+            "measured": true,
+            "passed": 49,
+            "phase": "candidate",
+            "runtimeQualified": false,
+            "sdkGranted": false,
+            "selected": 49,
+            "strictTrxStructure": {
+              "all13NonpassingCountersZero": true,
+              "executionBijection": true,
+              "selectedCount": 49,
+              "summaryOutcome": "Completed"
+            },
+            "trxSha256": "37c3169994058df32ed6690df556e5b42b72d28e871b0048c678e0a08339acbd"
+          }
+        },
+        "finalOwnerApproval": null,
+        "freshIntegratedNativeProof": true,
+        "integratedHead": "58d817aa6c0ab56ca97e17f50c7246281fdb8f8b",
+        "integrationManifestSha256": "f6fe8e1b6e54baa256a75212ce8510e1e17850daf658417a35911c8ea9fbc0aa",
+        "lane": "pagination",
+        "originalFocusedGateSatisfied": false,
+        "policySha256": "3b95367e168c681d8aa1f5a9a42ce0df057c96d963cbdcd67eff448154f3a3e2",
+        "result": "fresh-adopted-policy-v1-current-native-review-only",
+        "runAttempt": "1",
+        "runId": "51270230442",
+        "sdk": "11.0.100",
+        "sealedGrants": {
+          "admissionGranted": false,
+          "deploymentGranted": false,
+          "executionGranted": false,
+          "mergeGranted": false,
+          "originalFocusedGateSatisfied": false,
+          "runtimeQualified": false,
+          "sdkGranted": false
+        },
+        "sourceRows": 268,
+        "tfm": "net11.0"
+      }
+    },
+    {
+      "digest": "sha256:a3a70f51a88ef43af32b3480eb0646d95496b3f02db1d59a5a8286dca719c063",
+      "id": 17635234124,
+      "name": "employee-adopted-v1-integrated-signature-51270230442-1",
+      "rawTrx": {
+        "eb097c0771a9e7e8c0ce574ba53c37dad6193e5e131cab7b7e831a12a2471144": 877021
+      },
+      "receipt": {
+        "applicationRows": 225,
+        "applicationSource": "a3e1f2f25e04a642784bc8d914aea3cd680fbfda",
+        "currentReceipts": {
+          "candidate": {
+            "baselineFailureNoticesJoined": 0,
+            "categories": {},
+            "executionGranted": false,
+            "failed": 0,
+            "measured": true,
+            "passed": 481,
+            "phase": "candidate",
+            "runtimeQualified": false,
+            "sdkGranted": false,
+            "selected": 481,
+            "trxSha256": "eb097c0771a9e7e8c0ce574ba53c37dad6193e5e131cab7b7e831a12a2471144"
+          }
+        },
+        "finalOwnerApproval": null,
+        "freshIntegratedNativeProof": true,
+        "integratedHead": "58d817aa6c0ab56ca97e17f50c7246281fdb8f8b",
+        "integrationManifestSha256": "f6fe8e1b6e54baa256a75212ce8510e1e17850daf658417a35911c8ea9fbc0aa",
+        "lane": "signature",
+        "originalFocusedGateSatisfied": false,
+        "policySha256": "3b95367e168c681d8aa1f5a9a42ce0df057c96d963cbdcd67eff448154f3a3e2",
+        "result": "fresh-adopted-policy-v1-current-native-review-only",
+        "runAttempt": "1",
+        "runId": "51270230442",
+        "sdk": "11.0.100",
+        "sealedGrants": {
+          "admissionGranted": false,
+          "deploymentGranted": false,
+          "executionGranted": false,
+          "mergeGranted": false,
+          "originalFocusedGateSatisfied": false,
+          "runtimeQualified": false,
+          "sdkGranted": false
+        },
+        "sourceRows": 268,
+        "tfm": "net11.0"
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "conclusion": "success",
+      "id": 158372998204,
+      "name": "adopted-policy-evidence-replay-review-only",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "id": 158372998540,
+      "name": "integrated-current-focused-review-only (pagination)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "id": 158372998698,
+      "name": "integrated-current-focused-review-only (signature)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "id": 158372998767,
+      "name": "integrated-current-focused-review-only (address)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "id": 158372998768,
+      "name": "integrated-current-focused-review-only (metadata)",
+      "status": "completed"
+    }
+  ],
+  "run": {
+    "conclusion": "success",
+    "event": "pull_request",
+    "head_sha": "58d817aa6c0ab56ca97e17f50c7246281fdb8f8b",
+    "id": 51270230442,
+    "path": ".github/workflows/employee-adopted-policy-v1-draft-integration.yml",
+    "run_attempt": 1,
+    "status": "completed",
+    "workflow_id": 465037752
+  }
+}
