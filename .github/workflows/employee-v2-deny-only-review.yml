@@ -1,0 +1,72 @@
+name: Employee v2 deny-only isolated original parser review
+on:
+  pull_request:
+    branches: [codex/employee-net11-adopted-policy-main-draft-20261223]
+    paths:
+      - 'review/employee-admission-v2-deny-only/**'
+      - '.github/workflows/employee-v2-deny-only-review.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: employee-v2-deny-only-isolated-review
+  cancel-in-progress: false
+jobs:
+  deny-only-original-parser-review:
+    if: github.event.pull_request.head.ref == 'review/employee-v2-deny-only-58d817a' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.base.sha == '58d817aa6c0ab56ca97e17f50c7246281fdb8f8b'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      DENY_ONLY_PACKET_SHA: '842eaf05b7216e340d1a4b34d838d13f1a09971b0d3c01f8e442621296bf5b92'
+      EMPLOYEE_EXACT_INTEGRATED_ROOT: ${{ github.workspace }}/exact-integrated
+      EMPLOYEE_EXACT_HISTORICAL_ROOT: ${{ github.workspace }}/exact-historical
+      EMPLOYEE_EXACT_CANDIDATE_ROOT: ${{ github.workspace }}/exact-candidate
+      EMPLOYEE_EXACT_REVIEWED_ROOT: ${{ github.workspace }}/exact-reviewed
+    steps:
+      - name: Checkout exact isolated review head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+          path: isolated-packet
+          persist-credentials: false
+      - name: Checkout unchanged prior draft integration
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 58d817aa6c0ab56ca97e17f50c7246281fdb8f8b
+          fetch-depth: 2
+          path: exact-integrated
+          persist-credentials: false
+      - name: Checkout exact historical source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: c0b3ae0a8eb91cdfa35173934cd26b18f6c22420
+          path: exact-historical
+          persist-credentials: false
+      - name: Checkout exact source-qualified candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: a3e1f2f25e04a642784bc8d914aea3cd680fbfda
+          path: exact-candidate
+          persist-credentials: false
+      - name: Checkout exact independently reviewed v1 policy packet
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: fbf4f6872c7a80159b3c8ab075eba1d2a3e7506e
+          path: exact-reviewed
+          persist-credentials: false
+      - name: Exact source and original raw parser replay; no admission authority
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EMPLOYEE_DENY_ONLY_RESULT_ROOT: ${{ runner.temp }}/employee-deny-only
+        run: |
+          set -euo pipefail
+          mkdir -p "$EMPLOYEE_DENY_ONLY_RESULT_ROOT"
+          python3 -B isolated-packet/review/employee-admission-v2-deny-only/deny_only_controller.py
+      - name: Preserve deny-only parser review receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: employee-v2-deny-only-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/employee-deny-only/private-original-parser-replay.json
+          if-no-files-found: error

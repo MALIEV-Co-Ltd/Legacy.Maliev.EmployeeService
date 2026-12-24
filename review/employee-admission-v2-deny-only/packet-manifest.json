@@ -1,0 +1,19 @@
+{
+  "authority": false,
+  "base": "58d817aa6c0ab56ca97e17f50c7246281fdb8f8b",
+  "files": {
+    ".gitattributes": "308a40fa1d89ae5ea4390b4c9b46a0108b09f171f07898f25d451fa0c69c4e9f",
+    "deny_only_controller.py": "f27b4a112edd3ae9b05884550b683a03eb5470b5d093c9311018a62e7de35461",
+    "employee-admission-policy-v1-draft.json": "3b95367e168c681d8aa1f5a9a42ce0df057c96d963cbdcd67eff448154f3a3e2",
+    "employee_v2_private_proposal.py": "e8d30f428f50767944cdba2f6259945e242e85368fdc199ab1c30a87d6fbe8f0",
+    "fresh-integrated-observed.json": "f81129c2510d5445328584b05f5a91f77173f4308d1cd133deb40bfb0743111f",
+    "historical-original-replay-observed.json": "a90582c11eddc1d7ba72ff3dc78eb884836ff10be9ce68931d9d463acf4e1ee1",
+    "observation-lock.json": "37db5807c7b5bffb3b5c560f8907723fdf4ae7894e45c906ae4be4ad0a3adef5",
+    "original-gates-observed.json": "d9e01316f9fca607f82ed4acac4244a9e64c3623760f145acd2f5a7af0992aaf",
+    "owner-adoption-v1.json": "b341647971e5fb46a2da97f01335030523d9797267314be5e4eb902a7d14f4ea",
+    "replay_original_raw_parsers_linux.py": "4e5c7cc9158496df03c0291debdb2d04ec0f98c0d5d463941139fc10387eeb2b",
+    "test_deny_only_controller.py": "1746dc9a98518ad338dc20d6e53b5f98a0b7fc8d50bd03c22a6c4e5c86628d04",
+    "test_employee_v2_private_proposal.py": "5036ca7295466dfd35d26d7351b9873ce6dee3178ff1314c19ee9df10b784229"
+  },
+  "state": "private-deny-only-proposal"
+}

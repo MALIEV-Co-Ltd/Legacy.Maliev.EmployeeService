@@ -1,0 +1,1126 @@
+{
+  "commits": {
+    "58d817aa6c0ab56ca97e17f50c7246281fdb8f8b": {
+      "rowCount": 268,
+      "rows": [
+        {
+          "mode": "100644",
+          "path": ".github/workflows/ci-develop.yml",
+          "sha": "c1bf874ecf39eab2864889fb4f2d8b38d1017bb0",
+          "size": 247
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/ci-main.yml",
+          "sha": "56aa263726fd6b3f767e4044c9037b0c7b54d7d5",
+          "size": 241
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/ci-staging.yml",
+          "sha": "a069e91ab4fbd614302a6a1f73e1182a181ebb2c",
+          "size": 246
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/employee-address-input-focused.yml",
+          "sha": "0e53cea6c8cf0ed231c009d4142bfa9df9a6485c",
+          "size": 18443
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/employee-authority-hosted-preflight.yml",
+          "sha": "c2eb8e7fb3b7b01b3efe1320275274336ffa1987",
+          "size": 11650
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/employee-metadata-focused.yml",
+          "sha": "d679d78d1056d7845cd49c10f4e6602b7ba776dd",
+          "size": 8337
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/employee-owned-receipts.yml",
+          "sha": "e8538bfd199cdf7453fc5f96be62247a5a6cc466",
+          "size": 6450
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/employee-pagination-focused.yml",
+          "sha": "c936418c46a29d71bc527fa8adfd32c0ea177539",
+          "size": 3843
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/employee-qualification-controller.yml",
+          "sha": "43f195bd959d7fa259d8dbfc172ecdbcc34c8da4",
+          "size": 3252
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/employee-source-intake.yml",
+          "sha": "b99628653b3fadf6888cf4214ea31a2dcb633f54",
+          "size": 3056
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/pr-validation.yml",
+          "sha": "49b784875dd9275866012396c3ff51a0b1f9dee2",
+          "size": 293
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/publish-image.yml",
+          "sha": "2f9a52561c3c581388444a9cd01adde978880eaf",
+          "size": 1027
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-address-input-proof.json",
+          "sha": "408eb6e8a5022c57ad4e11221de78eb717595789",
+          "size": 254408
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-authority-hosted-requirements.txt",
+          "sha": "09d54b198c80f95237d59756cc4a25d75a5e29c8",
+          "size": 751
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-metadata-roster.json",
+          "sha": "4932749bf6d83ddf3b56dada38986e1e7fefe67c",
+          "size": 143021
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-metadata-source-successor.json",
+          "sha": "65e1eabee3eeb86b13745bbafcea510f1ab69c35",
+          "size": 183524
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-pagination-focused-manifest.json",
+          "sha": "dc95e553f8887fe29a9013a505d09f57d7c95c03",
+          "size": 89005
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-signature-input-proof.json",
+          "sha": "45bd70de06821f3273692204dd4d700a43d28a2a",
+          "size": 208593
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-source-packet/baseline.zip",
+          "sha": "cdaede4e7e7f684043910394d862eab0a986f95c",
+          "size": 178090
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-source-packet/candidate.zip",
+          "sha": "6de816d32edeb0998c9915817946f9cc91bf182d",
+          "size": 178143
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-source-packet/dependencies.zip",
+          "sha": "b0aad7d0d6c52f553cc449dbf5847c895c4b034a",
+          "size": 261264
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-source-policy.json",
+          "sha": "67794ba553ec5478f8aa56ba2b37435f9381ac68",
+          "size": 200627
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_artifact_transport_profile.py",
+          "sha": "227a4ff556f4acc1139f6798936ca354fe7e4273",
+          "size": 9396
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_authority.py",
+          "sha": "d64ba282b5457ca7e78ddd24517d458808f8adc2",
+          "size": 9407
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_dependency_profile.py",
+          "sha": "509e90f6fd2cf3578c59217baf69ed08de2dc1e8",
+          "size": 33549
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_fixture_compatibility.py",
+          "sha": "6d2d309b75ab87fe9d5f3dc6d173b28d52087bc7",
+          "size": 55741
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_fixture_registry_compatibility.py",
+          "sha": "4935e2a1e2107229cc77e56db56e2dbb642f20b6",
+          "size": 15006
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_linux_custody.py",
+          "sha": "580bfa5d9835bb3365ef31d68a2a0b27ec2e82d2",
+          "size": 39148
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_linux_qualification.py",
+          "sha": "d4e704cb79fdcae3685bb8c052e08de42733d009",
+          "size": 11323
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_linux_readonly_helpers.py",
+          "sha": "a6d614ebaf4df717b78366fdc94d9ccd1eb6adcb",
+          "size": 8864
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_linux_sdk_owner.py",
+          "sha": "69b69b196159bea8eb9b735e4108da5753643e67",
+          "size": 44102
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_no_sdk_controller.py",
+          "sha": "0c89aa6e8de92feba1a4c9419439b3e2f44395bd",
+          "size": 4825
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_owned_receipts.py",
+          "sha": "fe605c5c0889757c9014a1b10a4c4edc158300d6",
+          "size": 6805
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_phase_contract.py",
+          "sha": "9fd7137e326ee0f6a1c8a84e6755826813b70aba",
+          "size": 15302
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_qualification_controller.py",
+          "sha": "431f79bb4227cb40b901fe26fdf429ada20ddd9f",
+          "size": 8692
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_source_intake.py",
+          "sha": "8b061ce57af4d64de69ed1445f0dd3aeb0b81045",
+          "size": 8151
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/sealed_source_capsule.py",
+          "sha": "cab6997ff2af48bdd4ac7e9240cd12d01e5b3190",
+          "size": 12296
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_address_input_proof.py",
+          "sha": "b9f6e8369c65e93f18a6940bd2881970002aa43a",
+          "size": 10206
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_authority.py",
+          "sha": "a7c33aa2e31235211ceff64e01b17bb099134969",
+          "size": 8598
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_custody_descriptors.py",
+          "sha": "2c7806460e9f3a82eb659e933c98797855588c14",
+          "size": 7336
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_dependency_profile.py",
+          "sha": "c50d7f360f9612b761832fc1721abec5e24c43f6",
+          "size": 13833
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_fixture_compatibility.py",
+          "sha": "eb75f2a0b1dfadaf39fe21cd927c5c98b7a5b81c",
+          "size": 26842
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_fixture_registry_compatibility.py",
+          "sha": "1e4f93f5de70270ed4f94c57982f21b92ad35632",
+          "size": 9135
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_linux_custody.py",
+          "sha": "ec075b3faca43c2d20707235757f0024b3f2f85c",
+          "size": 16995
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_linux_qualification.py",
+          "sha": "8640eef6bcb1aae775b80f48dc607c9bc2ec1f9e",
+          "size": 10407
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_linux_sdk_owner.py",
+          "sha": "6bfa51ec2cabb5ae38d7e631617c110468d14b32",
+          "size": 14879
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_metadata_proof.py",
+          "sha": "e4685baccfbe3c198eca7f043216f7616a432de9",
+          "size": 44851
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_no_sdk_controller.py",
+          "sha": "7a1d3bf94d6383db1c9a478f86d0740d39cd69ac",
+          "size": 7377
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_owned_receipts.py",
+          "sha": "499931184caa6a200ca1c72d07814dbd29dc7f97",
+          "size": 11466
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_pagination_focused_validator.py",
+          "sha": "b45fb421e0073eda89f22b9eddd373e89b39eb05",
+          "size": 16288
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_phase_contract.py",
+          "sha": "749bdb14dc6027fe45204e09a0c903c2c6564281",
+          "size": 9366
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_qualification_controller.py",
+          "sha": "2c35183cf469e838833d091ede1c644bb0983001",
+          "size": 6615
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_signature_input_proof.py",
+          "sha": "e7740a839ca5dcbc4ab121291aa7c7f0f17572a3",
+          "size": 10208
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_source_intake.py",
+          "sha": "46992796020f0a8fca4ecc375559605388000d20",
+          "size": 5892
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/verify_employee_address_input_proof.py",
+          "sha": "82cb49ddf77c2d90bf940cb65b95c2d079ff5e30",
+          "size": 22100
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/verify_employee_metadata_proof.py",
+          "sha": "91e5bd995956de831a78de8f0bdb4a60ce19202c",
+          "size": 28239
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/verify_employee_pagination_focused.py",
+          "sha": "b122e90617e1a5371c9f14d4e9ad8f54057fb202",
+          "size": 9822
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/verify_employee_signature_input_proof.py",
+          "sha": "a82e3c565be68e2c345ae212515059ce08d0c481",
+          "size": 8904
+        }
+      ],
+      "tree": "045c6e9cfd3ebb23a98368bccc9bd93402623c9d",
+      "verifiedFrozenGateCount": 58
+    },
+    "a3e1f2f25e04a642784bc8d914aea3cd680fbfda": {
+      "rowCount": 225,
+      "rows": [
+        {
+          "mode": "100644",
+          "path": ".github/workflows/ci-develop.yml",
+          "sha": "c1bf874ecf39eab2864889fb4f2d8b38d1017bb0",
+          "size": 247
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/ci-main.yml",
+          "sha": "56aa263726fd6b3f767e4044c9037b0c7b54d7d5",
+          "size": 241
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/ci-staging.yml",
+          "sha": "a069e91ab4fbd614302a6a1f73e1182a181ebb2c",
+          "size": 246
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/employee-address-input-focused.yml",
+          "sha": "0e53cea6c8cf0ed231c009d4142bfa9df9a6485c",
+          "size": 18443
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/employee-authority-hosted-preflight.yml",
+          "sha": "c2eb8e7fb3b7b01b3efe1320275274336ffa1987",
+          "size": 11650
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/employee-metadata-focused.yml",
+          "sha": "d679d78d1056d7845cd49c10f4e6602b7ba776dd",
+          "size": 8337
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/employee-owned-receipts.yml",
+          "sha": "e8538bfd199cdf7453fc5f96be62247a5a6cc466",
+          "size": 6450
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/employee-pagination-focused.yml",
+          "sha": "c936418c46a29d71bc527fa8adfd32c0ea177539",
+          "size": 3843
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/employee-qualification-controller.yml",
+          "sha": "43f195bd959d7fa259d8dbfc172ecdbcc34c8da4",
+          "size": 3252
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/employee-source-intake.yml",
+          "sha": "b99628653b3fadf6888cf4214ea31a2dcb633f54",
+          "size": 3056
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/pr-validation.yml",
+          "sha": "49b784875dd9275866012396c3ff51a0b1f9dee2",
+          "size": 293
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/publish-image.yml",
+          "sha": "2f9a52561c3c581388444a9cd01adde978880eaf",
+          "size": 1027
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-address-input-proof.json",
+          "sha": "408eb6e8a5022c57ad4e11221de78eb717595789",
+          "size": 254408
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-authority-hosted-requirements.txt",
+          "sha": "09d54b198c80f95237d59756cc4a25d75a5e29c8",
+          "size": 751
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-metadata-roster.json",
+          "sha": "4932749bf6d83ddf3b56dada38986e1e7fefe67c",
+          "size": 143021
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-metadata-source-successor.json",
+          "sha": "65e1eabee3eeb86b13745bbafcea510f1ab69c35",
+          "size": 183524
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-pagination-focused-manifest.json",
+          "sha": "dc95e553f8887fe29a9013a505d09f57d7c95c03",
+          "size": 89005
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-signature-input-proof.json",
+          "sha": "45bd70de06821f3273692204dd4d700a43d28a2a",
+          "size": 208593
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-source-packet/baseline.zip",
+          "sha": "cdaede4e7e7f684043910394d862eab0a986f95c",
+          "size": 178090
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-source-packet/candidate.zip",
+          "sha": "6de816d32edeb0998c9915817946f9cc91bf182d",
+          "size": 178143
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-source-packet/dependencies.zip",
+          "sha": "b0aad7d0d6c52f553cc449dbf5847c895c4b034a",
+          "size": 261264
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-source-policy.json",
+          "sha": "67794ba553ec5478f8aa56ba2b37435f9381ac68",
+          "size": 200627
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_artifact_transport_profile.py",
+          "sha": "227a4ff556f4acc1139f6798936ca354fe7e4273",
+          "size": 9396
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_authority.py",
+          "sha": "d64ba282b5457ca7e78ddd24517d458808f8adc2",
+          "size": 9407
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_dependency_profile.py",
+          "sha": "509e90f6fd2cf3578c59217baf69ed08de2dc1e8",
+          "size": 33549
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_fixture_compatibility.py",
+          "sha": "6d2d309b75ab87fe9d5f3dc6d173b28d52087bc7",
+          "size": 55741
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_fixture_registry_compatibility.py",
+          "sha": "4935e2a1e2107229cc77e56db56e2dbb642f20b6",
+          "size": 15006
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_linux_custody.py",
+          "sha": "580bfa5d9835bb3365ef31d68a2a0b27ec2e82d2",
+          "size": 39148
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_linux_qualification.py",
+          "sha": "d4e704cb79fdcae3685bb8c052e08de42733d009",
+          "size": 11323
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_linux_readonly_helpers.py",
+          "sha": "a6d614ebaf4df717b78366fdc94d9ccd1eb6adcb",
+          "size": 8864
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_linux_sdk_owner.py",
+          "sha": "69b69b196159bea8eb9b735e4108da5753643e67",
+          "size": 44102
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_no_sdk_controller.py",
+          "sha": "0c89aa6e8de92feba1a4c9419439b3e2f44395bd",
+          "size": 4825
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_owned_receipts.py",
+          "sha": "fe605c5c0889757c9014a1b10a4c4edc158300d6",
+          "size": 6805
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_phase_contract.py",
+          "sha": "9fd7137e326ee0f6a1c8a84e6755826813b70aba",
+          "size": 15302
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_qualification_controller.py",
+          "sha": "431f79bb4227cb40b901fe26fdf429ada20ddd9f",
+          "size": 8692
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_source_intake.py",
+          "sha": "8b061ce57af4d64de69ed1445f0dd3aeb0b81045",
+          "size": 8151
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/sealed_source_capsule.py",
+          "sha": "cab6997ff2af48bdd4ac7e9240cd12d01e5b3190",
+          "size": 12296
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_address_input_proof.py",
+          "sha": "b9f6e8369c65e93f18a6940bd2881970002aa43a",
+          "size": 10206
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_authority.py",
+          "sha": "a7c33aa2e31235211ceff64e01b17bb099134969",
+          "size": 8598
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_custody_descriptors.py",
+          "sha": "2c7806460e9f3a82eb659e933c98797855588c14",
+          "size": 7336
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_dependency_profile.py",
+          "sha": "c50d7f360f9612b761832fc1721abec5e24c43f6",
+          "size": 13833
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_fixture_compatibility.py",
+          "sha": "eb75f2a0b1dfadaf39fe21cd927c5c98b7a5b81c",
+          "size": 26842
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_fixture_registry_compatibility.py",
+          "sha": "1e4f93f5de70270ed4f94c57982f21b92ad35632",
+          "size": 9135
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_linux_custody.py",
+          "sha": "ec075b3faca43c2d20707235757f0024b3f2f85c",
+          "size": 16995
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_linux_qualification.py",
+          "sha": "8640eef6bcb1aae775b80f48dc607c9bc2ec1f9e",
+          "size": 10407
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_linux_sdk_owner.py",
+          "sha": "6bfa51ec2cabb5ae38d7e631617c110468d14b32",
+          "size": 14879
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_metadata_proof.py",
+          "sha": "e4685baccfbe3c198eca7f043216f7616a432de9",
+          "size": 44851
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_no_sdk_controller.py",
+          "sha": "7a1d3bf94d6383db1c9a478f86d0740d39cd69ac",
+          "size": 7377
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_owned_receipts.py",
+          "sha": "499931184caa6a200ca1c72d07814dbd29dc7f97",
+          "size": 11466
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_pagination_focused_validator.py",
+          "sha": "b45fb421e0073eda89f22b9eddd373e89b39eb05",
+          "size": 16288
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_phase_contract.py",
+          "sha": "749bdb14dc6027fe45204e09a0c903c2c6564281",
+          "size": 9366
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_qualification_controller.py",
+          "sha": "2c35183cf469e838833d091ede1c644bb0983001",
+          "size": 6615
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_signature_input_proof.py",
+          "sha": "e7740a839ca5dcbc4ab121291aa7c7f0f17572a3",
+          "size": 10208
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_source_intake.py",
+          "sha": "46992796020f0a8fca4ecc375559605388000d20",
+          "size": 5892
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/verify_employee_address_input_proof.py",
+          "sha": "82cb49ddf77c2d90bf940cb65b95c2d079ff5e30",
+          "size": 22100
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/verify_employee_metadata_proof.py",
+          "sha": "91e5bd995956de831a78de8f0bdb4a60ce19202c",
+          "size": 28239
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/verify_employee_pagination_focused.py",
+          "sha": "b122e90617e1a5371c9f14d4e9ad8f54057fb202",
+          "size": 9822
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/verify_employee_signature_input_proof.py",
+          "sha": "a82e3c565be68e2c345ae212515059ce08d0c481",
+          "size": 8904
+        }
+      ],
+      "tree": "7e1552fa443fa77f03e7802dc4f99ee71d0d6080",
+      "verifiedFrozenGateCount": 58
+    },
+    "c0b3ae0a8eb91cdfa35173934cd26b18f6c22420": {
+      "rowCount": 224,
+      "rows": [
+        {
+          "mode": "100644",
+          "path": ".github/workflows/ci-develop.yml",
+          "sha": "c1bf874ecf39eab2864889fb4f2d8b38d1017bb0",
+          "size": 247
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/ci-main.yml",
+          "sha": "56aa263726fd6b3f767e4044c9037b0c7b54d7d5",
+          "size": 241
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/ci-staging.yml",
+          "sha": "a069e91ab4fbd614302a6a1f73e1182a181ebb2c",
+          "size": 246
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/employee-address-input-focused.yml",
+          "sha": "0e53cea6c8cf0ed231c009d4142bfa9df9a6485c",
+          "size": 18443
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/employee-authority-hosted-preflight.yml",
+          "sha": "c2eb8e7fb3b7b01b3efe1320275274336ffa1987",
+          "size": 11650
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/employee-metadata-focused.yml",
+          "sha": "d679d78d1056d7845cd49c10f4e6602b7ba776dd",
+          "size": 8337
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/employee-owned-receipts.yml",
+          "sha": "e8538bfd199cdf7453fc5f96be62247a5a6cc466",
+          "size": 6450
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/employee-pagination-focused.yml",
+          "sha": "c936418c46a29d71bc527fa8adfd32c0ea177539",
+          "size": 3843
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/employee-qualification-controller.yml",
+          "sha": "43f195bd959d7fa259d8dbfc172ecdbcc34c8da4",
+          "size": 3252
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/employee-source-intake.yml",
+          "sha": "b99628653b3fadf6888cf4214ea31a2dcb633f54",
+          "size": 3056
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/pr-validation.yml",
+          "sha": "49b784875dd9275866012396c3ff51a0b1f9dee2",
+          "size": 293
+        },
+        {
+          "mode": "100644",
+          "path": ".github/workflows/publish-image.yml",
+          "sha": "2f9a52561c3c581388444a9cd01adde978880eaf",
+          "size": 1027
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-address-input-proof.json",
+          "sha": "408eb6e8a5022c57ad4e11221de78eb717595789",
+          "size": 254408
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-authority-hosted-requirements.txt",
+          "sha": "09d54b198c80f95237d59756cc4a25d75a5e29c8",
+          "size": 751
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-metadata-roster.json",
+          "sha": "4932749bf6d83ddf3b56dada38986e1e7fefe67c",
+          "size": 143021
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-metadata-source-successor.json",
+          "sha": "65e1eabee3eeb86b13745bbafcea510f1ab69c35",
+          "size": 183524
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-pagination-focused-manifest.json",
+          "sha": "dc95e553f8887fe29a9013a505d09f57d7c95c03",
+          "size": 89005
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-signature-input-proof.json",
+          "sha": "45bd70de06821f3273692204dd4d700a43d28a2a",
+          "size": 208593
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-source-packet/baseline.zip",
+          "sha": "cdaede4e7e7f684043910394d862eab0a986f95c",
+          "size": 178090
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-source-packet/candidate.zip",
+          "sha": "6de816d32edeb0998c9915817946f9cc91bf182d",
+          "size": 178143
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-source-packet/dependencies.zip",
+          "sha": "b0aad7d0d6c52f553cc449dbf5847c895c4b034a",
+          "size": 261264
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee-source-policy.json",
+          "sha": "67794ba553ec5478f8aa56ba2b37435f9381ac68",
+          "size": 200627
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_artifact_transport_profile.py",
+          "sha": "227a4ff556f4acc1139f6798936ca354fe7e4273",
+          "size": 9396
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_authority.py",
+          "sha": "d64ba282b5457ca7e78ddd24517d458808f8adc2",
+          "size": 9407
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_dependency_profile.py",
+          "sha": "509e90f6fd2cf3578c59217baf69ed08de2dc1e8",
+          "size": 33549
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_fixture_compatibility.py",
+          "sha": "6d2d309b75ab87fe9d5f3dc6d173b28d52087bc7",
+          "size": 55741
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_fixture_registry_compatibility.py",
+          "sha": "4935e2a1e2107229cc77e56db56e2dbb642f20b6",
+          "size": 15006
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_linux_custody.py",
+          "sha": "580bfa5d9835bb3365ef31d68a2a0b27ec2e82d2",
+          "size": 39148
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_linux_qualification.py",
+          "sha": "d4e704cb79fdcae3685bb8c052e08de42733d009",
+          "size": 11323
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_linux_readonly_helpers.py",
+          "sha": "a6d614ebaf4df717b78366fdc94d9ccd1eb6adcb",
+          "size": 8864
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_linux_sdk_owner.py",
+          "sha": "69b69b196159bea8eb9b735e4108da5753643e67",
+          "size": 44102
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_no_sdk_controller.py",
+          "sha": "0c89aa6e8de92feba1a4c9419439b3e2f44395bd",
+          "size": 4825
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_owned_receipts.py",
+          "sha": "fe605c5c0889757c9014a1b10a4c4edc158300d6",
+          "size": 6805
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_phase_contract.py",
+          "sha": "9fd7137e326ee0f6a1c8a84e6755826813b70aba",
+          "size": 15302
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_qualification_controller.py",
+          "sha": "431f79bb4227cb40b901fe26fdf429ada20ddd9f",
+          "size": 8692
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/employee_source_intake.py",
+          "sha": "8b061ce57af4d64de69ed1445f0dd3aeb0b81045",
+          "size": 8151
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/sealed_source_capsule.py",
+          "sha": "cab6997ff2af48bdd4ac7e9240cd12d01e5b3190",
+          "size": 12296
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_address_input_proof.py",
+          "sha": "b9f6e8369c65e93f18a6940bd2881970002aa43a",
+          "size": 10206
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_authority.py",
+          "sha": "a7c33aa2e31235211ceff64e01b17bb099134969",
+          "size": 8598
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_custody_descriptors.py",
+          "sha": "2c7806460e9f3a82eb659e933c98797855588c14",
+          "size": 7336
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_dependency_profile.py",
+          "sha": "c50d7f360f9612b761832fc1721abec5e24c43f6",
+          "size": 13833
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_fixture_compatibility.py",
+          "sha": "eb75f2a0b1dfadaf39fe21cd927c5c98b7a5b81c",
+          "size": 26842
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_fixture_registry_compatibility.py",
+          "sha": "1e4f93f5de70270ed4f94c57982f21b92ad35632",
+          "size": 9135
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_linux_custody.py",
+          "sha": "ec075b3faca43c2d20707235757f0024b3f2f85c",
+          "size": 16995
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_linux_qualification.py",
+          "sha": "8640eef6bcb1aae775b80f48dc607c9bc2ec1f9e",
+          "size": 10407
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_linux_sdk_owner.py",
+          "sha": "6bfa51ec2cabb5ae38d7e631617c110468d14b32",
+          "size": 14879
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_metadata_proof.py",
+          "sha": "e4685baccfbe3c198eca7f043216f7616a432de9",
+          "size": 44851
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_no_sdk_controller.py",
+          "sha": "7a1d3bf94d6383db1c9a478f86d0740d39cd69ac",
+          "size": 7377
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_owned_receipts.py",
+          "sha": "499931184caa6a200ca1c72d07814dbd29dc7f97",
+          "size": 11466
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_pagination_focused_validator.py",
+          "sha": "b45fb421e0073eda89f22b9eddd373e89b39eb05",
+          "size": 16288
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_phase_contract.py",
+          "sha": "749bdb14dc6027fe45204e09a0c903c2c6564281",
+          "size": 9366
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_qualification_controller.py",
+          "sha": "2c35183cf469e838833d091ede1c644bb0983001",
+          "size": 6615
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_signature_input_proof.py",
+          "sha": "e7740a839ca5dcbc4ab121291aa7c7f0f17572a3",
+          "size": 10208
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/test_employee_source_intake.py",
+          "sha": "46992796020f0a8fca4ecc375559605388000d20",
+          "size": 5892
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/verify_employee_address_input_proof.py",
+          "sha": "82cb49ddf77c2d90bf940cb65b95c2d079ff5e30",
+          "size": 22100
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/verify_employee_metadata_proof.py",
+          "sha": "91e5bd995956de831a78de8f0bdb4a60ce19202c",
+          "size": 28239
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/verify_employee_pagination_focused.py",
+          "sha": "b122e90617e1a5371c9f14d4e9ad8f54057fb202",
+          "size": 9822
+        },
+        {
+          "mode": "100644",
+          "path": "scripts/verify_employee_signature_input_proof.py",
+          "sha": "a82e3c565be68e2c345ae212515059ce08d0c481",
+          "size": 8904
+        }
+      ],
+      "tree": "6021995059dd05893f9f30efed8839bf60719dcc",
+      "verifiedFrozenGateCount": 58
+    }
+  },
+  "runs": [
+    {
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "a3e1f2f25e04a642784bc8d914aea3cd680fbfda",
+      "id": 51255423392,
+      "name": "PR validation",
+      "path": ".github/workflows/pr-validation.yml",
+      "run_attempt": 1,
+      "status": "completed",
+      "workflow_id": 313452100
+    },
+    {
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "755a9ce48de5bd9e440cf7c3c153310ff5f3e811",
+      "id": 51256620891,
+      "name": "Employee .NET 11 proposed v4 exact source admission review",
+      "path": ".github/workflows/employee-net11-source-successor-v4-review.yml",
+      "run_attempt": 1,
+      "status": "completed",
+      "workflow_id": 464966719
+    },
+    {
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "24fab6c8f2a4b26d8614a0bdd0eabc199d301279",
+      "id": 51258021758,
+      "name": "Employee v4 proposed evidence dispatcher integrity review",
+      "path": ".github/workflows/employee-v4-dispatcher-review.yml",
+      "run_attempt": 1,
+      "status": "completed",
+      "workflow_id": 464971530
+    },
+    {
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "ea6458fc377a09a09b2d942586ec78f0e4cf551f",
+      "id": 51254499135,
+      "name": "Employee historical SDK10 exact dual-serviced materialized evidence",
+      "path": ".github/workflows/employee-net10-historical-dual-serviced-materialized-proof.yml",
+      "run_attempt": 1,
+      "status": "completed",
+      "workflow_id": 464956157
+    },
+    {
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "063c58a0eedababb27509b7a28a4a7b9535a70cc",
+      "id": 51262639494,
+      "name": "Employee exact v4 current native qualification review",
+      "path": ".github/workflows/employee-fresh-v4-native-review.yml",
+      "run_attempt": 1,
+      "status": "completed",
+      "workflow_id": 464995056
+    }
+  ]
+}
