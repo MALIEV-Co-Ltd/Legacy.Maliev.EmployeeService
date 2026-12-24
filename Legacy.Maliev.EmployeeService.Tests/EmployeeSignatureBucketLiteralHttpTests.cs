@@ -265,7 +265,8 @@ public sealed class EmployeeSignatureBucketLiteralHttpTests(EmployeeRouteAccepta
 
     private static Task<HttpResponseMessage> SendAsync(HttpClient client, bool update, string bucket, string objectName) => update
         ? client.PutAsJsonAsync("/employees/signatures/17", new { Bucket = bucket, ObjectName = objectName, EmployeeId = 17 })
-        : client.PostAsync($"/employees/17/signatures?bucket={Uri.EscapeDataString(bucket)}&objectName={Uri.EscapeDataString(objectName)}", null);
+        // TestServer canonicalizes the URI; keep encoded terminal whitespace before an ignored parameter.
+        : client.PostAsync($"/employees/17/signatures?bucket={Uri.EscapeDataString(bucket)}&objectName={Uri.EscapeDataString(objectName)}&_fixture=1", null);
 
     private async Task SeedAsync(bool signature)
     {

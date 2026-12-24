@@ -51,8 +51,8 @@ public sealed class WorkflowContractTests
     public void BuildAndTest_RejectsCommentedDependencySha()
     {
         AssertMutationRejected(
-            "ref: c40a7f82cea347b949444dcd7fb730f2b8dc3c0e",
-            "ref: main # c40a7f82cea347b949444dcd7fb730f2b8dc3c0e");
+            "ref: f938b4b6cb9976ea94fb190f753f77dc84948b56",
+            "ref: main # f938b4b6cb9976ea94fb190f753f77dc84948b56");
     }
 
     /// <summary>Checks that the API references legacy ServiceDefaults without the retired Aspire project dependency.</summary>
@@ -86,7 +86,7 @@ public sealed class WorkflowContractTests
         var reference = Assert.Single(project.Descendants("PackageReference"),
             element => (string?)element.Attribute("Include") == "Microsoft.EntityFrameworkCore.Design");
         Assert.Equal("'$(EnableEmployeeScaffoldDesignTime)' == 'true'", reference.Attribute("Condition")?.Value);
-        Assert.Equal("10.0.13", reference.Attribute("Version")?.Value);
+        Assert.Equal("10.0.16", reference.Attribute("Version")?.Value);
         Assert.Equal("all", reference.Element("PrivateAssets")?.Value);
         Assert.Contains("Microsoft.EntityFrameworkCore.Design", DataProject, StringComparison.Ordinal);
     }
@@ -137,6 +137,15 @@ public sealed class WorkflowContractTests
         AssertMutationRejected(
             "          use-local-maliev-dependencies: 'true'\n",
             string.Empty);
+    }
+
+    /// <summary>Checks rejection of SDK drift from the reviewed .NET 11 version.</summary>
+    [Theory]
+    [InlineData("10.0.x")]
+    [InlineData("11.0.x")]
+    public void BuildAndTest_RejectsUnpinnedOrPriorSdk(string replacement)
+    {
+        AssertMutationRejected("dotnet-version: 11.0.100", $"dotnet-version: {replacement}");
     }
 
     /// <summary>Checks rejection of reserved GitHub Actions environment overrides on validation steps.</summary>
@@ -300,7 +309,7 @@ internal static partial class WorkflowContractValidator
             new Dictionary<string, string>(StringComparer.Ordinal)
             {
                 ["repository"] = "MALIEV-Co-Ltd/Legacy.Maliev.ServiceDefaults",
-                ["ref"] = "c40a7f82cea347b949444dcd7fb730f2b8dc3c0e",
+                ["ref"] = "f938b4b6cb9976ea94fb190f753f77dc84948b56",
                 ["path"] = ".dependencies/Legacy.Maliev.ServiceDefaults",
                 ["persist-credentials"] = "false",
             });
@@ -310,7 +319,7 @@ internal static partial class WorkflowContractValidator
             new Dictionary<string, string>(StringComparer.Ordinal)
             {
                 ["repository"] = "MALIEV-Co-Ltd/Legacy.Maliev.CompatibilityContracts",
-                ["ref"] = "78e48ffc4ee000df0510cba5e7c7a3c4c4d539d7",
+                ["ref"] = "fe17b8cea8ace3eef5434f8b29c9038f5c975613",
                 ["path"] = ".dependencies/Legacy.Maliev.CompatibilityContracts",
                 ["persist-credentials"] = "false",
             });
@@ -320,6 +329,7 @@ internal static partial class WorkflowContractValidator
             new Dictionary<string, string>(StringComparer.Ordinal)
             {
                 ["solution"] = "Legacy.Maliev.EmployeeService.slnx",
+                ["dotnet-version"] = "11.0.100",
                 ["use-local-maliev-dependencies"] = "true",
             });
     }

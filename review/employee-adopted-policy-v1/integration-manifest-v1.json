@@ -1,0 +1,53 @@
+{
+  "additions": [
+    {
+      "blob": "40877f4b248d696ffdd73970eee6fdb1ec65c58f",
+      "bytes": 12209,
+      "mode": "100644",
+      "path": ".github/workflows/employee-adopted-policy-v1-draft-integration.yml",
+      "sha256": "33ff05c1ee330139e40260522d102a6a794f16530003deecfde3f94fc6790c46"
+    },
+    {
+      "blob": "e6fe42af8326ccba00bd0d7c7b7ed0e0bcafb057",
+      "bytes": 696,
+      "mode": "100644",
+      "path": "review/employee-adopted-policy-v1/owner-adoption-v1.json",
+      "sha256": "b341647971e5fb46a2da97f01335030523d9797267314be5e4eb902a7d14f4ea"
+    },
+    {
+      "blob": "8a52417c0f61bc676180f29bdb899bf1bf75649e",
+      "bytes": 7405,
+      "mode": "100644",
+      "path": "review/employee-adopted-policy-v1/qualify_integrated_native_v1.py",
+      "sha256": "0b3f28791a349c28bd04c226b101dbeba46be3322b2b9900694d7d55cd437dae"
+    },
+    {
+      "blob": "f0a1e09f0fd883b4e5e539d3c69634c7fa69160c",
+      "bytes": 2114,
+      "mode": "100644",
+      "path": "review/employee-adopted-policy-v1/test_integrated_policy_v1.py",
+      "sha256": "a14f3757ef41d76c5821c634e5b016af027423f24c6fc2b1a1b491f566423920"
+    },
+    {
+      "blob": "5530b61d21ba34f40cf05fec9ccce0f9448bf8d2",
+      "bytes": 5451,
+      "mode": "100644",
+      "path": "review/employee-adopted-policy-v1/verify_integrated_source_v1.py",
+      "sha256": "f9cdbb411751cc898f889fc308ab8bc68443dcb3890a671e7a773e65ec8bd1a9"
+    }
+  ],
+  "applicationSource": "a3e1f2f25e04a642784bc8d914aea3cd680fbfda",
+  "grants": {
+    "admissionGranted": false,
+    "deploymentGranted": false,
+    "executionGranted": false,
+    "mergeGranted": false,
+    "originalFocusedGateSatisfied": false,
+    "runtimeQualified": false,
+    "sdkGranted": false
+  },
+  "reviewedHead": "fbf4f6872c7a80159b3c8ab075eba1d2a3e7506e",
+  "reviewedPolicySha256": "3b95367e168c681d8aa1f5a9a42ce0df057c96d963cbdcd67eff448154f3a3e2",
+  "schemaVersion": 1,
+  "state": "draft-integration-only"
+}
