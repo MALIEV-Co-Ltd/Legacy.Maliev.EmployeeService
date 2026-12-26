@@ -1,0 +1,42 @@
+name: Employee .NET11 source projection only (DIAGNOSTIC)
+'on':
+  pull_request:
+    branches: [codex/employee-net11-source-projection-base-v1]
+    types: [opened]
+    paths:
+      - .github/workflows/employee-net11-source-projection-v1.yml
+      - tools/EmployeeNet11SourceProjectionV1/**
+permissions:
+  contents: read
+jobs:
+  source-projection-only:
+    if: github.event.pull_request.draft == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      LEGACY_DEPLOY_ENABLED: ${{ vars.LEGACY_DEPLOY_ENABLED }}
+    steps:
+      - name: Check out exact control without credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          path: probe
+      - name: Check out exact immutable Employee source without credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: e37f7fae012edb0e6c9fce8cfc0da945c44746a9
+          fetch-depth: 1
+          persist-credentials: false
+          path: candidate
+      - name: Reconcile current source and original metadata bindings only
+        run: python3 -B probe/tools/EmployeeNet11SourceProjectionV1/probe.py
+      - name: Retain count-only no-authority source receipt
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: employee-net11-source-projection-only
+          path: ${{ runner.temp }}/employee-source-projection-receipt.json
+          if-no-files-found: error
+          retention-days: 7
