@@ -1,0 +1,35 @@
+{
+  "authority": {
+    "admissionGranted": false,
+    "deploymentGranted": false,
+    "executionGranted": false,
+    "mergeGranted": false,
+    "originalFocusedGateSatisfied": false,
+    "runtimeQualified": false,
+    "sdkGranted": false
+  },
+  "manifestSha256": "f6fe8e1b6e54baa256a75212ce8510e1e17850daf658417a35911c8ea9fbc0aa",
+  "methodSha256": "a769d9233f897eb1e65e00f355d6ad9f9992c857923533db2128f137737ecba1",
+  "ownerApproval": null,
+  "policySha256": "3b95367e168c681d8aa1f5a9a42ce0df057c96d963cbdcd67eff448154f3a3e2",
+  "portableReaderSha256": "6ba74f66ba9990d3414ddc6598ad85d80cf6e32c4b01020335f80fbcd785250e",
+  "ref": "refs/heads/main",
+  "repository": "MALIEV-Co-Ltd/Legacy.Maliev.EmployeeService",
+  "repositoryId": 1301197078,
+  "schema": "employee-literal-main-source-v1",
+  "scope": "offline-source-comparison-only",
+  "subject": {
+    "commit": "e37f7fae012edb0e6c9fce8cfc0da945c44746a9",
+    "materializedInventorySha256": "86b55240776bb0aeb36f12f1c2e85c8000bf39a165493250af021f9a00802223",
+    "parent": "c0b3ae0a8eb91cdfa35173934cd26b18f6c22420",
+    "rawCommitSha256": "01586bd509d0ad737e4d3b66915c2d8fc8d6de8a8ae543387e37817800a4e459",
+    "tree": "045c6e9cfd3ebb23a98368bccc9bd93402623c9d"
+  },
+  "treeRecords": {
+    "113": "357f84bb1ed0f29cab4b929384b79f43d18d55bdcee5c84ab0880842f1177569",
+    "117": "f055bad3e464b1797daee1783ee342b169994286511f871b910b878ffef22600",
+    "118": "1d81ab45010470c58c89c16fc8c528c8ec1880e9faea996a12036ae810544e01",
+    "historical": "49cfff5efbc30eb57fb61afb6b3c6ed47465406fc82619214e62d80b82678003",
+    "main": "08e95d9ef371a44aa950b435eea4024d8f0d7df42812f5bcb6f50c025a4bc52c"
+  }
+}
