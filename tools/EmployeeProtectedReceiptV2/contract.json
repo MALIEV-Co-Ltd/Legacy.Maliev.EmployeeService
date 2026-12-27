@@ -1,0 +1,118 @@
+{
+  "application": "a3e1f2f25e04a642784bc8d914aea3cd680fbfda",
+  "authority": {
+    "admissionGranted": false,
+    "deploymentGranted": false,
+    "executionGranted": false,
+    "mergeGranted": false,
+    "originalFocusedGateSatisfied": false,
+    "runtimeQualified": false,
+    "sdkGranted": false
+  },
+  "controls": {
+    "address": 33,
+    "dependency": 26,
+    "metadata": 120,
+    "pagination": 52,
+    "signature": 33
+  },
+  "execution": {
+    "authority": [
+      "independent technical review of exact method, controller, source inventory, policy and inputs",
+      "current authoritative rule, check and security readback and owner review of check and trigger equivalence",
+      "separate attributable validation-only authorization for this route, inputs, SDK and custody",
+      "independent acceptance of fresh evidence and satisfied protected requirements",
+      "separate final owner approval of the exact policy digest and final integration head"
+    ],
+    "proof": [
+      "preserve failed and earlier attempts, exclude every prior digest and reject duplicate or mixed measurements",
+      "isolated original parser per phase, named roster, summary counters, complete definition, result and entry joins",
+      "one exact classified error notice for each expected historical failure, no other failures",
+      "no original workflow result or previous authority may be relabelled"
+    ],
+    "provenance": [
+      "repository ID, workflow ID, path, event, context, exact source ref, run, attempt, job and conclusion",
+      "independent runner allocation identity, trusted source and observed isolated Linux custody",
+      "separate SDK and package roots, rollForward disable, no prerelease, installer and actual compiler identities",
+      "fresh restore and resolved graph for each project, package provider, archive hashes, asset and runtime selection",
+      "strict Release, zero warnings and errors, direct and transitive vulnerability audits by project",
+      "retain normal build, formatting, coverage, scaffold, scanner and security obligations",
+      "original control declarations and per-invocation outcomes with zero missing, additional or skipped results",
+      "raw ZIP, digest, member and raw TRX hashes, process exits, original named parser receipts and action metadata"
+    ],
+    "source": [
+      "externally authenticated controller commit, tree, files, policy digest and active subject",
+      "unmodified original source comparison with both index and working tree checked before and after",
+      "separate disposable build checkout with identical tracked source, index, modes and checkout representations",
+      "only recorded generated output roots during build, no symlinks or added inputs",
+      "recheck all sources, dependency roots, controller and artifacts after cleanup, including failed attempts"
+    ]
+  },
+  "originalDraft": "58d817aa6c0ab56ca97e17f50c7246281fdb8f8b",
+  "originalRequiredContext": {
+    "app_id": 15368,
+    "context": "validate / validate"
+  },
+  "originalWorkflows": {
+    "address": 387379773,
+    "currentReview": 464995056,
+    "historicalReview": 464956157,
+    "integratedReview": 465037752,
+    "main": 313452097,
+    "metadata": 387208296,
+    "pagination": 380995288,
+    "pullRequest": 313452100,
+    "signature": 387379773
+  },
+  "packetIndexSha256": "7b5db0304d3b75571268d06c7cfa9c69063393270e105b27eb178dfe236e6e02",
+  "phases": {
+    "current": {
+      "address": [
+        "candidate"
+      ],
+      "metadata": [
+        "reader",
+        "candidate"
+      ],
+      "pagination": [
+        "candidate"
+      ],
+      "signature": [
+        "candidate"
+      ]
+    },
+    "historical": {
+      "address": [
+        "characterizer",
+        "baseline"
+      ],
+      "metadata": [
+        "baseline"
+      ],
+      "signature": [
+        "characterizer",
+        "baseline"
+      ]
+    }
+  },
+  "physicalMemFreeKiBMinimum": 4194304,
+  "repository": "MALIEV-Co-Ltd/Legacy.Maliev.EmployeeService",
+  "repositoryId": 1301197078,
+  "schema": "employee-focus-contract-v2",
+  "sourceComparison": {
+    "parents": [
+      "e37f7fae012edb0e6c9fce8cfc0da945c44746a9"
+    ],
+    "sha": "c3fadbe037c71fbf2b2ef30351f9cb48c924d5ed",
+    "tree": "7413b9e13f1092cbc78b6ed6312e849e28add9a1"
+  },
+  "sourceDraftManifestSha256": "f6fe8e1b6e54baa256a75212ce8510e1e17850daf658417a35911c8ea9fbc0aa",
+  "sourceDraftPolicySha256": "3b95367e168c681d8aa1f5a9a42ce0df057c96d963cbdcd67eff448154f3a3e2",
+  "subject": {
+    "commit": "e37f7fae012edb0e6c9fce8cfc0da945c44746a9",
+    "materializedInventorySha256": "86b55240776bb0aeb36f12f1c2e85c8000bf39a165493250af021f9a00802223",
+    "parent": "c0b3ae0a8eb91cdfa35173934cd26b18f6c22420",
+    "rawCommitSha256": "01586bd509d0ad737e4d3b66915c2d8fc8d6de8a8ae543387e37817800a4e459",
+    "tree": "045c6e9cfd3ebb23a98368bccc9bd93402623c9d"
+  }
+}
