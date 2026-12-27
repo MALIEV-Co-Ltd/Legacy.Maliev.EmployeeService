@@ -1,0 +1,279 @@
+"""Behavior controls using retained read-only evidence. No manufactured observations."""
+from datetime import datetime, timedelta, timezone, tzinfo
+import os
+from xml.etree import ElementTree as ET
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+from tools.EmployeeProtectedReceiptV2 import preflight as reader
+from tools.EmployeeProtectedJoinV3 import compare_v1 as compare
+from tools.EmployeeProtectedJoinV3 import trigger_equivalence_v1 as trigger
+from tools.EmployeeProtectedJoinV3 import phase_receiver as native
+
+
+class Comparison(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        config = reader.read_file(Path(reader.__file__).with_name('contract.json'),32768)
+        reader.require(reader.sha(config)==reader.CONTRACT,'prior contract')
+        fd = reader.directory(PACKET)
+        try:
+            packet = reader.read_packet(fd,reader.decode(config))
+        finally:
+            os.close(fd)
+        cls.hold = reader.read_file(Path(HOLD),128*1024)
+        cls.method = packet['method.json']
+        cls.plan, cls.review, cls.phases, cls.exclusions = trigger.projection(cls.hold,cls.method)
+        cls.archives = [reader.unpack(raw) for name,raw in packet.items() if name.startswith('artifact-')]
+        cls.push = trigger.reference_calls(cls.plan,cls.review,'push','main')
+        cls.pr = trigger.reference_calls(cls.plan,cls.review,'pull_request','main')
+        cls.additional = trigger.additional_calls(cls.plan,cls.review)
+
+    def test_preflight_cannot_supply_a_custody_map(self):
+        with self.assertRaisesRegex(ValueError,'map shape'):
+            compare.compare(self.hold,self.method,b'',later_exclusions=frozenset(),
+                            scope=self.hold, scope_sha256=reader.sha(self.hold), observations={})
+        with self.assertRaisesRegex(ValueError,'custody map digest'):
+            compare.check_scope(self.plan,self.hold,reader.sha(self.method))
+
+    def test_changed_method_or_legacy_projection_cannot_set_a_different_plan(self):
+        for hold, method in ((self.hold+b' ',self.method),(self.hold,self.method+b' ')):
+            with self.assertRaises(ValueError):
+                trigger.projection(hold,method)
+
+    def test_seven_jobs_preserve_the_ten_ordered_phases(self):
+        groups = compare.layout(self.plan)
+        self.assertEqual(7,len(groups))
+        self.assertEqual(10,sum(map(len,groups.values())))
+        self.assertEqual(set(self.phases),{n for seq in groups.values() for n in seq})
+        self.assertEqual(('current/metadata/reader','current/metadata/candidate'),groups['current/metadata'])
+        for lane in ('signature','address'):
+            name = 'historical/'+lane
+            self.assertEqual((name+'/characterizer', name+'/baseline'),groups[name])
+
+    def test_reference_trigger_includes_both_pr_pagination_calls(self):
+        for event,branches,count in (('push',['main'],238),('pull_request',['main','develop','staging'],290)):
+            seen = set()
+            for target in branches:
+                mapped = trigger.reference_calls(self.plan,self.review,event,target)
+                self.assertEqual(count,sum(len(c.names) for c in mapped.values()))
+                self.assertEqual(212,len({n for c in mapped.values() for n in c.names}))
+                prints = {c.fingerprint() for c in mapped.values()}
+                self.assertEqual(len(prints),len(mapped))
+                self.assertTrue(prints.isdisjoint(seen))
+                seen.update(prints)
+        a,b = self.pr['metadata/63/pagination'],self.pr['pagination/51/pagination']
+        self.assertEqual(a.names,b.names)
+        self.assertNotEqual(a.fingerprint(),b.fingerprint())
+        self.assertNotIn(b.key,self.push)
+        self.assertNotEqual(a.fingerprint(),self.push[a.key].fingerprint())
+
+    def test_inapplicable_main_or_draft_triggers_do_not_count(self):
+        for event,branch in [('push','develop'),('push','staging'),('pull_request','release'),
+                             ('workflow_dispatch','main'),('pull_request','refs/heads/main')]:
+            with self.assertRaises(ValueError):
+                trigger.reference_calls(self.plan,self.review,event,branch)
+
+    def test_standalone_and_imported_controls_keep_their_origin(self):
+        dependency = self.additional['dependency']
+        self.assertEqual(26,len(dependency.names))
+        self.assertEqual(18,sum(len(c.names) for k,c in self.additional.items() if k!='dependency'))
+        for key in ('metadata/62/metadata','metadata/63/pagination'):
+            row = self.push[key]
+            self.assertEqual(2,len(row.modules))
+            self.assertTrue(dependency.modules.items() <= row.modules.items())
+            self.assertTrue(set(dependency.names) < set(row.names))
+            self.assertNotEqual(row.fingerprint(),dependency.fingerprint())
+        self.assertEqual(6,len({c.fingerprint() for k,c in self.additional.items() if k!='dependency'}))
+
+    def test_relabelled_aggregate_cannot_supply_declaration_provenance(self):
+        call = self.push['address/54/address']
+        # A list of the expected labels omits the actual source of every observation.
+        missing = [dict(id=label,outcome='success') for label in call.names]
+        with self.assertRaises(ValueError):
+            trigger.compare_case_rows(call,missing)
+
+    def test_direct_script_requires_its_own_module_and_origin(self):
+        a = self.push['address/54/address']
+        b = self.push['signature/172/signature']
+        file_a, = a.modules
+        file_b, = b.modules
+        for name in a.names:
+            suffix = name.split('.',1)[1]
+            self.assertIn(file_b.split('/')[-1][:-3]+'.'+suffix,b.names)
+            reported = '__main__.'+suffix
+            self.assertEqual(name,trigger.declaration_id(a,reported,file_a))
+            for label,source in [(reported,file_b),(name,file_a),(reported,'./'+file_a)]:
+                with self.assertRaises(ValueError):
+                    trigger.declaration_id(a,label,source)
+
+    def test_dependency_imports_keep_their_original_module(self):
+        dependency = self.additional['dependency']
+        imported, = dependency.modules
+        for call in [dependency,self.push['metadata/62/metadata'],self.push['metadata/63/pagination']]:
+            for label in dependency.names:
+                self.assertEqual(label,trigger.declaration_id(call,label,imported))
+                local = '__main__.' + label.split('.',1)[1]
+                with self.assertRaises(ValueError):
+                    trigger.declaration_id(call,local,imported)
+
+    def test_equal_counts_cannot_hide_a_different_declaration_or_a_repeat(self):
+        call = self.push['address/54/address']
+        trigger.compare_declarations(call,self.review['controls']['suites']['address']['direct'])
+        for names in (self.push['signature/172/signature'].names,call.names[1:]+call.names[1:2],
+                      call.names[1:],call.names+call.names[:1]):
+            with self.assertRaises(ValueError):
+                trigger.compare_declarations(call,names)
+
+    def test_equal_sized_suite_and_event_substitutions_and_bad_exits_are_refused(self):
+        call = self.push['address/54/address']
+        # Deliberately incomplete observations, each must stop at its first discrepancy.
+        missing = dict(callSha256=call.fingerprint(),modules=call.modules,invocationSha256=None,exit=None,cases=None)
+        for other in (self.push['signature/172/signature'],self.pr[call.key]):
+            with self.assertRaisesRegex(ValueError,'control origin'):
+                trigger.compare_call(call,missing|{'callSha256':other.fingerprint()})
+        with self.assertRaisesRegex(ValueError,'module digests'):
+            trigger.compare_call(call,missing|{'modules':self.push['signature/172/signature'].modules})
+        for status in (None,1,False,'0'):
+            with self.assertRaisesRegex(ValueError,'process status'):
+                trigger.compare_call(call,missing|{'exit':status})
+
+    def test_skips_expected_failures_and_extra_discoveries_do_not_count(self):
+        call = self.additional['dependency']
+        for outcome in ('skipped','failure','error','expectedFailure','unexpectedSuccess',None):
+            file, = call.modules
+            rows = [dict(id=name,source=file,outcome=outcome) for name in call.names]
+            with self.assertRaisesRegex(ValueError,'control outcome'):
+                trigger.compare_case_rows(call,rows)
+            for changed in (rows[1:],rows+rows[:1]):
+                with self.assertRaisesRegex(ValueError,'control coverage'):
+                    trigger.compare_case_rows(call,changed)
+
+    def test_original_count_only_archives_never_supply_invocation_outcomes(self):
+        checked = []
+        for entries in self.archives:
+            if 'historical-controls.json' in entries:
+                report = reader.decode(entries['historical-controls.json'])
+                row = next(c for c in self.push.values() if c.key.endswith('/'+report['lane']))
+                aggregate = report.get('historicalControls',report)['phaseControls']
+                field = 'historicalSourceControls' if report['lane']=='pagination' else 'historicalParserControls'
+                self.assertEqual(len(row.names),aggregate[field])
+                with self.assertRaisesRegex(ValueError,'measurement shape'):
+                    trigger.compare_call(row,aggregate)
+                checked.append(report['lane'])
+        self.assertEqual(8,len(checked))
+
+    def test_pr_needs_a_second_invocation_and_all_lanes_need_their_controls(self):
+        for event in (self.pr,self.push):
+            calls = event | self.additional
+            placement = {k:'current/'+k.split('/')[-1] for k in event}
+            placement.update({k:k.rsplit('/',1)[0] for k in self.additional if k!='dependency'})
+            placement.update(dependency='current/metadata')
+            compare.check_placements(self.plan,calls,placement)
+            for k,v in [('dependency','historical/address'),('historical/address/79','historical/signature'),
+                        ('metadata/62/metadata','current/pagination'),('address/54/address','current/signature')]:
+                with self.assertRaises(ValueError):
+                    compare.check_placements(self.plan,calls,placement|{k:v})
+            special = placement|{'metadata/63/pagination':'current/metadata'}
+            if event is self.push:
+                with self.assertRaisesRegex(ValueError,'uncovered projected lane'):
+                    compare.check_placements(self.plan,calls,special)
+            else:
+                compare.check_placements(self.plan,calls,special)
+            for k in list(placement):
+                with self.assertRaises(ValueError):
+                    compare.check_placements(self.plan,calls,{j:v for j,v in placement.items() if k!=j})
+
+    def retained_phase(self):
+        originals = next(iter(self.review['priorArtifacts'].values()))['phases']
+        identity, record = next(iter(originals.items()))
+        raw = next(data for files in self.archives for name,data in files.items()
+                   if name.endswith('.trx') and reader.sha(data)==record['trxSha256'])
+        return self.phases[identity],ET.fromstring(raw)
+
+    def test_trx_rejects_reversed_session_and_case_by_one_tick(self):
+        spec,root = self.retained_phase()
+        times = root.find('{*}Times')
+        left,right = (datetime.fromisoformat(times.get(k)) for k in ('start','finish'))
+        middle = (left+(right-left)/2).astimezone(timezone.utc).isoformat(timespec='microseconds')[:26]
+        for element,early,late in [(times,'creation','queuing'),
+                                   (root.find('.//{*}UnitTestResult'),'startTime','endTime')]:
+            saved = element.attrib.copy()
+            element.set(early,middle+'2Z')
+            element.set(late,middle+'1Z')
+            with self.subTest(field=early),self.assertRaises(ValueError):
+                native.inspect(spec,ET.tostring(root))
+            element.attrib = saved
+
+    def test_observed_process_must_cover_last_trx_tick(self):
+        spec,root = self.retained_phase()
+        times = root.find('{*}Times')
+        limit = datetime.fromisoformat(times.get('finish')).astimezone(timezone.utc)+timedelta(seconds=1)
+        times.set('finish',limit.isoformat(timespec='microseconds')[:26]+'1Z')
+        raw = ET.tostring(root)
+        receipt,_,start,end = native.inspect(spec,raw)
+        def observe(stop):
+            item = native.Observation(raw,receipt,spec['exit'],spec['parserSha256'],spec['rosterSha256'],
+                                      spec['filter'],start,stop)
+            native.match_observation(item,receipt,start,end)
+        with self.assertRaisesRegex(ValueError,'outside observed phase'):
+            observe(limit)
+        observe(limit+timedelta(microseconds=1))
+
+    def test_trx_accepts_only_valid_dotnet_offsets_and_exact_time_order(self):
+        parse = native.stamp
+        reference = parse('2026-01-02T00:00:00.1234560Z')
+        self.assertEqual(reference,parse('2026-01-02T14:00:00.123456+14:00'))
+        self.assertEqual(reference,parse('2026-01-01T10:00:00.123456-14:00'))
+        self.assertEqual(parse('2026-01-02T01:00:00.1+01:00'),parse('2026-01-02T00:00:00.1000000Z'))
+        for offset in ('+14:01','-14:59','+15:00','-23:59','+06:60','-00:99'):
+            with self.subTest(offset=offset),self.assertRaises(ValueError):
+                parse('2026-01-02T00:00:00'+offset)
+        self.assertLess(reference,parse('2026-01-02T01:00:00.1234561+01:00'))
+
+    def repeated_hour(self,minutes):
+        # A backward transition repeats local times, even with the same tzinfo object.
+        class BackwardShift(tzinfo):
+            def utcoffset(self,value):
+                return timedelta(minutes=0 if value.fold else minutes)
+
+            def dst(self,value):
+                return timedelta(0)
+        return BackwardShift()
+
+    def test_process_interval_uses_elapsed_time_in_a_repeated_hour(self):
+        steps = {i:dict(started_at='2026-01-02T'+a+'Z',completed_at='2026-01-02T'+b+'Z',conclusion='success')
+                 for i,a,b in [(1,'00:58:00','00:59:00'),(2,'00:59:00','01:01:00'),(3,'01:01:00','01:02:00')]}
+        for minutes in (30,60):
+            zone = self.repeated_hour(minutes)
+            before = datetime(2026,1,2,1,minutes-1,50,tzinfo=zone,fold=0)
+            after = datetime(2026,1,2,1,0,10,tzinfo=zone,fold=1)
+            with self.subTest(shift=minutes),self.assertRaisesRegex(ValueError,'native interval'):
+                compare.check_phase_window(steps,2,after,before)
+            with self.subTest(valid=minutes):
+                compare.check_phase_window(steps,2,before,after)
+
+    def test_control_placement_in_a_repeated_hour_uses_utc_order(self):
+        for minutes in (30,60):
+            zone = self.repeated_hour(minutes)
+            first = tuple(datetime(2026,1,2,1,minutes-1,n,tzinfo=zone,fold=0) for n in (20,30))
+            second = tuple(datetime(2026,1,2,1,0,n,tzinfo=zone,fold=1) for n in (5,10))
+            with self.subTest(shift=minutes),self.assertRaisesRegex(ValueError,'control order'):
+                compare.check_order({'source/1/check':second,'source/2/check':first})
+            with self.subTest(valid=minutes):
+                compare.check_order({'source/1/check':first,'source/2/check':second})
+
+    def test_archived_phase_inventory_is_retired_and_denied(self):
+        rows = [raw for entries in self.archives for path,raw in entries.items() if path.lower().endswith('.trx')]
+        self.assertEqual(15,len(rows))
+        self.assertEqual(30,len(self.exclusions))
+        self.assertTrue({reader.sha(raw) for raw in rows} < self.exclusions)
+        with self.assertRaisesRegex(ValueError,'all ten phases'):
+            native.compare(self.hold,b'',{},later_exclusions=frozenset())
+
+
+if __name__ == '__main__':
+    PACKET, HOLD = sys.argv[1:]
+    unittest.main(argv=sys.argv[:1],verbosity=2)

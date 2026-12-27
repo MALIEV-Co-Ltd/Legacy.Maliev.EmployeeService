@@ -1,0 +1,70 @@
+# Employee focused evidence comparison
+
+This is an offline supplement for [EmployeeService #98](https://github.com/MALIEV-Co-Ltd/Legacy.Maliev.EmployeeService/issues/98). It keeps the [#124 source comparison](https://github.com/MALIEV-Co-Ltd/Legacy.Maliev.EmployeeService/pull/124) and [#125 receipt preflight](https://github.com/MALIEV-Co-Ltd/Legacy.Maliev.EmployeeService/pull/125) unchanged. It compares data already collected elsewhere. It has no workflow, runner, service client, credential input, approval mode or receipt writer.
+
+A mismatch raises `ValueError`. A complete match still returns **HOLD** with no qualification, permission to execute or trigger equivalence decision. The prior archives lack the required per-case observations. No fresh result is included.
+
+## Reproduce the offline checks
+
+Use isolated Linux and Python 3.11 or later. Make the unchanged `tools/EmployeeProtectedReceiptV2` directory from #125 available alongside this directory. Keep both read-only, without a network or credentials. Use the exact private packet and the complete HOLD bytes from the [prior offline review](../EmployeeProtectedReceiptV2/README.md). Set `packet` to that directory and `hold` to the separate receipt file.
+
+From the source root, run the behavior checks in both modes.
+
+```sh
+set -eu
+python3 -I -B -W error tools/EmployeeProtectedJoinV3/test_compare_v1.py "$packet" "$hold"
+python3 -I -B -O -W error tools/EmployeeProtectedJoinV3/test_compare_v1.py "$packet" "$hold"
+```
+
+Each command must pass with zero skips. The tests use declaration identities, real aggregate observations and archived denials. They never construct a successful execution.
+
+## Compare the original triggers
+
+`trigger_equivalence_v1.projection(hold, method)` binds the exact #125 HOLD bytes and its original `method.json`. `reference_calls` selects the original obligations by event and target branch. The reference event is independent of the transport that might eventually collect evidence.
+
+| Original control call | Push to main | Pull request targeting main, develop or staging |
+|---|---:|---:|
+| Metadata, line 62 | 120 | 120 |
+| Pagination in metadata, line 63 | 52 | 52 |
+| Address, line 54 | 33 | 33 |
+| Signature, line 172 | 33 | 33 |
+| Separate pagination, line 51 | 0 | 52 |
+| Total invocations | 238 | 290 |
+
+There are 212 distinct declarations. Both metadata and pagination include the same 26 dependency cases. `additional_calls` keeps the standalone 26-case dependency invocation and the two historical servicing suites separate. Each of the three historical jobs needs four overlay cases and two dependency servicing cases. Native test totals remain separate.
+
+Every current lane must have its projected suite. The metadata pagination call can move to the dedicated lane in a split review. A PR still needs both distinct pagination invocations with their original identities. Calls from a single original job collected in the same job retain their order. The checks preserve the evidence for a proposed split. They have no authority to decide whether a split satisfies a protected context.
+
+## Data interface
+
+Use `compare_v1.compare(hold, method, retired, *, later_exclusions, scope, scope_sha256, observations)` only with independently collected private inputs. The first three arguments and `scope` are exact bytes. `retired` is the frozen identifier inventory for the available historical sessions. The 30 prior raw report hashes remain excluded, including the ten files whose bytes were unavailable. Supply any later raw, session and execution exclusions as a frozen set of SHA-256 values. Capture the digest of its sorted array using the prior preflight's canonical JSON.
+
+The caller must authenticate the source, evidence and expected digest independently. The digest of a document supplied alongside that same document cannot establish its origin. Do not create substitute evidence from expected values.
+
+| Input | Required comparison |
+|---|---|
+| `scope_sha256` | Independent SHA-256 for the exact post-run map bytes |
+| `scope` | Strict JSON with schema `employee-observation-map-v1`, `trigger` containing event and branch, `context` and `jobs` |
+| `context` | Exact protected subject object, controller commit, policy, projection, execution and later exclusion digests as named in `check_scope` |
+| `jobs` | Exact seven keys from `layout`. Each binds the workflow, run, attempt, job, displayed name, upload step, artifact ID and name, ZIP digest, complete member hash roster, controls and phases |
+| `observations` | Same keys with one `Evidence` value per job. Include independent source bytes, observed run and job, PR association if applicable, action log projection, artifact metadata, raw ZIP, context, phase observations and process intervals |
+
+The map's workflow binds ID, path, event, branch, head, PR number and base if applicable, source digest and reviewed definition. The observer supplies a separate digest of the canonical definition and the raw source digest alongside the context, trigger, lane, exact projected toolchain, run, attempt and job. An external reader must establish that the reviewed definition corresponds to the raw workflow. The comparison never interprets YAML, expressions, path filters or program text. It supports explicit branch lists, named direct steps and the reviewed lane matrices. Check all transport conditions separately. Keep the independent PR record even if the run has no linked PR entry.
+
+`join_v1` compares the step roster, attempts, outcomes and time windows. Its upload projection retains only the job, run, unparsed count and timestamped digest, finalization, success and download observations. Preserve each action revision and its exact name rules. The archive member roster covers every file. Do not reuse a member for two measurements.
+
+Each control entry binds a command step, JSON member and `invocationSha256`. A member records `callSha256` from the declaration fingerprint, observed `modules` with their file digests, independent invocation digest, integer exit and individual cases. Each case carries the unmodified reported `id`, the repository-relative declaring file as `source` and one `outcome`. Capture the declaring file independently of the expected case roster. The source must be listed in the measured module digest map. Preserve `__main__` for direct declarations in an entry script. The comparator derives a canonical ID only when the measured file is the exact declared script. Imported and discovery cases must retain their actual module. A test label without its declaring file is incomplete. Only exact declarations with success and zero exit match. Keep the original commands and count checks. An aggregate count alone cannot establish which cases ran.
+
+Each phase binds native `step`, dedicated `trx` path, original parser `receipt` member, `parserStep` and `parserProcessSha256`. Supply the ten `phase_receiver.Observation` values with raw TRX, actual parser output, native exit, parser digest, roster digest, exact filter and independent native start and end. Each control and parser also requires a distinct `Process` with an observed identity digest and timezone-aware start and end. The parser follows the measured native phase. Each interval must resolve to a single successful command step before upload.
+
+## Time and case identity
+
+Compare every native TRX instant in UTC at 100 ns precision. A .NET offset may be at most 14 hours from UTC. Observed process times keep their original value and precision. They must contain the entire native interval, including the final tick. A microsecond observation ending one tick before the report finishes fails. Compare elapsed times in UTC even across a backward local clock change.
+
+GitHub job timestamps identify whole seconds. A short process contained in the shared second of adjacent steps is ambiguous. Preserve the original observations and refuse that placement. Review any new source of independently authenticated step boundaries separately. Padding a duration or assigning the nearest step would manufacture precision.
+
+Direct Python entry points may report a local declaration under `__main__`. Bind it to the actual launch file, its digest, class and method. Two different files can declare the same class and method. Keep imports bound to their declaring files, including repeated dependency cases. Record one result per method and retain any subtest failure or skip. A source hash, dot stream, summary count or process exit cannot identify every completed method.
+
+## Remaining evidence
+
+Keep [the original method](../EmployeeProtectedReceiptV2/METHOD.md), earlier failures, security checks, historical source and servicing evidence, separate integration and policy controls, checkout comparisons and cleanup requirements intact. This library does not verify an allocation, authenticated controller, source checkout, actual SDK installation, fresh package graph, audit, scanner result or owner decision. Preserving the recorded identities cannot supply those proofs. Review any proposed collector, route, evidence source and trigger equivalence separately before validation.
