@@ -189,7 +189,7 @@ def inspect(spec, data, *, expected_runtime=None, excluded=frozenset()):
                 method.get('adapterTypeName')=='executor://xunit/VsTestRunner3/netcore/', 'test assembly')
         name,outcome = result.attrib['testName'],result.attrib['outcome']
         signature = [method.attrib['className'],method.attrib['name']]
-        require(name==d.attrib['name'] and name.split('(',1)[0]=='.'.join(signature)
+        require(name==d.attrib['name'] and name.split('(',1)[0].rsplit('.',1)==signature
                 and outcome in ('Passed','Failed'), 'test name or outcome')
         require(start <= stamp(result.attrib['startTime']) <= stamp(result.attrib['endTime']) <= end, 'case time')
         roster.append([name,outcome,key] if lane=='pagination' else [name,outcome,*signature])

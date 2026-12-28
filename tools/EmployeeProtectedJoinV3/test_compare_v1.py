@@ -444,6 +444,24 @@ class Comparison(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'parser after upload digest'):
             compare.check_parser_order([(start,boundary)],[(boundary,end)],'2026-01-02T00:00:01.0000009Z')
 
+    def test_pagination_binds_declaring_type_and_method_separately(self):
+        spec = self.phases[native.PAGINATION]
+        reports = {reader.sha(raw):raw for files in self.archives for path,raw in files.items()
+                   if path.endswith('.trx')}
+        hashes = [a['phases'][native.PAGINATION]['trxSha256'] for a in self.review['priorArtifacts'].values()
+                  if native.PAGINATION in a['phases']]
+        self.assertEqual(len(hashes),2)
+        for digest in hashes:
+            root = ET.fromstring(reports[digest])
+            native.inspect(spec,ET.tostring(root))
+            method = root.find('{*}TestDefinitions/{*}UnitTest/{*}TestMethod')
+            namespace, declaring_type = method.attrib['className'].rsplit('.',1)
+            # Preserve the qualified display name, test ID, outcome and all joins.
+            method.set('className',namespace)
+            method.set('name',declaring_type+'.'+method.attrib['name'])
+            with self.subTest(digest=digest), self.assertRaisesRegex(ValueError,'test name or outcome'):
+                native.inspect(spec,ET.tostring(root))
+
     def test_pagination_summary_cannot_replace_the_focused_report(self):
         spec = self.phases['current/pagination/candidate']
         checked = 0
