@@ -143,6 +143,9 @@ def inspect(spec, data, *, expected_runtime=None, excluded=frozenset()):
     require('\x00' not in text and '<!DOCTYPE' not in text.upper() and '<!ENTITY' not in text.upper(), 'TRX encoding')
     root = ET.fromstring(text)
     require(root.tag == NS+'TestRun' and all(e.tag.startswith(NS) for e in root.iter()), 'native TRX namespace')
+    # Keep the three original typed phase parsers' bound, independent of pagination.
+    if lane!='pagination':
+        require(sum(1 for _ in root.iter())<=30000, 'TRX element bound')
     # A matching row is insufficient if a second record sits outside its original container.
     for path in ('TestRun', 'Times', 'TestDefinitions', 'TestDefinitions/UnitTest/Execution',
                  'TestDefinitions/UnitTest/TestMethod', 'TestEntries', 'Results', 'ResultSummary',
@@ -197,6 +200,11 @@ def inspect(spec, data, *, expected_runtime=None, excluded=frozenset()):
     require(dict(categories)==spec['categories'] and len(failed)==spec['failed']==len(list(root.iter(NS+'ErrorInfo'))),
             'failure classes')
     summary = one(root,'ResultSummary')
+    if lane!='pagination':
+        groups = summary.findall(NS+'RunInfos')
+        require(len(groups)<=1 and all(item.tag==NS+'RunInfo' for group in groups for item in group),
+                'failure notice collection')
+        require(all(len(row.findall(NS+'Output'))<=1 for row in results), 'repeated result output')
     totals = dict.fromkeys(ZERO, '0')
     totals.update(total=str(count),executed=str(count),passed=str(spec['passed']),failed=str(spec['failed']))
     require(one(summary,'Counters').attrib==totals and summary.get('outcome') in
@@ -207,8 +215,10 @@ def inspect(spec, data, *, expected_runtime=None, excluded=frozenset()):
         if not failed:
             require(info.get('outcome') in ('Completed','Information','Passed'), 'unexpected error')
             continue
+        text = one(info,'Text')
+        require(len(info)==1 and len(text)==0, 'failure notice shape')
         match = re.fullmatch(r'\[xUnit\.net [0-9]{2}:[0-5][0-9]:[0-5][0-9]\.[0-9]{2}\] {5}(.+) \[FAIL\]',
-                             one(info,'Text').text or '')
+                             text.text or '')
         require(info.get('outcome')=='Error' and match, 'failure notice')
         notices.append(match[1])
     require(sorted(notices)==sorted(failed) and len(notices)==spec['baselineFailureNoticesJoined'], 'notice join')

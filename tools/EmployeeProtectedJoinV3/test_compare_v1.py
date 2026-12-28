@@ -236,6 +236,33 @@ class Comparison(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'test host'):
             native.inspect(spec,ET.tostring(root))
 
+    def test_original_failure_notice_shape(self):
+        spec, root = self.retained_phase()
+        parent = root.find('{*}ResultSummary')
+        group = parent.find('{*}RunInfos')
+        notice = group.find('{*}RunInfo')
+        text = notice.find('{*}Text')
+        for target, tag in ((parent,'RunInfos'), (group,'Message'), (notice,'Message'), (text,'Message')):
+            extra = ET.SubElement(target,native.NS+tag)
+            with self.subTest(target=target.tag,tag=tag), self.assertRaises(ValueError):
+                native.inspect(spec,ET.tostring(root))
+            target.remove(extra)
+
+    def test_original_result_output_cardinality(self):
+        spec, root = self.retained_phase()
+        passed = next(row for row in root.find('{*}Results') if row.get('outcome')=='Passed')
+        while len(passed.findall('{*}Output')) < 2:
+            ET.SubElement(passed,native.NS+'Output')
+        with self.assertRaises(ValueError):
+            native.inspect(spec,ET.tostring(root))
+
+    def test_original_phase_element_limit(self):
+        spec, root = self.retained_phase()
+        for _ in range(30001 - sum(1 for _ in root.iter())):
+            ET.SubElement(root,native.NS+'Note')
+        with self.assertRaises(ValueError):
+            native.inspect(spec,ET.tostring(root))
+
     def test_trx_requires_the_reported_runtime_for_its_track(self):
         spec, root = self.retained_phase()
         stdout = root.find('{*}ResultSummary/{*}Output/{*}StdOut')
