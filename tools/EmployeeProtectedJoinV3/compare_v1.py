@@ -95,9 +95,10 @@ def compare_transport(flow, run, pull_request):
         require(clock(linked['created_at']) <= clock(run['created_at']) and
                 (linked['closed_at'] is None or clock(run['created_at']) <= clock(linked['closed_at'])),
                 'PR time')
+        base_sha = digest(linked.get('base_sha'),40)
         if run['pull_requests']!=[]:
             same(run['pull_requests'],[dict(number=pr['number'],ref=pr['base'],head=flow['head'],branch=branch,
-                                           base=digest(linked['base_sha'],40))],'recorded PR link')
+                                           base=base_sha)],'recorded PR link')
         target = pr['base']
     else:
         require(event in ('push','workflow_dispatch') and pr is None and pull_request is None

@@ -76,6 +76,25 @@ class Comparison(unittest.TestCase):
             with self.assertRaises(ValueError):
                 trigger.reference_calls(self.plan,self.review,event,branch)
 
+    def test_pull_request_base_commit_is_required_even_without_a_run_link(self):
+        pr = dict(number=17,base='main',head='candidate',head_sha='a'*40,head_repo_id=7,
+                  created_at='2026-01-01T00:00:00Z',closed_at=None)
+        flow = dict(event='pull_request',branch=pr['head'],head=pr['head_sha'],
+                    pullRequest=dict(number=pr['number'],base=pr['base']),
+                    definition={'on':{'pull_request':{'branches':['main']}}})
+        run = dict(created_at='2026-01-01T00:00:05Z',head_repo={'id':7},pull_requests=[])
+        linked = pr|{'base_sha':'b'*40}
+        compare.compare_transport(flow,run,linked)
+        for change in ({},{'base_sha':'invalid'},{'base_sha':'0'*40}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                compare.compare_transport(flow,run,pr|change)
+
+        link = dict(number=pr['number'],ref=pr['base'],head=pr['head_sha'],branch=pr['head'],base=linked['base_sha'])
+        run_with_link = run|{'pull_requests':[link]}
+        compare.compare_transport(flow,run_with_link,linked)
+        with self.assertRaisesRegex(ValueError,'recorded PR link'):
+            compare.compare_transport(flow,run_with_link,pr|{'base_sha':'c'*40})
+
     def test_standalone_and_imported_controls_keep_their_origin(self):
         dependency = self.additional['dependency']
         self.assertEqual(26,len(dependency.names))
