@@ -61,6 +61,8 @@ Each phase binds native `step`, dedicated `trx` path, original parser `receipt` 
 
 ## Reported runtime
 
+Within one report all cases must name the same absolute assembly path under `Legacy.Maliev.EmployeeService.Tests/bin/Release/<framework>/Legacy.Maliev.EmployeeService.Tests.dll`. The checkout root may vary between reports. VSTest storage must match that path ignoring case. Every result and any run notices must name the same nonempty host in `computerName`. The comparison does not infer a host from a display name or report filename. These checks establish consistency within the report only.
+
 An SDK version selects build tools. The runtime that ran the tests can have a different patch version from the one bundled with that SDK. The reader checks the single xUnit VSTest adapter banner at the start of the TRX summary output. Both tracks use the reviewed x64 adapter from xunit.runner.visualstudio 3.1.4. Output from an individual case cannot establish the runtime for the session.
 
 | Track | SDK | Runtime in the isolated #125 projection | Runtime in the retained #125 test reports |

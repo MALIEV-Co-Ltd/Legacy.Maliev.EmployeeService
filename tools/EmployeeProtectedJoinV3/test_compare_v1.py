@@ -193,6 +193,49 @@ class Comparison(unittest.TestCase):
                    if name.endswith('.trx') and reader.sha(data)==record['trxSha256'])
         return self.phases[identity],ET.fromstring(raw)
 
+    def test_trx_requires_one_test_project_output(self):
+        spec, root = self.retained_phase()
+        original = ET.tostring(root)
+        for change in ('project', 'output', 'mixed roots', 'storage'):
+            definitions = ET.fromstring(original)
+            rows = definitions.findall('{*}TestDefinitions/{*}UnitTest')
+            for row in (rows if change in ('project','output') else rows[:1]):
+                method = row.find('{*}TestMethod')
+                path = Path(method.attrib['codeBase'])
+                parts = list(path.parts)
+                if change == 'project':
+                    parts[-5] = 'Other.Tests'
+                elif change == 'output':
+                    parts[-4] = 'obj'
+                else:
+                    parts.insert(-5,'other-checkout')
+                changed = str(Path(*parts))
+                if change != 'storage':
+                    method.set('codeBase',changed)
+                row.set('storage',changed.lower())
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError,'test assembly'):
+                native.inspect(spec,ET.tostring(definitions))
+
+    def test_trx_requires_one_nonempty_host_for_cases_and_notices(self):
+        spec, root = self.retained_phase()
+        case = root.find('{*}Results/{*}UnitTestResult')
+        notice = root.find('{*}ResultSummary/{*}RunInfos/{*}RunInfo')
+        for row in (case, notice):
+            host = row.attrib['computerName']
+            for replacement in (None,host+'-other'):
+                if replacement is None:
+                    del row.attrib['computerName']
+                else:
+                    row.set('computerName',replacement)
+                with self.subTest(tag=row.tag,missing=replacement is None), self.assertRaisesRegex(ValueError,'test host'):
+                    native.inspect(spec,ET.tostring(root))
+                row.set('computerName',host)
+        for row in root.iter():
+            if 'computerName' in row.attrib:
+                row.set('computerName',' ')
+        with self.assertRaisesRegex(ValueError,'test host'):
+            native.inspect(spec,ET.tostring(root))
+
     def test_trx_requires_the_reported_runtime_for_its_track(self):
         spec, root = self.retained_phase()
         stdout = root.find('{*}ResultSummary/{*}Output/{*}StdOut')

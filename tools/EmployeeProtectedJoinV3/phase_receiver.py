@@ -165,17 +165,24 @@ def inspect(spec, data, *, expected_runtime=None, excluded=frozenset()):
     require(len(definitions)==len(links)==count, 'duplicate definitions or entries')
     roster, failed, categories = [], [], Counter()
     framework = 'net10.0' if role=='historical' else 'net11.0'
-    for result in rows('Results','UnitTestResult'):
+    results = rows('Results','UnitTestResult')
+    host = results[0].get('computerName','') if results else ''
+    require(host.strip() and all(row.get('computerName')==host for row in results), 'test host')
+    assembly = None
+    for result in results:
         key, execution = guid(result,'testId'), guid(result,'executionId')
         d = definitions.pop(key, None)
         require(d is not None and execution not in ids and execution==links.pop(key,None)
                 ==guid(one(d,'Execution'),'id')==result.get('relativeResultsDirectory'), 'test execution join')
         ids.add(execution)
         method = one(d,'TestMethod')
-        assembly = PurePosixPath(method.attrib['codeBase'])
-        require(assembly.is_absolute() and '..' not in assembly.parts and str(assembly)==method.attrib['codeBase']
-                and assembly.parts[-3:]==('Release',framework,ASSEMBLY) and
-                d.attrib['storage'].casefold()==str(assembly).casefold() and
+        if assembly is None:
+            assembly = PurePosixPath(method.get('codeBase',''))
+            require(assembly.is_absolute() and '..' not in assembly.parts and
+                    assembly.parts[-5:]==('Legacy.Maliev.EmployeeService.Tests','bin','Release',framework,ASSEMBLY),
+                    'test assembly')
+        require(method.get('codeBase')==str(assembly) and
+                d.get('storage','').casefold()==str(assembly).casefold() and
                 method.get('adapterTypeName')=='executor://xunit/VsTestRunner3/netcore/', 'test assembly')
         name,outcome = result.attrib['testName'],result.attrib['outcome']
         signature = [method.attrib['className'],method.attrib['name']]
@@ -196,6 +203,7 @@ def inspect(spec, data, *, expected_runtime=None, excluded=frozenset()):
             (('Failed',) if failed else ('Completed','Passed')), 'TRX counters or summary')
     notices = []
     for info in root.iter(NS+'RunInfo'):
+        require(info.get('computerName')==host, 'test host')
         if not failed:
             require(info.get('outcome') in ('Completed','Information','Passed'), 'unexpected error')
             continue
