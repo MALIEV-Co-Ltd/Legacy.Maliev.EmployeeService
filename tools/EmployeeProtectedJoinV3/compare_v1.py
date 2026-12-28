@@ -146,7 +146,7 @@ def check_scope(data, scope, expected_sha256):
     require(type(scope) is bytes and sha(scope)==digest(expected_sha256),'custody map digest')
     document = decode(scope)
     require(set(document)=={'schema','trigger','context','jobs'} and
-            document['schema']=='employee-observation-map-v1','map shape')
+            document['schema']=='employee-observation-map-v2','map shape')
     require(set(document['trigger'])=={'event','branch'},'reference trigger')
     ctx = document['context']
     require(set(ctx)=={'subject','controller','policySha256','projectionSha256','executionSha256','laterExclusionsSha256'},
@@ -195,6 +195,29 @@ def check_order(intervals):
             prior = end
 
 
+def focused_origin(reg, item, row, observed, proof, build):
+    """Bind the original control view and candidate build to the same observed invocation."""
+    extra = observed.focused
+    require(type(extra) is phase.FocusedInputs and type(extra.origin) is dict and
+            type(extra.manifest) is bytes and sha(extra.manifest)==observed.roster_sha256 and
+            type(extra.build_log) is bytes and extra.build_log==build, 'focused inputs')
+    # The externally pinned event SHA may be the GitHub merge for a PR. The PR head,
+    # protected build subject and predecessor used by verify() have distinct roles.
+    event_sha = digest(row.get('githubSha'),40)
+    run = item.run
+    if run['event'] in ('push','workflow_dispatch'):
+        require(event_sha==run['head_sha'], 'focused event SHA')
+    subject = item.context['subject']
+    expected = dict(run=reg['run'],attempt=reg['attempt'],job=reg['job'],event=run['event'],
+                    githubSha=event_sha,head=run['head_sha'],contextSha256=sha(canonical(item.context)),
+                    buildSource=subject['commit'],controlSource=subject['parent'],
+                    parserProcessSha256=digest(row.get('parserProcessSha256')),parserSha256=observed.parser_sha256,
+                    manifestSha256=sha(extra.manifest),buildSha256=sha(build),
+                    trxSha256=sha(observed.trx),receiptSha256=sha(proof))
+    require(expected.keys()==phase.FOCUSED_ORIGIN, 'focused origin fields')
+    same(extra.origin,expected,'focused parser origin')
+
+
 def join_members(required, reg, item, spec, steps, members, controls, native, processes):
     declarations = reg['phases']
     require(set(required)==declarations.keys()==item.phases.keys()==item.parser_processes.keys(),
@@ -228,7 +251,10 @@ def join_members(required, reg, item, spec, steps, members, controls, native, pr
     previous = None
     for identity in required:
         row = declarations[identity]
-        require(set(row)=={'step','trx','receipt','parserStep','parserProcessSha256'},'phase binding fields')
+        fields = {'step','trx','receipt','parserStep','parserProcessSha256'}
+        if identity==phase.PAGINATION:
+            fields.update(('build','githubSha'))
+        require(set(row)==fields,'phase binding fields')
         observation = item.phases[identity]
         require(type(observation) is phase.Observation and identity not in native,'native observation')
         start,end = utc_instant(observation.start),utc_instant(observation.end)
@@ -242,7 +268,12 @@ def join_members(required, reg, item, spec, steps, members, controls, native, pr
         parser = item.parser_processes[identity]
         process(parser,row['parserProcessSha256'],row['parserStep'],reg['uploadStep'])
         require(end<=utc_instant(parser.start),'parser preceded native result')
-        same(decode(member(row['receipt'])),observation.parser_receipt,'observed original parser output')
+        proof = member(row['receipt'])
+        same(decode(proof),observation.parser_receipt,'observed original parser output')
+        if identity==phase.PAGINATION:
+            focused_origin(reg,item,row,observation,proof,member(row['build']))
+        else:
+            require(observation.focused is None,'unexpected focused inputs')
         native[identity] = observation
 
 

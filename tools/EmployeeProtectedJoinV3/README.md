@@ -44,7 +44,7 @@ The caller must authenticate the source, evidence and expected digest independen
 | Input | Required comparison |
 |---|---|
 | `scope_sha256` | Independent SHA-256 for the exact post-run map bytes |
-| `scope` | Strict JSON with schema `employee-observation-map-v1`, `trigger` containing event and branch, `context` and `jobs` |
+| `scope` | Strict JSON with schema `employee-observation-map-v2`, `trigger` containing event and branch, `context` and `jobs` |
 | `context` | Exact protected subject object, controller commit, policy, projection, execution and later exclusion digests as named in `check_scope` |
 | `jobs` | Exact seven keys from `layout`. Each binds the workflow, run, attempt, job, displayed name, upload step, artifact ID and name, ZIP digest, complete member hash roster, controls and phases |
 | `observations` | Same keys with one `Evidence` value per job. Include independent source bytes, observed run and job, PR association if applicable, action log projection, artifact metadata, raw ZIP, context, phase observations and process intervals |
@@ -56,6 +56,16 @@ The map's workflow binds ID, path, event, branch, head, PR number and base if ap
 Each control entry binds a command step, JSON member and `invocationSha256`. A member records `callSha256` from the declaration fingerprint, observed `modules` with their file digests, independent invocation digest, integer exit and individual cases. Each case carries the unmodified reported `id`, the repository-relative declaring file as `source` and one `outcome`. Capture the declaring file independently of the expected case roster. The source must be listed in the measured module digest map. Preserve `__main__` for direct declarations in an entry script. The comparator derives a canonical ID only when the measured file is the exact declared script. Imported and discovery cases must retain their actual module. A test label without its declaring file is incomplete. Only exact declarations with success and zero exit match. Keep the original commands and count checks. An aggregate count alone cannot establish which cases ran.
 
 Each phase binds native `step`, dedicated `trx` path, original parser `receipt` member, `parserStep` and `parserProcessSha256`. Supply the ten `phase_receiver.Observation` values with raw TRX, actual parser output, native exit, parser digest, roster digest, exact filter and independent native start and end. Each control and parser also requires a distinct `Process` with an observed identity digest and timezone-aware start and end. The parser follows the measured native phase. Each interval must resolve to a single successful command step before upload.
+
+## Pagination proof
+
+The pagination phase uses the original 13-field output of `verify()`. Preserve the real `focused-proof.json` as its `receipt` and include the exact build log as `build`. The original verifier searches `runner-focused` recursively. Put its single raw TRX in a dedicated child directory and keep the two other files in the parent. The remaining nine phases keep their previous receipt format.
+
+Map v2 requires two additional fields on `current/pagination/candidate` only. The `build` field identifies the archive member and `githubSha` is the independently observed event SHA. For a pull request this can be the synthetic merge commit. Keep it separate from the controller head, the protected .NET 11 build source and the predecessor used by the source verifier. Preserve maps from earlier comparisons under their original version. Renaming a v1 map cannot reconstruct the missing observations.
+
+Supply `phase_receiver.FocusedInputs` with the exact original manifest bytes, complete build log and a separately captured origin record. The fields compared by `focused_origin` bind the run, attempt, job, event and source revisions, execution context, parser process and source, manifest, build, raw TRX and full report. An archive digest supplied by the archive itself cannot establish these facts.
+
+The comparator checks all 49 case identities, the strict summary, run ID, event and behavior revisions, build result and the original exclusions. Two older integrations stored a reduced phase object and explicitly recorded that the original focused gate had not passed. Keep those records as historical observations. They cannot supply a full receipt, even if the 49 individual cases match.
 
 ## Time and case identity
 

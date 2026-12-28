@@ -265,6 +265,30 @@ class Comparison(unittest.TestCase):
             with self.subTest(valid=minutes):
                 compare.check_order({'source/1/check':first,'source/2/check':second})
 
+    def test_pagination_summary_cannot_replace_the_focused_report(self):
+        spec = self.phases['current/pagination/candidate']
+        checked = 0
+        for archive in self.archives:
+            if 'fresh-v4-current-proof.json' not in archive:
+                continue
+            prior = reader.decode(archive['fresh-v4-current-proof.json'])
+            candidate = prior['currentReceipts']['candidate']
+            if 'strictTrxStructure' not in candidate:
+                continue
+            raw = archive['candidate/candidate.trx']
+            projection, _, lower, upper = native.inspect(spec, raw)
+            self.assertEqual(projection, candidate)
+            self.assertIs(prior['originalFocusedGateSatisfied'], False)
+            self.assertIn(candidate['trxSha256'], self.exclusions)
+            # Compare the actual old object at the recorded TRX bounds only.
+            # The merged summary omits the original run, event and build assertions.
+            item = native.Observation(raw, candidate, spec['exit'], spec['parserSha256'],
+                                      spec['rosterSha256'], spec['filter'], lower, upper)
+            with self.subTest(index=checked), self.assertRaises(ValueError):
+                native.match_observation(item, projection, lower, upper)
+            checked += 1
+        self.assertEqual(2, checked)
+
     def test_archived_phase_inventory_is_retired_and_denied(self):
         rows = [raw for entries in self.archives for path,raw in entries.items() if path.lower().endswith('.trx')]
         self.assertEqual(15,len(rows))

@@ -15,6 +15,18 @@ SUBJECT_DATE = datetime.fromisoformat('2026-12-24T00:41:56+00:00')
 NS = '{http://microsoft.com/schemas/VisualStudio/TeamTest/2010}'
 ZERO = 'error timeout aborted inconclusive passedButRunAborted notRunnable notExecuted disconnected warning completed inProgress pending'.split()
 ASSEMBLY = 'Legacy.Maliev.EmployeeService.Tests.dll'
+PAGINATION = 'current/pagination/candidate'
+FOCUSED_ORIGIN = frozenset(('run','attempt','job','event','githubSha','head','contextSha256','buildSource',
+                            'controlSource','parserProcessSha256','parserSha256','manifestSha256',
+                            'buildSha256','trxSha256','receiptSha256'))
+
+
+@dataclass(frozen=True)
+class FocusedInputs:
+    """Independent observations of the pagination verifier and the candidate build."""
+    origin: dict
+    manifest: bytes
+    build_log: bytes
 
 
 @dataclass(frozen=True)
@@ -28,6 +40,7 @@ class Observation:
     case_filter: str
     start: datetime
     end: datetime
+    focused: FocusedInputs | None = None
 
 
 def require(expected, message):
@@ -182,12 +195,53 @@ def inspect(spec, data):
     return receipt, frozenset(sha(i.encode('ascii')) for i in ids), start[0], bound
 
 
+def focused_build(raw):
+    """Match the original verify() build controls on the observed, archive-bound log."""
+    require(type(raw) is bytes and 0 < len(raw) <= 4*1024**2, 'focused build bytes')
+    build = raw.decode('utf-8')
+    require('Build succeeded.' in build and re.search(r'0 Warning\(s\)',build)
+            and re.search(r'0 Error\(s\)',build)
+            and not re.search(r'\b[1-9]\d* (?:Warning|Error)\(s\)',build), 'focused strict Release')
+
+
+def focused_result(output, *, run, github_sha, behavior, trx_sha256, structure):
+    """Compare the exact original proof. Never replace it with the phase projection."""
+    require(type(run) is int and run > 0 and type(output) is dict, 'focused run or output')
+    require(all(type(value) is str and re.fullmatch('[0-9a-f]{40}',value) and value != '0'*40
+                for value in (github_sha,behavior)), 'focused source identity')
+    require(type(trx_sha256) is str and re.fullmatch('[0-9a-f]{64}',trx_sha256)
+            and type(structure) is dict and structure.get('summaryOutcome') in ('Passed','Completed')
+            and canonical(structure)==canonical(dict(selectedCount=49,summaryOutcome=structure['summaryOutcome'],
+                                                    executionBijection=True,all13NonpassingCountersZero=True)),
+            'focused raw projection')
+    expected = dict(actualFocusedPassed=49,failed=0,skipped=0,trxSha256=trx_sha256,
+                    original49IdentitiesExact=True,strictTrxStructure=structure,
+                    behaviorHead=behavior,githubSha=github_sha,runId=str(run),strictRelease0WE=True,
+                    full437AcceptedByThisFocusedRun=False,consumerAccepted=False,mutantsExecuted=False)
+    require(canonical(output)==canonical(expected), 'original focused parser output')
+
+
 def match_observation(item, receipt, start, end):
     require(type(item.start) is type(item.end) is datetime and item.start.utcoffset() is not None
             and item.end.utcoffset() is not None and item.start <= start <= end <= item.end,
             'outside observed phase')
-    require(type(item.parser_receipt) is dict and canonical(receipt)==canonical(item.parser_receipt),
-            'original parser receipt')
+    # Only inspect() for pagination produces strictTrxStructure. Its internal counts
+    # are independently checked against the fixed roster and raw 49-case bijection.
+    if 'strictTrxStructure' in receipt:
+        extra = item.focused
+        require(type(extra) is FocusedInputs and type(extra.origin) is dict and extra.origin.keys()==FOCUSED_ORIGIN
+                and type(extra.manifest) is bytes and sha(extra.manifest)==item.roster_sha256,
+                'focused manifest and origin')
+        focused_build(extra.build_log)
+        # The caller has pinned the exact manifest via the #125 plan.
+        manifest = json.loads(extra.manifest)
+        require(type(manifest) is dict and 'behaviorHead' in manifest, 'focused behavior')
+        focused_result(item.parser_receipt,run=extra.origin['run'],github_sha=extra.origin['githubSha'],
+                       behavior=manifest['behaviorHead'],trx_sha256=receipt['trxSha256'],
+                       structure=receipt['strictTrxStructure'])
+    else:
+        require(item.focused is None and type(item.parser_receipt) is dict
+                and canonical(receipt)==canonical(item.parser_receipt),'original parser receipt')
 
 
 def compare(hold, retired, batch, *, later_exclusions):
