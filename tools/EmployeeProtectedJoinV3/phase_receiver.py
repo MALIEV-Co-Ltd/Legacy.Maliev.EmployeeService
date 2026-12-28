@@ -111,7 +111,31 @@ def classify(row, lane, method):
     return 'ordered-null-overwrite'
 
 
-def inspect(spec, data):
+def check_runtime(root, summary, role, expected):
+    """Compare the adapter report. Only a separately observed process can identify loaded files."""
+    output = one(summary,'Output')
+    stdout = one(output,'StdOut')
+    # Older pagination reports carry real per-case streams. They belong to the
+    # result, never to the session, and cannot replace its adapter banner.
+    outputs = root.findall('/'.join(NS+t for t in ('Results','UnitTestResult','Output'))) + [output]
+    require(set(root.iter(NS+'Output'))==set(outputs), 'misplaced output')
+    for channel in ('StdOut','StdErr'):
+        declared = {stream for node in outputs for stream in node.findall(NS+channel)}
+        require(set(root.iter(NS+channel))==declared, 'misplaced stream')
+    require(len(stdout)==0 and stdout.text, 'runtime output')
+    lines = stdout.text.splitlines()
+    require(sum(text.count('VSTest Adapter') for text in output.itertext())==1, 'runtime report count')
+    # The reviewed adapter and Linux x64 output are common to the two tracks.
+    banner = re.fullmatch(
+        r'\[xUnit\.net [0-9]{2}:[0-5][0-9]:[0-5][0-9]\.[0-9]{2}\] xUnit\.net VSTest Adapter '
+        r'v3\.1\.4\+50e68bbb8b \(64-bit \.NET ((?:10|11)\.0\.(?:0|[1-9][0-9]*))\)', lines[0])
+    require(banner and role in ('historical','current'), 'runtime adapter report')
+    version = banner[1]
+    require(version.startswith('10.0.' if role=='historical' else '11.0.')
+            and (expected is None or version==expected), 'reported runtime')
+
+
+def inspect(spec, data, *, expected_runtime=None, excluded=frozenset()):
     """Compare a single raw member. This function also accepts prior data for historical replay."""
     role,lane,phase = spec['identity'].split('/')
     require(type(data) is bytes and 0 < len(data) <= 4*1024**2, 'TRX size')
@@ -192,7 +216,12 @@ def inspect(spec, data):
         bound = end[0] + timedelta(microseconds=1 if end[1] else 0)
     except OverflowError:
         raise ValueError('unrepresentable TRX finish') from None
-    return receipt, frozenset(sha(i.encode('ascii')) for i in ids), start[0], bound
+    identities = frozenset(sha(i.encode('ascii')) for i in ids)
+    # Preserve the original rejection reasons even when an older patch also differs.
+    require(receipt['trxSha256'] not in excluded, 'retired raw TRX')
+    require(excluded.isdisjoint(identities), 'reused session or execution')
+    check_runtime(root,summary,role,expected_runtime)
+    return receipt, identities, start[0], bound
 
 
 def focused_build(raw):
@@ -247,6 +276,7 @@ def match_observation(item, receipt, start, end):
 def compare(hold, retired, batch, *, later_exclusions):
     """Reject replays before a separate review of provenance, workflow, guards, packages and authority."""
     specs, old_raw = plan(hold)
+    tracks = json.loads(hold)['executionProjection']['tracks']
     require(type(batch) is dict and batch.keys()==specs.keys(), 'all ten phases required')
     require(type(retired) is bytes and sha(retired)==RETIRED_IDS, 'retired identity inventory')
     require(type(later_exclusions) is frozenset and all(re.fullmatch('[0-9a-f]{64}',i) for i in later_exclusions),
@@ -258,10 +288,11 @@ def compare(hold, retired, batch, *, later_exclusions):
         require(type(item) is Observation and type(item.native_exit) is int and item.native_exit==spec['exit']
                 and item.parser_sha256==spec['parserSha256'] and item.roster_sha256==spec['rosterSha256']
                 and item.case_filter==spec['filter'], 'phase inputs')
-        receipt, ids, start, end = inspect(spec,item.trx)
+        # A fresh comparison must use the pinned projection. An archived SDK label
+        # cannot establish the patch selected by the runtime in that job.
+        expected = tracks[name.split('/')[0]]['toolchain']['runtime']
+        receipt, ids, start, end = inspect(spec,item.trx,expected_runtime=expected,excluded=seen)
         raw = receipt['trxSha256']
-        require(raw not in seen, 'retired raw TRX')
-        require(seen.isdisjoint(ids), 'reused session or execution')
         match_observation(item,receipt,start,end)
         require(SUBJECT_DATE <= item.start, 'phase predates protected source')
         seen.update(ids | {raw})

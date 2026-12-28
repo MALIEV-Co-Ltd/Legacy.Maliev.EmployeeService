@@ -193,6 +193,76 @@ class Comparison(unittest.TestCase):
                    if name.endswith('.trx') and reader.sha(data)==record['trxSha256'])
         return self.phases[identity],ET.fromstring(raw)
 
+    def test_trx_requires_the_reported_runtime_for_its_track(self):
+        spec, root = self.retained_phase()
+        stdout = root.find('{*}ResultSummary/{*}Output/{*}StdOut')
+        version = '10.0.16' if spec['identity'].startswith('historical/') else '11.0.1'
+        other = '11.0.1' if version == '10.0.16' else '10.0.16'
+        self.assertIn('.NET ' + version + ')', stdout.text)
+        stdout.text = stdout.text.replace('.NET ' + version + ')', '.NET ' + other + ')')
+        with self.assertRaisesRegex(ValueError, 'reported runtime'):
+            native.inspect(spec, ET.tostring(root))
+
+    def test_archived_runtime_is_distinct_from_the_isolated_projection(self):
+        tracks = reader.decode(self.hold)['executionProjection']['tracks']
+        reports = {reader.sha(raw):raw for files in self.archives for name,raw in files.items()
+                   if name.endswith('.trx')}
+        counts = {'current':0, 'historical':0}
+        for archive in self.review['priorArtifacts'].values():
+            for key, result in archive['phases'].items():
+                spec, raw = self.phases[key], reports.pop(result['trxSha256'])
+                track = key.split('/')[0]
+                historical = track == 'historical'
+                reported = '10.0.16' if historical else '11.0.1'
+                projected = tracks[track]['toolchain']['runtime']
+                with self.subTest(track=track):
+                    actual = native.inspect(spec, raw, expected_runtime=reported)
+                    self.assertEqual(actual[0]['trxSha256'],result['trxSha256'])
+                    with self.assertRaisesRegex(ValueError, 'reported runtime'):
+                        native.inspect(spec, raw, expected_runtime=projected)
+                counts[track] += 1
+        self.assertEqual(reports, {})
+        self.assertEqual(counts, {'historical':5, 'current':10})
+
+    def test_missing_or_conflicting_adapter_report(self):
+        spec, root = self.retained_phase()
+        output = root.find('{*}ResultSummary/{*}Output')
+        stdout = output.find('{*}StdOut')
+        prior = stdout.text
+        first, rest = prior.split('\n',1)
+        for altered in (rest, first+'\n'+prior, prior.replace('64-bit','32-bit',1),
+                        prior.replace('v3.1.4+', 'v3.1.5+',1), prior.replace(')', '-preview)',1)):
+            stdout.text = altered
+            with self.subTest(), self.assertRaises(ValueError):
+                native.inspect(spec, ET.tostring(root))
+        stdout.text = prior
+        output.append(ET.fromstring(ET.tostring(stdout)))
+        with self.assertRaises(ValueError):
+            native.inspect(spec, ET.tostring(root))
+        output.clear()
+        with self.assertRaises(ValueError):
+            native.inspect(spec, ET.tostring(root))
+
+    def test_session_output_must_be_unique_and_in_the_summary(self):
+        spec, root = self.retained_phase()
+        summary = root.find('{*}ResultSummary')
+        output = summary.find('{*}Output')
+        first = output.find('{*}StdOut').text.splitlines()[0]
+        other = next(entry for entry in self.phases if entry.split('/')[0] != spec['identity'].split('/')[0])
+        prior = next(a['phases'][other] for a in self.review['priorArtifacts'].values()
+                     if other in a['phases'])
+        raw = next(data for files in self.archives for name,data in files.items()
+                   if name.endswith('.trx') and reader.sha(data)==prior['trxSha256'])
+        opposite = ET.fromstring(raw).find('{*}ResultSummary/{*}Output/{*}StdOut').text.splitlines()[0]
+        self.assertNotEqual(first, opposite)
+        for parent, name in ((output,'StdErr'), (root,'Output'), (root,'StdOut'), (summary,'StdErr')):
+            stream = ET.SubElement(parent, native.NS+name)
+            line = ET.SubElement(stream, native.NS+'StdOut') if name=='Output' else stream
+            line.text = opposite
+            with self.subTest(field=name), self.assertRaises(ValueError):
+                native.inspect(spec, ET.tostring(root))
+            parent.remove(stream)
+
     def test_trx_rejects_reversed_session_and_case_by_one_tick(self):
         spec,root = self.retained_phase()
         times = root.find('{*}Times')

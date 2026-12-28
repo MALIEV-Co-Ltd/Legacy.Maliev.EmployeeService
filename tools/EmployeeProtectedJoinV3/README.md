@@ -59,6 +59,19 @@ Each control entry binds `step`, `member`, `invocationSha256`, `observationSha25
 
 Each phase binds native `step`, dedicated `trx` path, original parser `receipt` member, `parserStep` and `parserProcessSha256`. Supply the ten `phase_receiver.Observation` values with raw TRX, actual parser output, native exit, parser digest, roster digest, exact filter and independent native start and end. Each control and parser also requires a distinct `Process` with an observed identity digest and timezone-aware start and end. Compare the full measured intervals in UTC. Controls must finish before the first native phase starts. The parser follows its own native phase. Keep the original phase order for both native work and parser replay. A job can parse each report immediately or replay the reports in order after its tests. Parser processes must never overlap each other or a native phase. Each interval must resolve to a single successful command step before upload. The final parser must finish by the first recorded upload digest, even when both steps share a rounded second. This upper bound cannot establish the exact time when upload began.
 
+## Reported runtime
+
+An SDK version selects build tools. The runtime that ran the tests can have a different patch version from the one bundled with that SDK. The reader checks the single xUnit VSTest adapter banner at the start of the TRX summary output. Both tracks use the reviewed x64 adapter from xunit.runner.visualstudio 3.1.4. Output from an individual case cannot establish the runtime for the session.
+
+| Track | SDK | Runtime in the isolated #125 projection | Runtime in the retained #125 test reports |
+|---|---|---|---|
+| Historical | 10.0.403 | 10.0.14 | 10.0.16 in five phases |
+| Current | 11.0.100 | 11.0.0 | 11.0.1 in ten phases |
+
+An archive inspection checks the adapter and runtime family. It can also compare the exact patch against an independently observed value. A fresh batch comparison always uses the pinned runtime from the corresponding #125 track. The original raw and execution identity exclusions still apply before the patch comparison. Preserve the historical reports and their actual versions. Neither patch differences nor a matching banner justify relabeling a prior run.
+
+The banner reports what the adapter observed. It cannot independently prove the loaded runtime, host or compiler binary. Preserve the actual process observations and compare those separately with the reviewed toolchain, graph and signed inputs. A change to that projection requires its own review.
+
 ## Pagination proof
 
 The pagination phase uses the original 13-field output of `verify()`. Preserve the real `focused-proof.json` as its `receipt` and include the exact build log as `build`. The original verifier searches `runner-focused` recursively. Put its single raw TRX in a dedicated child directory and keep the two other files in the parent. The remaining nine phases keep their previous receipt format.
