@@ -265,6 +265,26 @@ class Comparison(unittest.TestCase):
             with self.subTest(valid=minutes):
                 compare.check_order({'source/1/check':first,'source/2/check':second})
 
+    def test_parsers_may_be_interleaved_or_replayed_in_phase_order(self):
+        # Each number denotes a microsecond in the same rounded job step.
+        base = datetime(2026,1,2,tzinfo=timezone.utc)
+        def windows(*pairs):
+            return [(base+timedelta(microseconds=a),base+timedelta(microseconds=b)) for a,b in pairs]
+        tests = windows((0,10),(20,30))
+        digest = '2026-01-02T00:00:00.0000500Z'
+        for first in ((10,20),(30,40)):
+            compare.check_parser_order(tests,windows(first,(40,50)),digest)
+        for invalid in (((10,21),(40,50)),((18,34),(40,50)),((41,48),(31,39)),((30,42),(41,48))):
+            with self.subTest(parsers=invalid),self.assertRaises(ValueError):
+                compare.check_parser_order(tests,windows(*invalid),digest)
+
+    def test_parser_cannot_finish_one_tick_after_digest(self):
+        start = datetime(2026,1,2,tzinfo=timezone.utc)
+        boundary = start+timedelta(seconds=1)
+        end = boundary+timedelta(microseconds=1)
+        with self.assertRaisesRegex(ValueError,'parser after upload digest'):
+            compare.check_parser_order([(start,boundary)],[(boundary,end)],'2026-01-02T00:00:01.0000009Z')
+
     def test_pagination_summary_cannot_replace_the_focused_report(self):
         spec = self.phases['current/pagination/candidate']
         checked = 0

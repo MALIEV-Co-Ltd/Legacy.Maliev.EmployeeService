@@ -6,6 +6,7 @@ import re
 
 from tools.EmployeeProtectedReceiptV2.preflight import Invalid, canonical, decode, require, same, sha, unpack
 from . import phase_receiver as phase
+from . import unittest_output as output
 from .join_v1 import check_artifact, check_job, check_phase_window, check_upload, clock, number, source_jobs, utc_instant
 from .trigger_equivalence_v1 import additional_calls, compare_controls, projection, reference_calls
 
@@ -15,6 +16,14 @@ class Process:
     identity: str
     start: datetime
     end: datetime
+
+
+@dataclass(frozen=True)
+class Control:
+    """Actual named invocation and, for count-only scripts, the earlier measured original."""
+    named: output.Invocation
+    original: output.Invocation | None = None
+    executable: str | None = None
 
 
 @dataclass(frozen=True)
@@ -31,6 +40,8 @@ class Evidence:
     phases: dict
     parser_processes: dict
     control_processes: dict
+    # Earlier, transport-only archive comparisons lack individual control recordings.
+    control_invocations: dict | None = None
 
 
 def digest(value, length=64):
@@ -146,7 +157,7 @@ def check_scope(data, scope, expected_sha256):
     require(type(scope) is bytes and sha(scope)==digest(expected_sha256),'custody map digest')
     document = decode(scope)
     require(set(document)=={'schema','trigger','context','jobs'} and
-            document['schema']=='employee-observation-map-v2','map shape')
+            document['schema']=='employee-observation-map-v3','map shape')
     require(set(document['trigger'])=={'event','branch'},'reference trigger')
     ctx = document['context']
     require(set(ctx)=={'subject','controller','policySha256','projectionSha256','executionSha256','laterExclusionsSha256'},
@@ -218,7 +229,57 @@ def focused_origin(reg, item, row, observed, proof, build):
     same(extra.origin,expected,'focused parser origin')
 
 
-def join_members(required, reg, item, spec, steps, members, controls, native, processes):
+def invocation_digest(call, context, step, role, invocation):
+    """Project an already observed command. The independent map must bind the same values."""
+    proc = invocation.process
+    return sha(canonical(dict(
+        contextSha256=sha(canonical(context)), callSha256=call.fingerprint(), step=number(step), role=role,
+        invocationSha256=digest(proc.identity), start=utc_instant(proc.start).isoformat(timespec='microseconds'),
+        end=utc_instant(proc.end).isoformat(timespec='microseconds'), command=list(invocation.command),
+        modules={k:sha(v) for k,v in invocation.modules.items()}, exit=invocation.exit_code,
+        stdoutSha256=invocation.stdout_sha256, stderrSha256=invocation.stderr_sha256)))
+
+
+def join_control(call, context, trace, payload, measured, registered, process, limit):
+    """Bind the two observations separately. Never derive a missing origin from printed names."""
+    fields = {'step','invocationSha256','observationSha256'}
+    require(type(trace) is dict and set(trace)==fields|{'member','original'}, 'control binding fields')
+    require(type(measured) is Control and type(registered) is tuple, 'control observations required')
+    result = output.compare_invocations(call,payload,measured.named,original=measured.original,
+                                        executable=measured.executable)
+    require(len(registered)==len(result.activities), 'control process count')
+    records = [(trace,result.named_role,measured.named)]
+    prior = trace['original']
+    if measured.original is not None:
+        require(type(prior) is dict and set(prior)==fields and number(prior['step'])<=number(trace['step']),
+                'original control binding')
+        records.insert(0,(prior,'count-only',measured.original))
+    else:
+        require(prior is None, 'extraneous count observation')
+    for (binding,role,invocation), observed in zip(records,registered,strict=True):
+        output.bind_activity(invocation.process,observed)
+        step = binding['step']
+        require(invocation_digest(call,context,step,role,invocation)==binding['observationSha256'],
+                'control observation digest')
+        process(observed,binding['invocationSha256'],step,limit)
+    return result.activities[0].start, result.activities[-1].end
+
+
+def check_parser_order(native_windows, parser_windows, digest_time):
+    """Support immediate parsing and ordered replay after the tests in a job."""
+    require(parser_windows and len(parser_windows)==len(native_windows),'parser inventory')
+    previous = None
+    for start,end in parser_windows:
+        require(previous is None or previous<=start,'parser order')
+        require(all(end<=begin or finish<=start for begin,finish in native_windows),
+                'parser overlaps native phase')
+        previous = end
+    # check_upload already identifies the first action observation as the ZIP digest.
+    # Use that exact upper bound even when the two steps share a whole second.
+    require((previous,0)<=phase.stamp(digest_time),'parser after upload digest')
+
+
+def join_members(required, reg, item, spec, steps, members, controls, native, processes, *, calls=None):
     declarations = reg['phases']
     require(set(required)==declarations.keys()==item.phases.keys()==item.parser_processes.keys(),
             'exact phase placement')
@@ -237,18 +298,22 @@ def join_members(required, reg, item, spec, steps, members, controls, native, pr
         processes.add(expected)
 
     first_test = min(number(row['step']) for row in declarations.values())
+    intervals = {}
+    if reg['controls']:
+        require(type(calls) is dict and type(item.control_invocations) is dict and
+                item.control_invocations.keys()==reg['controls'].keys(), 'control invocation inventory')
     for slot, trace in reg['controls'].items():
-        require(set(trace)=={'step','member','invocationSha256'},'control binding fields')
-        process(item.control_processes[slot],trace['invocationSha256'],trace['step'],first_test)
         payload = decode(member(trace['member']))
-        require(payload['invocationSha256']==trace['invocationSha256'],'control process binding')
+        intervals[slot] = join_control(calls[slot], item.context, trace, payload, item.control_invocations[slot],
+                                       item.control_processes[slot], process, first_test)
         controls[slot] = payload
-    check_order({key:(p.start,p.end) for key,p in item.control_processes.items()})
+    check_order(intervals)
 
     reports = {path for path in members if path.lower().endswith('.trx')}
     require(reports=={row['trx'] for row in declarations.values()} and len(reports)==len(required),
             'unexpected native files')
     previous = None
+    native_windows, parser_windows = [], []
     for identity in required:
         row = declarations[identity]
         fields = {'step','trx','receipt','parserStep','parserProcessSha256'}
@@ -259,7 +324,13 @@ def join_members(required, reg, item, spec, steps, members, controls, native, pr
         require(type(observation) is phase.Observation and identity not in native,'native observation')
         start,end = utc_instant(observation.start),utc_instant(observation.end)
         activity(spec,steps,row['step'],start,end,reg['uploadStep'])
-        require(previous is None or previous<=start,'phase order')
+        if previous is None:
+            # Adjacent GitHub steps can share a rounded second. Their ordinals alone
+            # do not establish the order of two measured processes in that second.
+            require(all(utc_instant(end_time)<=start for _,end_time in intervals.values()),
+                    'control overlaps native phase')
+        else:
+            require(previous<=start,'phase order')
         previous = end
         path = PurePosixPath(row['trx'])
         require(str(path.parent)!='.' and [name for name in members if name.startswith(str(path.parent)+'/')]
@@ -267,7 +338,10 @@ def join_members(required, reg, item, spec, steps, members, controls, native, pr
         require(member(row['trx'])==observation.trx,'observed TRX bytes')
         parser = item.parser_processes[identity]
         process(parser,row['parserProcessSha256'],row['parserStep'],reg['uploadStep'])
-        require(end<=utc_instant(parser.start),'parser preceded native result')
+        parser_start = utc_instant(parser.start)
+        require(end<=parser_start,'parser preceded native result')
+        native_windows.append((start,end))
+        parser_windows.append((parser_start,utc_instant(parser.end)))
         proof = member(row['receipt'])
         same(decode(proof),observation.parser_receipt,'observed original parser output')
         if identity==phase.PAGINATION:
@@ -275,6 +349,7 @@ def join_members(required, reg, item, spec, steps, members, controls, native, pr
         else:
             require(observation.focused is None,'unexpected focused inputs')
         native[identity] = observation
+    check_parser_order(native_windows, parser_windows, item.upload['observations'][0]['time'])
 
 
 def compare_batch(data, review, record, observations):
@@ -305,7 +380,7 @@ def compare_batch(data, review, record, observations):
         require(runs.setdefault(reg['run'],identity)==identity,'mixed run or attempts')
         require(datetime.fromisoformat(item.job['started_at'])>=phase.SUBJECT_DATE,'job predates protected source')
         members = compare_archive(reg,item,spec,steps)
-        join_members(required,reg,item,spec,steps,members,controls,native,processes)
+        join_members(required,reg,item,spec,steps,members,controls,native,processes,calls=calls)
     compare_controls(calls,controls)
     return native
 
