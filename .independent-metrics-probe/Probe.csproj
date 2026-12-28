@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup><TargetFramework>net11.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../Legacy.Maliev.EmployeeService.Api/Legacy.Maliev.EmployeeService.Api.csproj"/><PackageReference Include="Microsoft.AspNetCore.TestHost" Version="10.0.3"/></ItemGroup>
+</Project>
