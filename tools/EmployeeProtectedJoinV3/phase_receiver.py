@@ -123,6 +123,15 @@ def check_runtime(root, summary, role, expected):
         declared = {stream for node in outputs for stream in node.findall(NS+channel)}
         require(set(root.iter(NS+channel))==declared, 'misplaced stream')
     require(len(stdout)==0 and stdout.text, 'runtime output')
+    require(len(output.findall(NS+'StdErr'))<=1, 'repeated summary stderr')
+    # Only session streams and plain notices carry text. Do not interpret
+    # per-case output or incidental mentions of the adapter in a notice.
+    for node in summary.iter():
+        if node.tag in (NS+'StdOut', NS+'StdErr', NS+'Text'):
+            require(len(node)==0, 'nested summary text')
+        elif node.tag!=NS+'RunInfo' or len(node):
+            require(not (node.text or '').strip(), 'mixed summary content')
+        require(not (node.tail or '').strip(), 'mixed summary content')
     lines = stdout.text.splitlines()
     require(sum(text.count('VSTest Adapter') for text in output.itertext())==1, 'runtime report count')
     # The reviewed adapter and Linux x64 output are common to the two tracks.
@@ -214,6 +223,8 @@ def inspect(spec, data, *, expected_runtime=None, excluded=frozenset()):
         require(info.get('computerName')==host, 'test host')
         if not failed:
             require(info.get('outcome') in ('Completed','Information','Passed'), 'unexpected error')
+            require(not any(re.search(r'\[xUnit\.net [^\]]+\] xUnit\.net VSTest Adapter ', text)
+                            for text in info.itertext()), 'runtime banner in notice')
             continue
         text = one(info,'Text')
         require(len(info)==1 and len(text)==0, 'failure notice shape')

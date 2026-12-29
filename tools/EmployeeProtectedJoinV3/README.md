@@ -65,6 +65,8 @@ Within one report all cases must name the same absolute assembly path under `Leg
 
 An SDK version selects build tools. The runtime that ran the tests can have a different patch version from the one bundled with that SDK. The reader checks the single xUnit VSTest adapter banner at the start of the TRX summary output. Both tracks use the reviewed x64 adapter from xunit.runner.visualstudio 3.1.4. Output from an individual case cannot establish the runtime for the session.
 
+The summary permits one plain stdout stream and at most one plain stderr stream. Run notices may carry diagnostics, but cannot supply another adapter banner. The reader rejects nested stream content and nonblank text between summary elements.
+
 | Track | SDK | Runtime in the isolated #125 projection | Runtime in the retained #125 test reports |
 |---|---|---|---|
 | Historical | 10.0.403 | 10.0.14 | 10.0.16 in five phases |

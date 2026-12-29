@@ -342,7 +342,8 @@ class Comparison(unittest.TestCase):
                      if other in a['phases'])
         raw = next(data for files in self.archives for name,data in files.items()
                    if name.endswith('.trx') and reader.sha(data)==prior['trxSha256'])
-        opposite = ET.fromstring(raw).find('{*}ResultSummary/{*}Output/{*}StdOut').text.splitlines()[0]
+        current = ET.fromstring(raw)
+        opposite = current.find('{*}ResultSummary/{*}Output/{*}StdOut').text.splitlines()[0]
         self.assertNotEqual(first, opposite)
         for parent, name in ((output,'StdErr'), (root,'Output'), (root,'StdOut'), (summary,'StdErr')):
             stream = ET.SubElement(parent, native.NS+name)
@@ -351,6 +352,56 @@ class Comparison(unittest.TestCase):
             with self.subTest(field=name), self.assertRaises(ValueError):
                 native.inspect(spec, ET.tostring(root))
             parent.remove(stream)
+
+        counters = summary.find('{*}Counters')
+        stdout = output.find('{*}StdOut')
+        for node, field in ((summary,'text'), (counters,'text'), (counters,'tail'),
+                            (output,'text'), (stdout,'tail'), (output,'tail')):
+            previous = getattr(node, field)
+            setattr(node, field, opposite)
+            with self.subTest(element=node.tag, field=field), self.assertRaises(ValueError):
+                native.inspect(spec, ET.tostring(root))
+            setattr(node, field, previous)
+
+        stderr = ET.SubElement(output, native.NS+'StdErr')
+        stderr.text = 'ordinary diagnostics'
+        native.inspect(spec, ET.tostring(root))
+        for parent, name in ((output,'StdErr'), (stderr,'Line')):
+            extra = ET.SubElement(parent, native.NS+name)
+            extra.text = 'more diagnostics'
+            with self.subTest(field=name), self.assertRaises(ValueError):
+                native.inspect(spec, ET.tostring(root))
+            parent.remove(extra)
+
+        self.check_notice_output(self.phases[other], current, first)
+
+    def check_notice_output(self, spec, current, first):
+        # Successful notices may report diagnostics, including adapter names.
+        group = ET.SubElement(current.find('{*}ResultSummary'), native.NS+'RunInfos')
+        host = current.find('{*}Results/{*}UnitTestResult').get('computerName')
+        info = ET.SubElement(group, native.NS+'RunInfo', computerName=host, outcome='Information')
+        for notice in (None, 'VSTest Adapter diagnostics'):
+            info.text = notice
+            with self.subTest(scalar=notice):
+                native.inspect(spec, ET.tostring(current))
+        info.text = first
+        with self.subTest(notice='direct'), self.assertRaises(ValueError):
+            native.inspect(spec, ET.tostring(current))
+        info.text = None
+        line = ET.SubElement(info, native.NS+'Text')
+        line.text = 'ordinary diagnostics'
+        detail = ET.SubElement(info, native.NS+'Text')
+        detail.text = 'more diagnostics'
+        native.inspect(spec, ET.tostring(current))
+        for node, field in ((info,'text'), (detail,'text'), (line,'tail')):
+            saved = getattr(node, field)
+            setattr(node, field, first)
+            with self.subTest(notice=node.tag, field=field), self.assertRaises(ValueError):
+                native.inspect(spec, ET.tostring(current))
+            setattr(node, field, saved)
+        ET.SubElement(line, native.NS+'Line')
+        with self.subTest(notice='nested'), self.assertRaises(ValueError):
+            native.inspect(spec, ET.tostring(current))
 
     def test_trx_rejects_reversed_session_and_case_by_one_tick(self):
         spec,root = self.retained_phase()
