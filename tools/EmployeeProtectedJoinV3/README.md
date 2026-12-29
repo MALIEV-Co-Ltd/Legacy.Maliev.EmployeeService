@@ -68,6 +68,40 @@ For each phase the declared duration must fit both the original #125 source limi
 
 The historical TRX and parser comparison remains available for earlier reports. It cannot establish a timeout from a short elapsed duration or the contents of a workflow. A complete comparison also checks the ten declarations and still returns HOLD. Preserve V3 map and parser receipts as received. Independently verify the whole command, invocation identity, outer deadlines, termination and actual exit before accepting evidence.
 
+### Check the outer deadlines during source review
+
+Use `phase_receiver.timeout_budget(hold, route_seconds, prefixes, job_minutes, placements)`
+for a proposed layout. Supply the same ten validated timeout declarations and
+reviewed caps as above. Map all seven track and lane names to positive integer
+job limits in minutes. Map each full phase name to a pair of integers
+`(step_number, step_minutes)`. Step numbers include GitHub's setup at 1.
+Preserve the original order within each job. Phases sharing a step must agree
+on its limit. Missing or inconsistent declarations raise `ValueError`.
+
+Read both the job and its individual steps. `remainingSeconds` subtracts the
+sum of sequential native test limits from the enclosing limit.
+`afterGraceSeconds` also allows 15 seconds for termination per invocation.
+A negative value shows how far the declared allowances extend past that
+deadline. A positive value still has to cover any other work inside that
+boundary. This calculation excludes restore, build, audit, guards, final
+settlement, parsing and upload. It never infers elapsed time or execution.
+
+For example, using the tighter earlier declarations, the current metadata
+reader and candidate require up to 180 and 540 seconds. The earlier shared
+11-minute step is short by 60 seconds before termination and 90 seconds with
+both grace periods. Their original separate four- and ten-minute steps each
+leave 45 seconds after grace.
+
+The same 25-minute job shows 750 seconds after the native commands and
+their grace periods. Reserving the earlier restore, build and audit limits
+(180, 300 and 120 seconds), three further 15-second grace periods and five
+seconds of final settlement leaves 100 seconds for all other work. Zero
+leaves no room for guards. A sum of step ceilings is not an elapsed time.
+
+These source comparisons do not change the workflow, establish a split or
+extend any deadline. The result always remains HOLD. Verify actual process
+boundaries and all non-test costs separately.
+
 ## Reported runtime
 
 Within one report all cases must name the same absolute assembly path under `Legacy.Maliev.EmployeeService.Tests/bin/Release/<framework>/Legacy.Maliev.EmployeeService.Tests.dll`. The checkout root may vary between reports. VSTest storage must match that path ignoring case. Every result and any run notices must name the same nonempty host in `computerName`. The comparison does not infer a host from a display name or report filename. These checks establish consistency within the report only.

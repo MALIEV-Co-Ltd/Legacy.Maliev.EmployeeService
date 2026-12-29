@@ -301,6 +301,44 @@ def check_timeouts(hold, route_seconds, prefixes):
                 and int(duration[:-1])<=limit, 'native timeout outside phase limit')
 
 
+def timeout_budget(hold, route_seconds, prefixes, job_minutes, placements):
+    """Report native test capacity only. No workflow parsing, execution or approval."""
+    check_timeouts(hold, route_seconds, prefixes)
+    specs, _ = plan(hold)
+    jobs = {}
+    for name in specs:  # Preserve the phase order in the pinned plan.
+        jobs.setdefault(name.rsplit('/',1)[0], []).append(name)
+    require(type(job_minutes) is dict and job_minutes.keys()==jobs.keys()
+            and all(type(m) is int and m>0 for m in job_minutes.values()), 'seven job limits required')
+    require(type(placements) is dict and placements.keys()==specs.keys(), 'ten phase placements required')
+
+    def budget(minutes, names):
+        seconds = 60*minutes
+        native = sum(int(prefixes[name][3][:-1]) for name in names)
+        # The validated argv has --kill-after=15s per command. Show this separately
+        # from the execution limits. Neither number measures actual elapsed time.
+        return dict(phases=tuple(names), seconds=seconds, nativeSeconds=native,
+                    remainingSeconds=seconds-native, afterGraceSeconds=seconds-native-15*len(names))
+
+    result = {}
+    for job,names in jobs.items():
+        steps = {}
+        previous = 2  # Step 1 is GitHub's setup, never a test command.
+        for name in names:
+            pair = placements[name]
+            require(type(pair) is tuple and len(pair)==2 and all(type(n) is int and n>0 for n in pair),
+                    'native step number and minutes')
+            step, minutes = pair
+            require(step>=previous, 'native step order')
+            previous = step
+            limit, members = steps.setdefault(step, (minutes,[]))
+            require(limit==minutes, 'inconsistent shared step limit')
+            members.append(name)
+        result[job] = budget(job_minutes[job],names)
+        result[job]['steps'] = {n:budget(limit,members) for n,(limit,members) in steps.items()}
+    return dict(status='HOLD', executionGranted=False, jobs=result)
+
+
 def match_observation(item, receipt, start, end):
     require(type(item.start) is type(item.end) is datetime and item.start.utcoffset() is not None
             and item.end.utcoffset() is not None and item.start <= start <= end <= item.end,

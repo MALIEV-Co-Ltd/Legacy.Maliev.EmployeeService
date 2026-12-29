@@ -37,6 +37,8 @@ class Comparison(unittest.TestCase):
         reader.require(cls.draft_policy==cls.plan['retainedDraftPolicySha256'], 'prior draft policy')
         integrated = '.github/workflows/employee-adopted-policy-v1-draft-integration.yml'
         wrappers = {'historical': packet['112-workflow.source.txt'], 'current': files[integrated]}
+        cls.wrappers = wrappers
+        cls.metadata_source = files[cls.plan['contexts']['focused']['metadata']['path']]
         cls.route, cls.direct = {}, {}
         for role, raw in wrappers.items():
             line, = [line for line in raw.decode().splitlines() if 's dotnet test ' in line]
@@ -103,6 +105,90 @@ class Comparison(unittest.TestCase):
                       prefix[:-1]+('run',)):
             with self.assertRaisesRegex(ValueError, 'native timeout declaration'):
                 native.check_timeouts(self.hold, caps, {**self.direct,name:wrong})
+
+    def shared_limits(self):
+        # Literal earlier wrapper declarations. The two wrappers are not fresh runs.
+        groups = compare.layout(self.plan)
+        job_minutes, placements, caps, bounded = {}, {}, {}, {}
+        for role, raw in self.wrappers.items():
+            lines = raw.decode().splitlines()
+            index, = [i for i,line in enumerate(lines) if 's dotnet test ' in line]
+            step = max(i for i in range(index) if lines[i].startswith('      - name: '))
+            job = max(i for i in range(step) if lines[i].startswith('    timeout-minutes: '))
+            limit, = [int(line.split()[-1]) for line in lines[step:index]
+                      if line.startswith('        timeout-minutes: ')]
+            ordinal = 1+sum(line.startswith('      - name: ') for line in lines[job:index])
+            self.assertEqual((25,11), (int(lines[job].split()[-1]),limit))
+            for key, names in groups.items():
+                if key.split('/')[0]!=role:
+                    continue
+                job_minutes[key] = int(lines[job].split()[-1])
+                for name in names:
+                    placements[name] = (ordinal,limit)
+                    caps[name] = int(self.route[role][3][:-1])
+                    bounded[name] = min((self.direct[name],self.route[role]),key=lambda p:int(p[3][:-1]))
+        return caps, bounded, job_minutes, placements
+
+    def test_shared_native_limits_reveal_metadata_shortfall(self):
+        caps, bounded, jobs, steps = self.shared_limits()
+        review = native.timeout_budget(self.hold,caps,bounded,jobs,steps)
+        self.assertEqual('HOLD',review['status'])
+        self.assertIs(False,review['executionGranted'])
+        self.assertEqual(set(jobs),set(review['jobs']))
+        for key,names in compare.layout(self.plan).items():
+            job = review['jobs'][key]
+            step, = job['steps'].values()
+            self.assertEqual(names,step['phases'])
+            self.assertEqual((1500,660),(job['seconds'],step['seconds']))
+            self.assertEqual(job['nativeSeconds'],step['nativeSeconds'])
+            self.assertEqual(job['remainingSeconds']-15*len(names),job['afterGraceSeconds'])
+            if key=='current/metadata':
+                self.assertEqual((720,-60,-90),(step['nativeSeconds'],step['remainingSeconds'],
+                                                step['afterGraceSeconds']))
+            elif key in ('historical/address','historical/signature'):
+                self.assertEqual((600,60,30),(step['nativeSeconds'],step['remainingSeconds'],
+                                              step['afterGraceSeconds']))
+            else:
+                self.assertGreater(step['afterGraceSeconds'],0)
+
+    def test_split_steps_keep_job_deadline_and_original_order(self):
+        caps, bounded, jobs, steps = self.shared_limits()
+        key = 'current/metadata'
+        first, second = compare.layout(self.plan)[key]
+        ordinal, _ = steps[first]
+        # The pinned focused workflow gives these commands separate four- and ten-minute steps.
+        lines = self.metadata_source.decode().splitlines()
+        for i,name in enumerate((first,second)):
+            line = self.phases[name]['sourceLine']
+            value = next(s for s in reversed(lines[:line]) if s.startswith('        timeout-minutes: '))
+            steps[name] = (ordinal+i,int(value.split()[-1]))
+        measured = native.timeout_budget(self.hold,caps,bounded,jobs,steps)['jobs'][key]
+        self.assertEqual([240,600],[v['seconds'] for v in measured['steps'].values()])
+        self.assertEqual([45,45],[v['afterGraceSeconds'] for v in measured['steps'].values()])
+        self.assertEqual((780,750),(measured['remainingSeconds'],measured['afterGraceSeconds']))
+        # A shorter outer job still has its own deficit even with adequate steps.
+        job = native.timeout_budget(self.hold,caps,bounded,{**jobs,key:12},steps)['jobs'][key]
+        self.assertEqual((0,-30),(job['remainingSeconds'],job['afterGraceSeconds']))
+        steps[first],steps[second] = steps[second],steps[first]
+        with self.assertRaisesRegex(ValueError,'step order'):
+            native.timeout_budget(self.hold,caps,bounded,jobs,steps)
+
+    def test_budget_requires_complete_consistent_native_limits(self):
+        caps, bounded, jobs, steps = self.shared_limits()
+        key = 'current/metadata'
+        first, second = compare.layout(self.plan)[key]
+        n, minutes = steps[first]
+        for bad in (None,{}, {**jobs,'unknown':25},{**jobs,key:False},{**jobs,key:0},{**jobs,key:'25'}):
+            with self.assertRaises(ValueError):
+                native.timeout_budget(self.hold,caps,bounded,bad,steps)
+        for bad in (None,{}, {**steps,'unknown':(n,minutes)}):
+            with self.assertRaises(ValueError):
+                native.timeout_budget(self.hold,caps,bounded,jobs,bad)
+        for pair in (None, (n,), (n,minutes+1), (1,minutes), (True,minutes), (n,0), (n,True), (n,11.0)):
+            with self.assertRaises(ValueError):
+                native.timeout_budget(self.hold,caps,bounded,jobs,{**steps,second:pair})
+        with self.assertRaisesRegex(ValueError,'outside phase limit'):
+            native.timeout_budget(self.hold,caps,{**bounded,first:self.route['current']},jobs,steps)
 
     def test_preflight_cannot_supply_a_custody_map(self):
         with self.assertRaisesRegex(ValueError,'map shape'):
