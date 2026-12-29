@@ -41,6 +41,8 @@ class Observation:
     start: datetime
     end: datetime
     focused: FocusedInputs | None = None
+    # The observed first six argv elements, not tokens inferred from a TRX or workflow.
+    timeout_prefix: tuple[str, ...] | None = None
 
 
 def require(expected, message):
@@ -279,6 +281,26 @@ def focused_result(output, *, run, github_sha, behavior, trx_sha256, structure):
     require(canonical(output)==canonical(expected), 'original focused parser output')
 
 
+def check_timeouts(hold, route_seconds, prefixes):
+    """Compare the ten direct timeout declarations without interpreting a shell."""
+    specs, _ = plan(hold)
+    require(type(route_seconds) is dict and route_seconds.keys()==specs.keys(),
+            'all ten phase limits required')
+    require(type(prefixes) is dict and prefixes.keys()==specs.keys(),
+            'all ten timeout declarations required')
+    for name, spec in specs.items():
+        seconds = route_seconds[name]
+        require(type(seconds) is int and seconds>0, 'positive route seconds required')
+        limit = min(spec['nativeTimeoutSeconds'], seconds)
+        prefix = prefixes[name]
+        require(type(prefix) is tuple and len(prefix)==6 and all(type(arg) is str for arg in prefix)
+                and prefix[:3]==('timeout','--signal=TERM','--kill-after=15s')
+                and prefix[4:]==('dotnet','test'), 'native timeout declaration')
+        duration = prefix[3]
+        require(len(duration)<=len(str(limit))+1 and re.fullmatch(r'[1-9][0-9]*s', duration)
+                and int(duration[:-1])<=limit, 'native timeout outside phase limit')
+
+
 def match_observation(item, receipt, start, end):
     require(type(item.start) is type(item.end) is datetime and item.start.utcoffset() is not None
             and item.end.utcoffset() is not None and item.start <= start <= end <= item.end,
@@ -302,7 +324,7 @@ def match_observation(item, receipt, start, end):
                 and canonical(receipt)==canonical(item.parser_receipt),'original parser receipt')
 
 
-def compare(hold, retired, batch, *, later_exclusions):
+def compare(hold, retired, batch, *, later_exclusions, route_seconds=None):
     """Reject replays before a separate review of provenance, workflow, guards, packages and authority."""
     specs, old_raw = plan(hold)
     tracks = json.loads(hold)['executionProjection']['tracks']
@@ -326,5 +348,8 @@ def compare(hold, retired, batch, *, later_exclusions):
         require(SUBJECT_DATE <= item.start, 'phase predates protected source')
         seen.update(ids | {raw})
         compared[name]=raw
+    # Archived report comparison retains its original rejection reasons. A complete
+    # comparison additionally requires the actual timeout prefix for every phase.
+    check_timeouts(hold, route_seconds, {name:item.timeout_prefix for name,item in batch.items()})
     return dict(scope='untrusted-phase-comparison-only', digests=compared, qualification=None,
                 provenanceVerified=False, executionGranted=False, deploymentGranted=False, admissionGranted=False)

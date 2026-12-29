@@ -37,13 +37,14 @@ Every current lane must have its projected suite. The metadata pagination call c
 
 ## Data interface
 
-Use `compare_v1.compare(hold, method, retired, *, later_exclusions, scope, scope_sha256, observations)` only with independently collected private inputs. The first three arguments and `scope` are exact bytes. `retired` is the frozen identifier inventory for the available historical sessions. The 30 prior raw report hashes remain excluded, including the ten files whose bytes were unavailable. Supply any later raw, session and execution exclusions as a frozen set of SHA-256 values. Capture the digest of its sorted array using the prior preflight's canonical JSON.
+Use `compare_v1.compare(hold, method, retired, *, later_exclusions, scope, scope_sha256, observations, route_limits)` only with independently collected private inputs. The first three arguments and `scope` are exact bytes. `retired` is the frozen identifier inventory for the available historical sessions. The 30 prior raw report hashes remain excluded, including the ten files whose bytes were unavailable. Supply any later raw, session and execution exclusions as a frozen set of SHA-256 values. Capture the digest of its sorted array using the prior preflight's canonical JSON.
 
 The caller must authenticate the source, evidence and expected digest independently. The digest of a document supplied alongside that same document cannot establish its origin. Do not create substitute evidence from expected values.
 
 | Input | Required comparison |
 |---|---|
 | `scope_sha256` | Independent SHA-256 for the exact post-run map bytes |
+| `route_limits` | Separate `compare_v1.RouteLimits` containing the reviewed policy digest and a positive integer cap in seconds for each of the ten exact phase names |
 | `scope` | Strict JSON with schema `employee-observation-map-v3`, `trigger` containing event and branch, `context` and `jobs` |
 | `context` | Exact protected subject object, controller commit, policy, projection, execution and later exclusion digests as named in `check_scope` |
 | `jobs` | Exact seven keys from `layout`. Each binds the workflow, run, attempt, job, displayed name, upload step, artifact ID and name, ZIP digest, complete member hash roster, controls and phases |
@@ -58,6 +59,14 @@ Map v3 requires [independent process observations](CONTROL-OBSERVATIONS.md#batch
 Each control entry binds `step`, `member`, `invocationSha256`, `observationSha256` and `original`. A member records `callSha256` from the declaration fingerprint, observed `modules` with their file digests, independent invocation digest, integer exit and individual cases. Each case carries the unmodified reported `id`, the repository-relative declaring file as `source` and one `outcome`. Capture the declaring file independently of the expected case roster. The source must be listed in the measured module digest map. Preserve `__main__` for direct declarations in an entry script. The comparator derives a canonical ID only when the measured file is the exact declared script. Imported and discovery cases must retain their actual module. A test label without its declaring file is incomplete. Only exact declarations with success and zero exit match. Keep the original commands and count checks. An aggregate count alone cannot establish which cases ran.
 
 Each phase binds native `step`, dedicated `trx` path, original parser `receipt` member, `parserStep` and `parserProcessSha256`. Supply the ten `phase_receiver.Observation` values with raw TRX, actual parser output, native exit, parser digest, roster digest, exact filter and independent native start and end. Each control and parser also requires a distinct `Process` with an observed identity digest and timezone-aware start and end. Compare the full measured intervals in UTC. Controls must finish before the first native phase starts. The parser follows its own native phase. Keep the original phase order for both native work and parser replay. A job can parse each report immediately or replay the reports in order after its tests. Parser processes must never overlap each other or a native phase. Each interval must resolve to a single successful command step before upload. The final parser must finish by the first recorded upload digest, even when both steps share a rounded second. This upper bound cannot establish the exact time when upload began.
+
+## Native timeout declarations
+
+The full comparison requires the observed first six command arguments in each `phase_receiver.Observation.timeout_prefix`. Supply a tuple of strings from the actual direct invocation. For example, `('timeout', '--signal=TERM', '--kill-after=15s', '180s', 'dotnet', 'test')` describes a three-minute limit. The duration must use positive whole seconds without leading zeros. The comparison never evaluates shell text.
+
+For each phase the declared duration must fit both the original #125 source limit and the independently reviewed route cap. The route policy digest must match the execution context. Obtain the caps separately from the approved route and authenticate that mapping before using this comparison. A matching digest label cannot prove those values came from the reviewed policy. Neither a default 600-second cap nor a successor grant is included here.
+
+The historical TRX and parser comparison remains available for earlier reports. It cannot establish a timeout from a short elapsed duration or the contents of a workflow. A complete comparison also checks the ten declarations and still returns HOLD. Preserve V3 map and parser receipts as received. Independently verify the whole command, invocation identity, outer deadlines, termination and actual exit before accepting evidence.
 
 ## Reported runtime
 

@@ -19,6 +19,13 @@ class Process:
 
 
 @dataclass(frozen=True)
+class RouteLimits:
+    """Independently reviewed policy identity and per-phase caps in seconds."""
+    policy_sha256: str
+    seconds: dict[str, int]
+
+
+@dataclass(frozen=True)
 class Control:
     """Actual named invocation and, for count-only scripts, the earlier measured original."""
     named: output.Invocation
@@ -386,7 +393,13 @@ def compare_batch(data, review, record, observations):
     return native
 
 
-def compare(hold, method, retired, *, later_exclusions, scope, scope_sha256, observations):
+def checked_route(route_limits, policy_sha256):
+    require(type(route_limits) is RouteLimits and digest(route_limits.policy_sha256)==digest(policy_sha256)
+            and type(route_limits.seconds) is dict, 'route limit policy')
+    return route_limits.seconds.copy()
+
+
+def compare(hold, method, retired, *, later_exclusions, scope, scope_sha256, observations, route_limits=None):
     """A match solely means consistency. It never permits running a test or promoting a subject."""
     try:
         data,review,_,_ = projection(hold,method)
@@ -395,7 +408,8 @@ def compare(hold, method, retired, *, later_exclusions, scope, scope_sha256, obs
                 sha(canonical(sorted(later_exclusions)))==record['context']['laterExclusionsSha256'],
                 'later exclusion inventory')
         native = compare_batch(data,review,record,observations)
-        phase.compare(hold,retired,native,later_exclusions=later_exclusions)
+        caps = checked_route(route_limits, record['context']['policySha256'])
+        phase.compare(hold,retired,native,later_exclusions=later_exclusions,route_seconds=caps)
     except Invalid:
         raise
     except Exception:

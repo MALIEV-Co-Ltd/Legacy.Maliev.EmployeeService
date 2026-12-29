@@ -30,6 +30,79 @@ class Comparison(unittest.TestCase):
         cls.push = trigger.reference_calls(cls.plan,cls.review,'push','main')
         cls.pr = trigger.reference_calls(cls.plan,cls.review,'pull_request','main')
         cls.additional = trigger.additional_calls(cls.plan,cls.review)
+        # Actual retained source declarations only. Do not bind them to a fresh execution.
+        files = reader.unpack(packet['source-main.zip'], source=True)
+        draft = 'review/employee-net11-successor-v3-0934/employee-admission-policy-v1-draft.json'
+        cls.draft_policy = reader.sha(files[draft])
+        reader.require(cls.draft_policy==cls.plan['retainedDraftPolicySha256'], 'prior draft policy')
+        integrated = '.github/workflows/employee-adopted-policy-v1-draft-integration.yml'
+        wrappers = {'historical': packet['112-workflow.source.txt'], 'current': files[integrated]}
+        cls.route, cls.direct = {}, {}
+        for role, raw in wrappers.items():
+            line, = [line for line in raw.decode().splitlines() if 's dotnet test ' in line]
+            cls.route[role] = tuple(line.split()[:6])
+        for name, spec in cls.phases.items():
+            lane = name.split('/')[1]
+            binding = cls.plan['contexts']['focused'][lane]
+            raw = files[binding['path']]
+            reader.require(reader.sha(raw)==binding['sha256'], 'source workflow')
+            line = raw.decode().splitlines()[spec['sourceLine']-1]
+            reader.require(' --filter "'+spec['filter']+'" ' in line, 'native selector')
+            cls.direct[name] = tuple(line.split()[:6])
+
+
+    def test_native_timeout_preserves_source_and_tighter_route_limits(self):
+        # Compare literal source declarations, never claimed command observations.
+        self.assertIsNone(self.plan['newPolicyDigest'])
+        wrappers = {name:self.route[name.split('/')[0]] for name in self.phases}
+        caps = {name:int(command[3][:-1]) for name,command in wrappers.items()}
+        self.assertEqual({600}, set(caps.values()))
+        route = compare.RouteLimits(self.draft_policy, caps)
+        reviewed = compare.checked_route(route, self.plan['retainedDraftPolicySha256'])
+        original = {name:spec['nativeTimeoutSeconds'] for name,spec in self.phases.items()}
+        self.assertEqual(10, len(original))
+        for name,seconds in original.items():
+            self.assertEqual(str(seconds)+'s', self.direct[name][3])
+        native.check_timeouts(self.hold, original, self.direct)
+        # Take the stricter of the two original direct declarations for each phase.
+        bounded = {name:self.direct[name] if seconds<=caps[name] else wrappers[name]
+                   for name,seconds in original.items()}
+        native.check_timeouts(self.hold, reviewed, bounded)
+        self.assertEqual([180,300,300,300,300,540,540,600,600,600],
+                         sorted(int(prefix[3][:-1]) for prefix in bounded.values()))
+        for name,seconds in original.items():
+            with self.subTest(phase=name):
+                if seconds==caps[name]:
+                    native.check_timeouts(self.hold, reviewed, {**bounded,name:wrappers[name]})
+                    continue
+                longer = wrappers[name] if seconds<caps[name] else self.direct[name]
+                with self.assertRaisesRegex(ValueError, 'outside phase limit'):
+                    native.check_timeouts(self.hold, reviewed, {**bounded,name:longer})
+
+    def test_native_timeout_requires_complete_policy_and_canonical_declarations(self):
+        caps = {name:spec['nativeTimeoutSeconds'] for name,spec in self.phases.items()}
+        name = 'current/metadata/reader'
+        route = compare.RouteLimits(self.draft_policy, caps)
+        with self.assertRaisesRegex(ValueError,'route limit policy'):
+            compare.checked_route(route, self.plan['methodAddendumSha256'])
+        with self.assertRaisesRegex(ValueError,'route limit policy'):
+            compare.checked_route(None, self.draft_policy)
+        for wrong in (None, {k:v for k,v in caps.items() if k!=name}, {**caps,'unexpected':600},
+                      {**caps,name:0}, {**caps,name:True}, {**caps,name:180.0}):
+            with self.assertRaises(ValueError):
+                native.check_timeouts(self.hold, wrong, self.direct)
+        for wrong in (None, {k:v for k,v in self.direct.items() if k!=name}, {**self.direct,'extra':()}):
+            with self.assertRaisesRegex(ValueError, 'all ten timeout declarations'):
+                native.check_timeouts(self.hold, caps, wrong)
+        prefix = self.direct[name]
+        for value in ('0s', '0180s', '181s', '180', '3m', '180s\n', '๑๘๐s', True):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                native.check_timeouts(self.hold, caps, {**self.direct,name:prefix[:3]+(value,)+prefix[4:]})
+        for wrong in (None, list(prefix), prefix[:-1], prefix+('extra',),
+                      ('timeout','--signal=KILL')+prefix[2:], prefix[:2]+('--kill-after=30s',)+prefix[3:],
+                      prefix[:-1]+('run',)):
+            with self.assertRaisesRegex(ValueError, 'native timeout declaration'):
+                native.check_timeouts(self.hold, caps, {**self.direct,name:wrong})
 
     def test_preflight_cannot_supply_a_custody_map(self):
         with self.assertRaisesRegex(ValueError,'map shape'):
