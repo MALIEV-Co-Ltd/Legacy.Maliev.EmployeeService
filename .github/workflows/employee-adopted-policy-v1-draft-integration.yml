@@ -113,7 +113,7 @@ jobs:
           "$scanner" dir "$temp/materialized" --redact=100 --gitleaks-ignore-path "$temp/empty.gitleaksignore" --exit-code 1
           printf '%s\n' '{"scope":"full-all-ref-exact-approved-fingerprint-set-and-unexcepted-materialized-scan","beforeFindingCount":13,"afterFindingCount":0,"ownerApprovedExactCount":13,"originalFocusedGateSatisfied":false}' > ../runner-fresh-v4/secret-scan-scope.json
       - name: Set up exact current .NET SDK
-        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
         with:
           dotnet-version: 11.0.100
       - name: Verify source, process census, physical memory and SDK
