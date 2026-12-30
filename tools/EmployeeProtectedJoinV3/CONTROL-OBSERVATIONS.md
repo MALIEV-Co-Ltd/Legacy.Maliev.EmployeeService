@@ -55,3 +55,41 @@ Use the same read-only inputs as the existing comparison, plus the separately re
 python3 -IB -W error tools/EmployeeProtectedJoinV3/test_unittest_output.py "$packet" "$hold" "$transcripts" "$index_sha256"
 python3 -IOB -W error tools/EmployeeProtectedJoinV3/test_unittest_output.py "$packet" "$hold" "$transcripts" "$index_sha256"
 ```
+
+## Repeated source discovery in the original #118 layout
+
+A completed path through the four #118 jobs would also run the original
+26-test dependency discovery inside source verification. Keep this comparison
+separate from the trigger map, its standalone discovery and its verbose
+companion. The original repeated calls print only aggregate results. They
+cannot supply named results or replace any other check.
+
+`projection_slots(plan)` lists the 49 expected calls for this reference
+layout. Prefix each key below with its lane and a slash. Preserve order
+within each lane. Do not project this schedule onto another workflow.
+
+| Original step | Call keys in order |
+| --- | --- |
+| 7 | `controls/source`, `controls/application`, `controls/clean-source`, `controls/lane-source` |
+| 8 | `integration-test/positive` |
+| 11 through 14 | `guard/pre-sdk`, `guard/restore`, `guard/build`, `guard/audit` |
+| 15 | `guard/test-reader` in metadata only, then `guard/test-candidate` in every lane |
+| 16 and 17 | `guard/final`, `verify/source` |
+
+Use `compare_projection_discoveries(hold, method, observations, *, collection_sha256,
+expected_sha256, executables, reserved)` with the original #125 inputs,
+one raw `Invocation` per key, the absolute observed interpreter for each
+lane and a frozen set of other process identity digests. Supply every other
+control and parser identity in that set. Preserve independent records of
+processes, steps, working directories, source, launchers and environment.
+The caller must authenticate these associations and the collection digest.
+
+For each key, use the existing `invocation_digest` with the standalone
+dependency declaration, the context fields `collectionSha256`, `draft`
+(the original #118 head) and `slot` (the full key), the original step number,
+role `count-only` and the observed invocation. Independently retain the
+SHA-256 of the canonical object mapping each key to that digest as
+`expected_sha256`. Recomputing both sides from local observations can
+only check consistency. A matching comparison returns HOLD, zero named
+results and no authority. The comparison creates no executions, restores
+no missing observations and makes no deadline or equivalence decision.

@@ -195,3 +195,57 @@ def compare_control(call, proof, named, *, original=None, source=None):
         raise
     except Exception:
         raise Invalid('invalid local control observation') from None
+
+
+def projection_slots(plan):
+    """Original #118 matrix only. Repeated source checks are not trigger calls."""
+    slots = {}
+    for lane, job in plan['tracks']['current']['jobs'].items():
+        rows = [('controls/source',7), ('controls/application',7), ('controls/clean-source',7),
+                ('controls/lane-source',7), ('integration-test/positive',8)]
+        # The second validation in the negative test refuses its HEAD before projection.
+        steps = {'pre-sdk':11,'restore':12,'build':13,'audit':14,'final':16}
+        for stage in job['stages']:
+            rows.append(('guard/'+stage,15 if stage.startswith('test-') else steps[stage]))
+        rows.append(('verify/source',17))
+        slots.update((lane+'/'+key,step) for key,step in rows)
+    return slots
+
+
+def compare_projection_discoveries(hold, method, observations, *, collection_sha256,
+                                   expected_sha256, executables, reserved):
+    """Check separately observed count streams. Never supply a named case or a workflow result."""
+    from .compare_v1 import digest, invocation_digest
+    from tools.EmployeeProtectedReceiptV2.preflight import canonical
+    try:
+        data,review,_,_ = reference.projection(hold,method)
+        call = reference.additional_calls(data,review)['dependency']
+        slots = projection_slots(data)
+        require(type(observations) is dict and observations.keys()==slots.keys(), 'discovery inventory')
+        require(type(executables) is dict and executables.keys()==data['tracks']['current']['jobs'].keys(),
+                'discovery launchers')
+        require(type(reserved) is frozenset, 'reserved process identities')
+        seen = {digest(identity) for identity in reserved}
+        last, bindings = {}, {}
+        count = 0
+        for key,step in slots.items():
+            lane = key.split('/',1)[0]
+            exe = executables[lane]
+            require(type(exe) is str and PurePosixPath(exe).is_absolute() and PurePosixPath(exe).name
+                    and '\x00' not in exe, 'observed sys.executable')
+            item = observations[key]
+            count += _transcript(call,item,False,exe)
+            proc = item.process
+            require(proc.identity not in seen, 'reused discovery')
+            seen.add(proc.identity)
+            require(lane not in last or last[lane]<=utc_instant(proc.start), 'discovery order')
+            last[lane] = utc_instant(proc.end)
+            context = dict(collectionSha256=digest(collection_sha256),draft=data['originalDraft'],slot=key)
+            bindings[key] = invocation_digest(call,context,step,'count-only',item)
+        require(sha(canonical(bindings))==digest(expected_sha256), 'discovery observation digest')
+    except Invalid:
+        raise
+    except Exception:
+        raise Invalid('invalid discovery observation') from None
+    return dict(status='HOLD',countOnly=count,named=0,observations=len(bindings),
+                executionGranted=False,qualification=None)

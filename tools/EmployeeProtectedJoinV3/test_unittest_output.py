@@ -51,6 +51,8 @@ class Output(unittest.TestCase):
     def setUpClass(cls):
         packet = packet_data(PACKET)
         plan,review,_,_ = trigger.projection(reader.read_file(HOLD,128*1024),packet['method.json'])
+        cls.plan = plan
+        cls.hold, cls.method = reader.read_file(HOLD,128*1024),packet['method.json']
         cls.calls = {}
         extra = trigger.additional_calls(plan,review)
         for batch,event in [('pinned-a','pull_request'),('pinned-push','push'),('current-a','pull_request')]:
@@ -94,6 +96,62 @@ class Output(unittest.TestCase):
     def compare(self,call,named,original,proof=None,batch='pinned-a'):
         return output.compare_control(call,proof if proof is not None else local_rows(named),named,
                                       original=original,source=self.views[batch])
+
+    def test_source_discovery_roles_include_repeated_guard_and_verification_calls(self):
+        slots = output.projection_slots(self.plan)
+        self.assertEqual(49,len(slots))
+        for lane in ('metadata','address','signature','pagination'):
+            rows = [(key.split('/',1)[1],step) for key,step in slots.items()
+                    if key.startswith(lane+'/')]
+            phases = ['reader','candidate'] if lane=='metadata' else ['candidate']
+            self.assertEqual(rows,[
+                ('controls/source',7),('controls/application',7),('controls/clean-source',7),
+                ('controls/lane-source',7),('integration-test/positive',8),('guard/pre-sdk',11),
+                ('guard/restore',12),('guard/build',13),('guard/audit',14),
+                *[('guard/test-'+phase,15) for phase in phases],('guard/final',16),('verify/source',17)])
+        self.assertNotIn('dependency',slots)
+        self.assertEqual(26,len(self.calls['pinned-a']['dependency'].names))
+
+    def test_source_discovery_inventory_never_uses_one_control_as_many(self):
+        _,named,original = self.pair('dependency')
+        slots = output.projection_slots(self.plan)
+        exe = sys.executable
+        # Use the original dot stream as an incomplete synthetic example. No job is created.
+        item = arguments(original)
+        direct = replace(item,command=(exe,)+item.command[1:])
+        reused = dict.fromkeys(slots,direct)
+        options = dict(collection_sha256=reader.sha(original.record),expected_sha256=reader.sha(named.record),
+                       executables=dict.fromkeys(self.plan['tracks']['current']['jobs'],exe),
+                       reserved=frozenset())
+        def check(rows,reason,**change):
+            with self.assertRaisesRegex(ValueError,reason):
+                output.compare_projection_discoveries(self.hold,self.method,rows,**(options|change))
+        check({'dependency':direct},'discovery inventory')
+        check({**reused,'extra':direct},'discovery inventory')
+        check(reused,'reused discovery')
+        check(reused,'reused discovery',reserved=frozenset({direct.process.identity}))
+        check(reused,'discovery launchers',executables={})
+        check(reused,'observed sys.executable',executables=dict.fromkeys(options['executables'],'python3'))
+        first = next(iter(reused))
+        check({**reused,first:item},'observed control command')
+        check({**reused,first:replace(direct,exit_code=False)},'control exit')
+        check({**reused,first:replace(direct,command=direct.command+('-v',))},'observed control command')
+        check({**reused,first:replace(direct,stderr=named.stderr,
+                                      stderr_sha256=reader.sha(named.stderr))},'original count observation')
+
+    def test_source_discoveries_in_a_lane_must_follow_call_order(self):
+        _,named,original = self.pair('dependency')
+        exe = sys.executable
+        item = arguments(original)
+        first = replace(item,command=(exe,)+item.command[1:])
+        rows = dict.fromkeys(output.projection_slots(self.plan),first)
+        second = list(rows)[1]
+        # Distinct synthetic label with overlapping time bounds from the retained interval.
+        rows[second] = replace(first,process=replace(first.process,identity=named.process.identity))
+        with self.assertRaisesRegex(ValueError,'discovery order'):
+            output.compare_projection_discoveries(self.hold,self.method,rows,
+                collection_sha256=reader.sha(original.record),expected_sha256=reader.sha(named.record),
+                executables=dict.fromkeys(self.plan['tracks']['current']['jobs'],exe),reserved=frozenset())
 
     def test_retained_frozen_batches_keep_named_and_count_only_roles_separate(self):
         seen = set()
