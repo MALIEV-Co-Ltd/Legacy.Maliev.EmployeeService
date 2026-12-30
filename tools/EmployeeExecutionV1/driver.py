@@ -150,7 +150,8 @@ class _Job:
                    actual_exit=self.native.actual_exit if self.native else None)
         # The manager must arm the independent watchdog, process-tree containment, persistent attribution and
         # deadline before Popen. The child has no access to controller, journal or manager privileges.
-        with self.lease.supervise(cmd, window) as witness:
+        with self.lease.supervise(cmd, window, piece=piece, view=view,
+                                  actual_exit=self.native.actual_exit if self.native else None) as witness:
             self.log.note('armed', piece.label, argv=cmd.argv, program=str(cmd.program.path),
                           source=cmd.source, executableSha256=cmd.program.sha256, cwd=str(cmd.cwd))
             child = _child(cmd, window, self.log.failed)
@@ -232,7 +233,8 @@ class _Job:
             return _digest(lease.verify_control(row, identity, window))
         if label == 'pre-sdk':
             _digest(lease.verify_controls_and_prepare_tools(window))
-            return self.guard('pre-sdk', window)
+            self.guard('pre-sdk', window)
+            return _digest(lease.verify_sdk_version(window))
         if label.startswith('guard/'):
             op = label[len('guard/'):]
             return self.guard('test-' + op.rsplit('/', 1)[1] if op in self.phases else op, window)
