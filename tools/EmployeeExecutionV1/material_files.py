@@ -196,6 +196,50 @@ class OwnedTree:
                 with self._parent(path) as (fd, name):
                     os.rmdir(name, dir_fd=fd)
 
+    def preparation_layout(self, additions=()):
+        """Existing source directories must survive. Only parents of new test paths gain entries."""
+        self._root()
+        if self.reserved:
+            fd = p.directory(self.root / self.reserved)
+            try:
+                p.require(not os.listdir(fd), 'preparation wrote to reserved scratch')
+            finally:
+                os.close(fd)
+        folders = _dirs(self.files)
+        expanded = {next(str(d) for d in PurePosixPath(relative(name)).parents if str(d) in folders)
+                    for name in additions}
+        identities = {}
+        for name in folders:
+            fd = p.directory(self.root / name)
+            try:
+                stamp = stable(os.fstat(fd))
+                identities[name] = stamp[:3] if name in expanded else stamp
+            finally:
+                os.close(fd)
+        return identities
+
+    def accept_test_overlay(self, prefix, prior, following):
+        """Adopt only the original verified writes made by the supervised preparation command."""
+        self._root()
+        base = relative(prefix) + '/'
+        p.require(prior.keys() <= following.keys() and
+                  {n[len(base):]:v for n,v in self.files.items() if n.startswith(base)} == prior,
+                  'baseline file set or preimage')
+        changed = {base + relative(n):result for n,result in following.items() if prior.get(n) != result}
+        p.require(changed and all(n.startswith(base + p.SERVICE + 'Tests/') for n in changed),
+                  'non-test preparation write')
+        intended = self.files | changed
+        contents, locked, output = inspect(self.root, intended, reserved=self.reserved)
+        p.require(not output and contents == intended, 'unexpected preparation result')
+        for n,identity in self.expected.items():
+            # Only the metadata project is overwritten in place. A replacement is never necessary.
+            p.require(locked[n][:4] == identity[:4] if n in changed else locked[n] == identity,
+                      'unchanged input or original project replaced')
+        p.require(all(stat.S_IMODE(locked[n][2]) == 0o600 for n in changed),
+                  'non-private preparation output')
+        self._root()
+        self.files, self.expected = intended, locked
+
     def clean(self, allowed, recorded):
         p.require(self.check(allowed) == recorded, 'generated inventory drift')
         for path, row in sorted(recorded.items(), key=lambda item:-item[0].count('/')):

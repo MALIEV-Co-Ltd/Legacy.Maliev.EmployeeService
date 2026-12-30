@@ -3,6 +3,7 @@
 No subject module, job, process, scanner or Git command is launched here. Actual Git,
 process and service custody remain external. Each result is a source observation only.
 """
+from copy import deepcopy
 from time import monotonic_ns
 
 from tools.EmployeeProtectedReceiptV2 import preflight as p
@@ -91,13 +92,21 @@ class SourceMaterial:
         self._outputs = False
         self._last = 0
         self._sealed = None
+        self._pending_preparation = None
 
     @property
     def observations(self):
         """Canonical local source records. Retain them separately from execution and original gate evidence."""
         return tuple(self._observations)
 
+    def _check_preparation_layout(self):
+        if self._pending_preparation is not None:
+            for key, (added, before) in self._pending_preparation.items():
+                p.require(self._trees[key].preparation_layout(added) == before,
+                          'preparation replaced or changed an existing directory or entry')
+
     def _snapshot(self):
+        self._check_preparation_layout()
         return {key:tree.check(self._allowed[key] if self._outputs else ()) for key, tree in self._trees.items()}
 
     def _record(self, label, outputs, details):
@@ -134,21 +143,48 @@ class SourceMaterial:
         return dict(parserRows=len(parser), peerRows=len(src.peers[self._role]),
                     protectedDeltaApplied=self._role == 'current', originalSourceRefusalsPreserved=True)
 
-    def _prepare(self):
-        records = {}
+    def _prepare(self, supervisor, window):
+        records, receipts = {}, set()
+        inputs = self._source.historical, self._source.history
+        historical, history = deepcopy(inputs) if supervisor is not None else inputs
         for lane in LANES:
             root, folder = self._baselines[lane]
-            originals, prepared = self._source.historical[lane]
-            contract = self._source.history[lane]
+            originals, prepared = historical[lane]
+            contract = history[lane]
             self._transition(root, folder, {}, originals, lane + '-original')
             self._snapshot()
-            self._transition(root, folder, originals, prepared, lane + '-tests')
+            if supervisor is None:
+                # Source-only comparison and rollback. No original process or preparation receipt.
+                self._transition(root, folder, originals, prepared, lane + '-tests')
+            else:
+                additions = tuple(folder + '/' + n for n in prepared.keys() - originals.keys())
+                pending = {}
+                for key, tree in self._trees.items():
+                    added = additions if root == key else ()
+                    pending[key] = added, tree.preparation_layout(added)
+                self._pending_preparation = pending
+                _within(window)
+                receipt = supervisor.apply(self, lane, window)
+                self._check_preparation_layout()
+                p.require((self._source.historical, self._source.history) == (historical, history),
+                          'historical source changed during preparation')
+                self._trees[root].accept_test_overlay(folder, originals, prepared)
+                self._pending_preparation = None
+                self._history.append((root, folder, originals, prepared, lane + '-tests'))
             self._snapshot()
             records[lane] = dict(originalFiles=len(originals), preparedFiles=len(prepared),
                                  commit=contract['gitCommit'], tree=contract['tree'],
                                  originalInventorySha256=contract['gitInventorySHA256'],
                                  overlay=sorted(contract['overlay']),
                                  preparedInventorySha256=history_digest(prepared, contract))
+            if supervisor is not None:
+                _within(window)
+                p.require(records[lane]['preparedInventorySha256'] == contract['preparedInventorySha256'],
+                          'original prepared inventory changed')
+                value = digest_field(receipt)
+                p.require(value not in receipts, 'reused historical preparation process')
+                receipts.add(value)
+                records[lane]['originalProcessSha256'] = value
         return records
 
     def _select(self):
@@ -183,7 +219,7 @@ class SourceMaterial:
         p.require(all(not tree.files for tree in self._trees.values()), 'unreleased source files')
         return steps
 
-    def _act(self, label, window):
+    def _act(self, label, window, *, supervisor=None):
         p.require(not self._poisoned, 'prior materialization refusal')
         self._poisoned = True
         _within(window)
@@ -194,7 +230,7 @@ class SourceMaterial:
         if label == 'acquire':
             details = self._start()
         elif label == ACTIONS[0]:
-            details = self._prepare()
+            details = self._prepare(supervisor, window)
         elif label == ACTIONS[1]:
             self._select()
             details = self._service(0)
@@ -230,6 +266,10 @@ class SourceMaterial:
             self._poisoned = True
             raise p.Invalid('required source guard')
         return self._act('guard/' + stage, window)
+
+    def prepare_originals(self, supervisor, window):
+        p.require(supervisor is not None and self._role == 'historical', 'original command owner')
+        return self._act(ACTIONS[0], window, supervisor=supervisor)
 
     def verify_action(self, label, window):
         if type(label) is not str or (label not in (*ACTIONS, RECHECK) and not label.startswith('inspect/')):

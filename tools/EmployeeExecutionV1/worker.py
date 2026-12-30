@@ -118,6 +118,9 @@ class _BoundMaterial:
     def verify_pristine(self, window):
         return self._advance('acquire', window, self._source.verify_pristine)
 
+    def prepare_originals(self, supervisor, window):
+        return self._advance(ACTIONS[0], window, self._source.prepare_originals, supervisor)
+
     def verify_action(self, label, window):
         return self._advance(label, window, self._source.verify_action, label)
 

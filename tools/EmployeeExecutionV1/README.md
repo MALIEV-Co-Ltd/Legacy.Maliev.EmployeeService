@@ -20,3 +20,18 @@ Use the private test environment's separate read-only controller, request, seale
 * `test_control_custody.py` covers all four reference requests, original closed inputs, temporary scopes and failure paths. Use the no-child test harness.
 * With the sealed fixture views mounted, run `python3 -IBS -Werror /controller/tools/EmployeeSdkV1/test_sdk.py current`, then repeat with `integrated` and `claims` in their respective isolated harnesses. Repeat under optimization and with both supported Python versions. Confirm the SDK inventory and package claims are identical across runs. These modes never launch .NET.
 * Preserve the exact restored Git tree in the rollback check. An approved rollback on a shared branch must use a new reviewed change. Do not rewrite the existing draft or repin downstream services.
+
+## Original historical preparations
+
+The source-only `verify_action` comparison projects the historical test files locally. It provides no process evidence. A separately reviewed worker must instead call `prepare_originals(supervisor, window)` during the one eight-second `prepare-and-verify-three` operation. Current jobs have no such operation.
+
+* Run the original predecessor scripts in metadata, address and signature order. The independently controlled supervisor owns the exact command, source, placement, allowed writes and process observation. Its `apply(source, lane, window)` must preserve each original stdout stream and return its independently verified process receipt digest. Never derive that digest from a reconstructed report.
+* Keep the three process receipts distinct. The source comparison verifies every resulting byte and retained file identity. The metadata test project must be written in place. Preserve the original 166, 177 and 187 prepared paths respectively. Only the test-only overlay can enter the verified rollback history. Leave uncertain writes for independent recovery.
+* Confirm the last original process as predecessor of the first historical control. The control receipt list starts separately. The upload owner must reread the three original preparations in the same upload window and verify the original contents against the pinned contract. A local comparison cannot authorize the host, satisfy a focused check or grant a release.
+
+For isolated material tests, use the authenticated source fixtures, an empty temporary area and separate read-only controller and input mounts. In the existing disconnected harness run the following with Python 3.12 and 3.13 and repeat with optimization.
+
+    python3 -IBS -Werror /controller/tools/EmployeeExecutionV1/test_material.py /vault/proposal.json /vault/inputs /vault/hold /retained
+    python3 -IBS -Werror /controller/tools/EmployeeExecutionV1/test_preparations.py /vault/proposal.json /vault/inputs /vault/hold /retained
+
+The two tests use synthetic writes. They do not start original commands or a .NET process. The host comparison, process retention and independent validation require separate evidence.
