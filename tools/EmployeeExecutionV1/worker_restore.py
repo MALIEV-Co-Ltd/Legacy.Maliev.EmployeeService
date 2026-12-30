@@ -140,7 +140,58 @@ def _references(readers, historical):
             for k,v in readers.graph['packageEvidence']['entries'].items() if v['role'] == 'resolved'}
 
 
-def _check(readers, key, assets, roots, package_source, window, *, physical):
+def _current_mapping(raw, project, reference, layout):
+    """Bind a fresh protected restore to its own roots and all fields of the #125 isolated graph."""
+    # Compare a separate decoded object. Keep the original physical bytes, checks and receipt unchanged.
+    row = p.decode(raw)
+    restore = row['project']['restore']
+    retained = Path('/job/Legacy.Maliev.EmployeeService')
+    earlier = projects(retained, retained / '.dependencies')
+    actual = projects(layout.build, layout.dependency)
+    current, prior = actual[project], earlier[project]
+
+    def compare(record, field, fresh, previous):
+        p.same(record[field], fresh, 'unexpected fresh restore path')
+        record[field] = previous
+
+    for field in ('projectPath', 'projectUniqueName'):
+        compare(restore, field, str(current), str(prior))
+    compare(restore, 'outputPath', str(current.parent / 'obj') + '/', str(prior.parent / 'obj') + '/')
+    compare(restore, 'packagesPath', str(layout.packages), '/job/packages')
+    compare(row, 'packageFolders', {str(layout.packages):{}}, {'/job/packages':{}})
+
+    # The retained peers lived below the service. Each fresh peer is in a sibling repository and
+    # therefore inherits its own NuGet source and the isolated job profile only.
+    previous = [str(retained / 'nuget.config'), '/job/home/.nuget/NuGet/NuGet.Config']
+    root = layout.build
+    if project not in SERVICES:
+        root = layout.dependency / project
+        previous.insert(0, str(retained / '.dependencies' / project / 'nuget.config'))
+    configs = [str(root / 'nuget.config'), str(layout.home / '.nuget/NuGet/NuGet.Config')]
+    compare(restore, 'configFilePaths', configs, previous)
+    graph = 'sdk/11.0.100/PortableRuntimeIdentifierGraph.json'
+    for data in row['project']['frameworks'].values():
+        compare(data, 'runtimeIdentifierGraphPath', str(layout.dotnet.path.parent / graph), '/sdk/' + graph)
+
+    lookup = {str(path):name for name,path in actual.items()}
+    for target in restore['frameworks'].values():
+        refs = {}
+        for path, value in target['projectReferences'].items():
+            p.require(path in lookup and value == {'projectPath':path}, 'fresh project reference')
+            old = str(earlier[lookup[path]])
+            refs[old] = {'projectPath':old}
+        target['projectReferences'] = refs
+    for name, entry in row['libraries'].items():
+        if entry['type'] == 'project':
+            peer = name.partition('/')[0]
+            p.require(peer in actual, 'unknown fresh project')
+            for field in ('path', 'msbuildProject'):
+                compare(entry, field, os.path.relpath(actual[peer], current.parent),
+                        os.path.relpath(earlier[peer], prior.parent))
+    p.require(digest(row) == reference['normalized'], 'protected restore differs from retained graph')
+
+
+def _check(readers, key, assets, roots, package_source, window, *, physical, layout=None):
     _within(window)
     role, lane = key.split('/')
     historical = role == 'historical'
@@ -153,7 +204,10 @@ def _check(readers, key, assets, roots, package_source, window, *, physical):
             reference = readers.history['packageReconstruction']['lanes'][lane]['projected'][ROLES[name]]
         else:
             reference = readers.graph['protectedLocalGraph'][name]
-            if not physical:
+            if physical:
+                p.require(layout is not None, 'fresh layout required')
+                _current_mapping(assets[name], name, reference, layout)
+            else:
                 p.require(p.sha(assets[name]) == reference['isolatedAssets'] and
                           digest(p.decode(assets[name])) == reference['normalized'], 'prior isolated assets')
         items = _check_assets(assets[name], name, *roots, reference, historical, selected, refs)
@@ -191,4 +245,4 @@ def prior_assets(readers, assets, packages, window):
 def fresh_assets(readers, key, layout, window):
     paths = projects(layout.build, layout.dependency)
     files = {k:p.read_file(path.parent / 'obj/project.assets.json', 16*p.MIB) for k,path in paths.items()}
-    return _check(readers, key, files, (paths, layout.packages), layout.packages, window, physical=True)
+    return _check(readers, key, files, (paths, layout.packages), layout.packages, window, physical=True, layout=layout)
