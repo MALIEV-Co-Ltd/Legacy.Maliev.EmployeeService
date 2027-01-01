@@ -89,8 +89,8 @@ public sealed class EmployeeRepository(EmployeeDbContext dbContext, TimeProvider
         query = sort switch
         {
             EmployeeSortType.EmployeeId_Descending => query.OrderByDescending(value => value.Id),
-            EmployeeSortType.EmployeeEmail_Ascending => query.OrderBy(value => value.Email),
-            EmployeeSortType.EmployeeEmail_Descending => query.OrderByDescending(value => value.Email),
+            EmployeeSortType.EmployeeEmail_Ascending => query.OrderBy(value => value.Email).ThenBy(value => value.Id),
+            EmployeeSortType.EmployeeEmail_Descending => query.OrderByDescending(value => value.Email).ThenByDescending(value => value.Id),
             _ => query.OrderBy(value => value.Id),
         };
 

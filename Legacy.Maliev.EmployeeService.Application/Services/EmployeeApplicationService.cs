@@ -16,23 +16,21 @@ public sealed class EmployeeApplicationService(
         try { result = await repository.UpdateHomeAddressIfMatchAsync(id, request, employeeVersion, addressVersion, cancellationToken); }
         catch (EmployeeHomeAddressCanceledException exception)
         {
-            try { await InvalidateEmployeesAsync(exception.AffectedEmployeeIds, CancellationToken.None); }
-            catch (Exception) { }
+            await InvalidateEmployeesAsync(exception.AffectedEmployeeIds);
             throw;
         }
         catch (EmployeeHomeAddressUncertainException exception)
         {
-            await InvalidateEmployeesAsync(exception.AffectedEmployeeIds, CancellationToken.None);
+            await InvalidateEmployeesAsync(exception.AffectedEmployeeIds);
             throw;
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
-            try { await cache.RemoveAsync(id, CancellationToken.None); }
-            catch (Exception) { }
+            await TryInvalidateEmployeeAsync(id);
             throw;
         }
         if (result.Outcome == EmployeeEditOutcome.Updated)
-            await InvalidateEmployeesAsync(result.AffectedEmployeeIds!, CancellationToken.None);
+            await InvalidateEmployeesAsync(result.AffectedEmployeeIds!);
         return result;
     }
 
@@ -57,7 +55,7 @@ public sealed class EmployeeApplicationService(
         var updated = await repository.UpdateEmployeeAsync(id, request, cancellationToken);
         if (updated)
         {
-            await cache.RemoveAsync(id, cancellationToken);
+            await TryInvalidateEmployeeAsync(id);
         }
 
         return updated;
@@ -71,11 +69,10 @@ public sealed class EmployeeApplicationService(
         catch (Exception exception) when (exception is EmployeeEditUncertainException ||
             exception is OperationCanceledException && cancellationToken.IsCancellationRequested)
         {
-            try { await cache.RemoveAsync(id, CancellationToken.None); }
-            catch (Exception) when (exception is OperationCanceledException) { }
+            await TryInvalidateEmployeeAsync(id);
             throw;
         }
-        if (result.Outcome == EmployeeEditOutcome.Updated) await cache.RemoveAsync(id, CancellationToken.None);
+        if (result.Outcome == EmployeeEditOutcome.Updated) await TryInvalidateEmployeeAsync(id);
         return result;
     }
 
@@ -85,7 +82,7 @@ public sealed class EmployeeApplicationService(
         var updated = await repository.UpdateSelfProfileAsync(id, request, cancellationToken);
         if (updated)
         {
-            await cache.RemoveAsync(id, cancellationToken);
+            await TryInvalidateEmployeeAsync(id);
         }
 
         return updated;
@@ -97,7 +94,7 @@ public sealed class EmployeeApplicationService(
         var deleted = await repository.DeleteEmployeeAsync(id, cancellationToken);
         if (deleted)
         {
-            await cache.RemoveAsync(id, cancellationToken);
+            await TryInvalidateEmployeeAsync(id);
         }
 
         return deleted;
@@ -121,7 +118,7 @@ public sealed class EmployeeApplicationService(
         var updated = await repository.UpdateAddressAsync(id, request, cancellationToken);
         if (updated)
         {
-            await InvalidateEmployeesAsync(employeeIds, cancellationToken);
+            await InvalidateEmployeesAsync(employeeIds);
         }
 
         return updated;
@@ -136,11 +133,10 @@ public sealed class EmployeeApplicationService(
         catch (Exception exception) when (exception is EmployeeEditUncertainException ||
             exception is OperationCanceledException && cancellationToken.IsCancellationRequested)
         {
-            try { await InvalidateEmployeesAsync(employeeIds, CancellationToken.None); }
-            catch (Exception) when (exception is OperationCanceledException) { }
+            await InvalidateEmployeesAsync(employeeIds);
             throw;
         }
-        if (result.Outcome == EmployeeEditOutcome.Updated) await InvalidateEmployeesAsync(employeeIds, CancellationToken.None);
+        if (result.Outcome == EmployeeEditOutcome.Updated) await InvalidateEmployeesAsync(employeeIds);
         return result;
     }
 
@@ -151,7 +147,7 @@ public sealed class EmployeeApplicationService(
         var deleted = await repository.DeleteAddressAsync(id, cancellationToken);
         if (deleted)
         {
-            await InvalidateEmployeesAsync(employeeIds, cancellationToken);
+            await InvalidateEmployeesAsync(employeeIds);
         }
 
         return deleted;
@@ -175,7 +171,7 @@ public sealed class EmployeeApplicationService(
         var updated = await repository.UpdateRoleAsync(id, request, cancellationToken);
         if (updated)
         {
-            await InvalidateEmployeesAsync(employeeIds, cancellationToken);
+            await InvalidateEmployeesAsync(employeeIds);
         }
 
         return updated;
@@ -188,7 +184,7 @@ public sealed class EmployeeApplicationService(
         var deleted = await repository.DeleteRoleAsync(id, cancellationToken);
         if (deleted)
         {
-            await InvalidateEmployeesAsync(employeeIds, cancellationToken);
+            await InvalidateEmployeesAsync(employeeIds);
         }
 
         return deleted;
@@ -214,6 +210,19 @@ public sealed class EmployeeApplicationService(
     public Task<bool> DeleteSignatureAsync(int employeeId, CancellationToken cancellationToken) =>
         repository.DeleteSignatureAsync(employeeId, cancellationToken);
 
-    private Task InvalidateEmployeesAsync(IReadOnlyList<int> employeeIds, CancellationToken cancellationToken) =>
-        Task.WhenAll(employeeIds.Select(employeeId => cache.RemoveAsync(employeeId, cancellationToken)));
+    private Task InvalidateEmployeesAsync(IReadOnlyList<int> employeeIds) =>
+        Task.WhenAll(employeeIds.Select(TryInvalidateEmployeeAsync));
+
+    private async Task TryInvalidateEmployeeAsync(int employeeId)
+    {
+        // The write may already be committed. Keep cleanup independent of the request.
+        try
+        {
+            await cache.RemoveAsync(employeeId, CancellationToken.None);
+        }
+        catch (Exception)
+        {
+            // The cache adapter logs outages. Preserve the write outcome and continue with other keys.
+        }
+    }
 }

@@ -28,7 +28,7 @@ public sealed class DistributedEmployeeCache(IDistributedCache cache, ILogger<Di
             var bytes = await cache.GetAsync(Key(id), cancellationToken);
             return bytes is null ? null : JsonSerializer.Deserialize<EmployeeResponse>(bytes, JsonOptions);
         }
-        catch (Exception exception) when (exception is not OperationCanceledException)
+        catch (Exception exception) when (IsCacheFailure(exception, cancellationToken))
         {
             logger.LogWarning(exception, "Employee cache read failed; using PostgreSQL");
             return null;
@@ -42,7 +42,7 @@ public sealed class DistributedEmployeeCache(IDistributedCache cache, ILogger<Di
         {
             await cache.SetAsync(Key(employee.Id), JsonSerializer.SerializeToUtf8Bytes(employee, JsonOptions), EntryOptions, cancellationToken);
         }
-        catch (Exception exception) when (exception is not OperationCanceledException)
+        catch (Exception exception) when (IsCacheFailure(exception, cancellationToken))
         {
             logger.LogWarning(exception, "Employee cache write failed; continuing without cache");
         }
@@ -55,11 +55,15 @@ public sealed class DistributedEmployeeCache(IDistributedCache cache, ILogger<Di
         {
             await cache.RemoveAsync(Key(id), cancellationToken);
         }
-        catch (Exception exception) when (exception is not OperationCanceledException)
+        catch (Exception exception) when (IsCacheFailure(exception, cancellationToken))
         {
             logger.LogWarning(exception, "Employee cache invalidation failed");
         }
     }
+
+    // A provider can cancel its own work even when the caller is still active.
+    private static bool IsCacheFailure(Exception exception, CancellationToken cancellationToken) =>
+        exception is not OperationCanceledException || !cancellationToken.IsCancellationRequested;
 
     private static string Key(int id) => $"employee:{id}";
 }

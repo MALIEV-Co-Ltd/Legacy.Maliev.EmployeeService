@@ -280,13 +280,8 @@ public sealed class NullablePhoneFixture : IAsyncLifetime
 
     /// <summary>Disposes the host, both synthetic signing keys, and the fixture PostgreSQL container.</summary>
     /// <returns>A task that completes after fixture-owned host, key, and database resources are disposed.</returns>
-    public async Task DisposeAsync()
-    {
-        if (Factory is not null) await Factory.DisposeAsync();
-        rsa.Dispose();
-        otherRsa.Dispose();
-        await postgres.DisposeAsync();
-    }
+    public Task DisposeAsync() =>
+        EmployeeFixtureCleanup.DisposeAsync(Factory, rsa, otherRsa, redis: null, postgres);
 
     /// <summary>Creates an anonymous or controlled signed client for self-profile and employee-read requests.</summary>
     /// <param name="authority">The client scenario: valid, anonymous, expired, wrong-signature, or missing-permission.</param>

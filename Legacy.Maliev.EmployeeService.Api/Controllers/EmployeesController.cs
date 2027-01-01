@@ -18,7 +18,7 @@ public sealed class EmployeesController(IEmployeeService service) : ControllerBa
     [RequirePermission(EmployeePermissions.EmployeesCreate)]
     public async Task<IActionResult> CreateEmployeeAsync(UpsertEmployeeRequest item, CancellationToken cancellationToken)
     {
-        if (!Valid(item)) return BadRequest("Employee data is required");
+        if (item is null || !Valid(item)) return BadRequest("Employee data is required");
         var employee = await service.CreateEmployeeAsync(item, cancellationToken);
         return CreatedAtRoute("GetEmployee", new { employeeId = employee.Id }, employee);
     }
@@ -74,7 +74,7 @@ public sealed class EmployeesController(IEmployeeService service) : ControllerBa
     [RequirePermission(EmployeePermissions.EmployeesUpdate, ResourcePathTemplate = "/employees/{id}")]
     public async Task<ActionResult> UpdateEmployeeAsync(int id, UpsertEmployeeRequest item, CancellationToken cancellationToken)
     {
-        if (!Valid(item)) return BadRequest();
+        if (item is null || !Valid(item)) return BadRequest();
         return await service.UpdateEmployeeAsync(id, item, cancellationToken) ? NoContent() : NotFound();
     }
 

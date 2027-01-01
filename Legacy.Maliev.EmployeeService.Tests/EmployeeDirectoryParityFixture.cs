@@ -53,14 +53,8 @@ public sealed class EmployeeDirectoryParityFixture : IAsyncLifetime
 
     /// <summary>Disposes the host, signing keys, Redis container, and PostgreSQL container owned by this fixture.</summary>
     /// <returns>A task that completes after all fixture-owned disposable resources have been released.</returns>
-    public async Task DisposeAsync()
-    {
-        if (Factory is not null) await Factory.DisposeAsync();
-        rsa.Dispose();
-        otherRsa.Dispose();
-        await redis.DisposeAsync();
-        await postgres.DisposeAsync();
-    }
+    public Task DisposeAsync() =>
+        EmployeeFixtureCleanup.DisposeAsync(Factory, rsa, otherRsa, redis, postgres);
 
     /// <summary>Creates a directory HTTP client with a signed permission token or the selected authentication failure scenario.</summary>
     /// <param name="authority">The valid, anonymous, expired, missing-permission, or wrong-signature scenario used to construct the client token.</param>
