@@ -399,6 +399,10 @@ class ProcessCustody:
             expected = self._expect(command,window,piece,actual_exit,view)
             with self.host.observe(expected,window) as armed:
                 witness = _Witness(self,armed,expected)
+                # The host may wait for isolation. Recheck the live inputs and any intervening
+                # refusal before handing the command to the caller, still inside this window.
+                require(self._expect(command,window,piece,actual_exit,view)==expected and not self._held,
+                        'operation changed while arming')
                 _window(piece,window)
                 try:
                     yield witness

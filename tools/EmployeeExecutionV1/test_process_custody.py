@@ -325,6 +325,34 @@ class Custody(unittest.TestCase):
             self.assertFalse(host.seen)
             self.assertEqual(len(host.failed),1)
 
+    def test_changes_while_arming_never_reach_dispatch(self):
+        for change in ('compiler','scratch','module','interrupted'):
+            host,unit=self.pair()
+            slot=window(self.first)
+
+            def prepare(armed):
+                if change=='module':
+                    (self.cmd.cwd/self.cmd.argv[2]).write_bytes(b'changed in synthetic fixture')
+                elif change=='interrupted':
+                    with self.assertRaises(Held):
+                        with unit.supervise(self.cmd,slot,piece=self.first):
+                            self.fail('concurrent operation reached dispatch')
+                else:
+                    root=getattr(self.layout,change)
+                    root.rename(self.root/('prior-'+change))
+                    root.mkdir(mode=0o700)
+                return armed
+
+            host.arm_transform=prepare
+            with self.subTest(change=change),self.assertRaises(Held):
+                with unit.supervise(self.cmd,slot,piece=self.first):
+                    self.fail('changed operation reached dispatch')
+            self.assertEqual(len(host.failed),1)
+            self.assertFalse(host.saved)
+            self.assertFalse(unit.complete)
+            if change=='module':
+                inputs(self.layout,self.plan,self.key)
+
     def test_original_file_and_root_cannot_change_during_observation(self):
         for drift in ('file','root'):
             host,unit=self.pair()
