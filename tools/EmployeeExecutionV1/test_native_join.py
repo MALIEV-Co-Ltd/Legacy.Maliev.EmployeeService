@@ -673,6 +673,20 @@ class Native(unittest.TestCase):
                 with self.assertRaisesRegex(Held,reason):
                     f.next()
 
+    def test_historical_failure_requires_the_observed_vstest_exit(self):
+        for key in ('historical/address','historical/metadata','historical/signature'):
+            with self.subTest(job=key):
+                f = self.ready(key)
+                for _ in f.job['phases'][:-1]:
+                    f.next()  # Preserve the successful characterizer where required.
+                def successful_vstest(tasks):
+                    tasks[2]['status'] = 0
+                    return tasks
+                f.adjust_tasks = successful_vstest
+                with self.assertRaisesRegex(Held,'unexpected native helper exit'):
+                    f.next()
+                self.assertFalse(f.join.complete)
+
     def test_original_process_receipt_and_captured_input_bindings(self):
         for field in ('build_receipt','native_receipt','parser_receipt','parser','native'):
             with self.subTest(field=field):

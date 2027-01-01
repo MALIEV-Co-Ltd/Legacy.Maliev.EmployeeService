@@ -249,8 +249,9 @@ def _images(worker, measured, expected, observed, sdk, exit_code):
             require(lineage[parent], 'unexpected testhost lineage')
     for proof, task in by_proof.items():
         sha(proof)
-        require(type(task['status']) is int and
-                (task['status'] == 0 or proof in (runner, owners[0]) and task['status'] == exit_code),
+        # A historical failure must come from VSTest, not just the surrounding CLI.
+        expected_status = exit_code if proof in (runner, owners[0]) else 0
+        require(type(task['status']) is int and task['status'] == expected_status,
                 'unexpected native helper exit')
     return assembly
 
