@@ -304,9 +304,14 @@ def compare(expected, arm, process, report):
         proofs.add(task.provenance_sha256)
     require(report.coverage_sha256==task_digest(report.tasks), 'incomplete kernel projection')
     if command.delegate is not None:
-        require(any(task.parent==(process.pid,process.kernel_start_ticks) and task.executable==command.delegate
-                    and task.image==expected.delegate_image for task in report.tasks[1:]),
-                'missing bound delegate under timeout')
+        direct = [task for task in report.tasks[1:] if task.parent==(process.pid,process.kernel_start_ticks)]
+        require(len(direct)==1 and direct[0].executable==command.delegate
+                and direct[0].image==expected.delegate_image, 'expected one bound delegate under timeout')
+        # Only 0 and 1 can qualify. GNU timeout waits for the command and propagates
+        # its status in both cases. Other wrapper exits retain their own failure evidence.
+        if process.actual_exit in (0,1):
+            require(direct[0].status==process.actual_exit and direct[0].exited_ns<=report.tasks[0].exited_ns,
+                    'timeout result disagrees with delegated command')
     return frozenset(tasks),frozenset(proofs)
 
 

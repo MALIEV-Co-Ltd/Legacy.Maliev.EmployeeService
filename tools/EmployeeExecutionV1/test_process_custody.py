@@ -431,6 +431,24 @@ class Custody(unittest.TestCase):
         with self.assertRaises(Held):
             c.compare(expected,active,proc,replace(obs,tasks=changed,coverage_sha256=coverage(changed)))
 
+        # GNU timeout waits for one command. Preserve both successful and classified
+        # failing results, and permit helpers launched by the delegated command.
+        helper=replace(nested,pid=nested.pid+1,parent=(nested.pid,nested.birth_ticks),
+                       provenance_sha256=h('testhost'))
+        for code in (0,1):
+            family=(replace(root,status=code),replace(nested,status=code),helper)
+            c.compare(expected,active,replace(proc,actual_exit=code),
+                      replace(obs,tasks=family,coverage_sha256=coverage(family)))
+        for reason,rows in (
+            ('failed delegate',(root,replace(nested,status=1))),
+            ('unattributed failure',(replace(root,status=1),nested)),
+            ('delegate outlived timeout',(root,replace(nested,exited_ns=root.exited_ns+1))),
+            ('two immediate children',(root,nested,replace(helper,parent=nested.parent))),
+        ):
+            with self.subTest(reason=reason),self.assertRaises(Held):
+                c.compare(expected,active,replace(proc,actual_exit=rows[0].status),
+                          replace(obs,tasks=rows,closed_ns=monotonic_ns(),coverage_sha256=coverage(rows)))
+
     def test_real_unprivileged_fixed_child_has_the_observed_image_birth_and_streams(self):
         # This isolated child has no subject path, SDK, authority, network or external inputs.
         # Inspect only the pid written by this child, within the fresh test PID namespace.
