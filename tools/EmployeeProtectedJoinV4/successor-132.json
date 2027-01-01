@@ -1,0 +1,409 @@
+{
+  "references": {
+    "pull_request/develop": {
+      "controls": {
+        "additionalCaseOccurrences": 44,
+        "originalCaseOccurrences": 290,
+        "originalDistinctDeclarations": 212,
+        "pagination": {
+          "metadata/63/pagination": "current/metadata",
+          "pagination/51/pagination": "current/pagination"
+        },
+        "plannedProcesses": 16,
+        "suiteCalls": 12
+      },
+      "proposed": {
+        "actionsSha256": "a2cfbf3ae5bc8e43c4f10ea8ef8084d08a481fba914ecac54127010282243012",
+        "changedSources": 21,
+        "changedSourcesSha256": "aa4b43f078f724ca66f0b1326b08766cac0ca7b0f8b0348aca7073bbddf44edb",
+        "commandCount": 57,
+        "profileSha256": "af7560d620d04e06be0a0614d15e070323245a9965f6035fcb8290a0a6ef69d5",
+        "selectedPlanSha256": "c6e16b8a6886568e2ee009e897ae77b11308d413cbef31f7d57b9578f76e7250"
+      },
+      "reference": "pull_request/develop",
+      "requestSha256": "6a1c22293fce65c0e6e28e92eb3e543beb21216b8b8045d70da63dd248d1081d",
+      "retained": {
+        "actionsSha256": "49d432928212575c897be7010c37b52fb1bc02197547beaf2a6aaa6ffbe25423",
+        "canonicalRequestSha256": "ac452944f1b6455faeb63f59762aeb202b1dc8d1ce4469c1d902461b373bd286",
+        "limitsSha256": "fa15d2b31d5107692d325d413a7ddb0c5683bcb0e35b5e8edf86d3e09ef5f469",
+        "literalSha256": "a9a2193daed81cbd9f0fda7def4fdc417c4d5241d59326966bdef88d3c91f43e",
+        "privateBudgetSha256": "af7560d620d04e06be0a0614d15e070323245a9965f6035fcb8290a0a6ef69d5",
+        "referenceSha256": "a22503a18e76ecaf55362b8247b634d20714515256846c910dadee3a48967ede",
+        "selectedPlanSha256": "25762111705bcbe314a109685ae0bfa273698fa230d7d94b755b2ab9147fae68"
+      }
+    },
+    "pull_request/main": {
+      "controls": {
+        "additionalCaseOccurrences": 44,
+        "originalCaseOccurrences": 290,
+        "originalDistinctDeclarations": 212,
+        "pagination": {
+          "metadata/63/pagination": "current/metadata",
+          "pagination/51/pagination": "current/pagination"
+        },
+        "plannedProcesses": 16,
+        "suiteCalls": 12
+      },
+      "proposed": {
+        "actionsSha256": "a2cfbf3ae5bc8e43c4f10ea8ef8084d08a481fba914ecac54127010282243012",
+        "changedSources": 21,
+        "changedSourcesSha256": "aa4b43f078f724ca66f0b1326b08766cac0ca7b0f8b0348aca7073bbddf44edb",
+        "commandCount": 57,
+        "profileSha256": "af7560d620d04e06be0a0614d15e070323245a9965f6035fcb8290a0a6ef69d5",
+        "selectedPlanSha256": "29d205abd39c2f6ed1923c12d18d30fd17b333db1fd33a99da474788021c33c5"
+      },
+      "reference": "pull_request/main",
+      "requestSha256": "92fe74d97d06d2357f93c73ee0e8e55f8752f0be74a6f076575fbe770445b0ff",
+      "retained": {
+        "actionsSha256": "49d432928212575c897be7010c37b52fb1bc02197547beaf2a6aaa6ffbe25423",
+        "canonicalRequestSha256": "731fe787f9a4b7334ebb5b6a1e08b2b71d41b829502725c2dcf26d83d89e9f84",
+        "limitsSha256": "fa15d2b31d5107692d325d413a7ddb0c5683bcb0e35b5e8edf86d3e09ef5f469",
+        "literalSha256": "9c77a37868149b57c45ea0f74b24936275875fc68ef875bbc7d0afdc73a5dbc7",
+        "privateBudgetSha256": "af7560d620d04e06be0a0614d15e070323245a9965f6035fcb8290a0a6ef69d5",
+        "referenceSha256": "f6806b3869af37bac1ea0a1b363581a760d33d4bdc981b2cd92581ce3d86e5b0",
+        "selectedPlanSha256": "4f17ccf07fbb6b6440842ce054a4cd51e0f8cd8948bcffa86d8332e1c0814b3d"
+      }
+    },
+    "pull_request/staging": {
+      "controls": {
+        "additionalCaseOccurrences": 44,
+        "originalCaseOccurrences": 290,
+        "originalDistinctDeclarations": 212,
+        "pagination": {
+          "metadata/63/pagination": "current/metadata",
+          "pagination/51/pagination": "current/pagination"
+        },
+        "plannedProcesses": 16,
+        "suiteCalls": 12
+      },
+      "proposed": {
+        "actionsSha256": "a2cfbf3ae5bc8e43c4f10ea8ef8084d08a481fba914ecac54127010282243012",
+        "changedSources": 21,
+        "changedSourcesSha256": "aa4b43f078f724ca66f0b1326b08766cac0ca7b0f8b0348aca7073bbddf44edb",
+        "commandCount": 57,
+        "profileSha256": "af7560d620d04e06be0a0614d15e070323245a9965f6035fcb8290a0a6ef69d5",
+        "selectedPlanSha256": "4543d943d74d545a6eee347fba8566a2d7c4e15e9048b9cbfe4399de88519ddb"
+      },
+      "reference": "pull_request/staging",
+      "requestSha256": "35d860708d85c26cf1517a31d475853c7f8f615ea36cadf71e0e980e45d167c9",
+      "retained": {
+        "actionsSha256": "49d432928212575c897be7010c37b52fb1bc02197547beaf2a6aaa6ffbe25423",
+        "canonicalRequestSha256": "81ca1e1a7d91738d3776e07b7ae4d3bf72d46a2ba98338c183d46a5efd5cf034",
+        "limitsSha256": "fa15d2b31d5107692d325d413a7ddb0c5683bcb0e35b5e8edf86d3e09ef5f469",
+        "literalSha256": "80ece5d6672d78f5c6d117b6f10fb963f47ddef469af17b0a83c5a7f4edb749a",
+        "privateBudgetSha256": "af7560d620d04e06be0a0614d15e070323245a9965f6035fcb8290a0a6ef69d5",
+        "referenceSha256": "e5b01c0759b11ecfa28ae0f23a79b9e9397fe67fbde95ce4c7f41e57b26f294b",
+        "selectedPlanSha256": "b13afe8b2d131f4da0461c263ad1f3320dc11a6c7abada3a320eef923e4dfa2a"
+      }
+    },
+    "push/main": {
+      "controls": {
+        "additionalCaseOccurrences": 44,
+        "originalCaseOccurrences": 238,
+        "originalDistinctDeclarations": 212,
+        "pagination": {
+          "metadata/63/pagination": "current/pagination"
+        },
+        "plannedProcesses": 15,
+        "suiteCalls": 11
+      },
+      "proposed": {
+        "actionsSha256": "bca1a4969d5bf80ba2b1e78a5414ed048032129cfe529f7805f27e62487b9f1d",
+        "changedSources": 21,
+        "changedSourcesSha256": "aa4b43f078f724ca66f0b1326b08766cac0ca7b0f8b0348aca7073bbddf44edb",
+        "commandCount": 56,
+        "profileSha256": "1c51143305ed6cfe5e66a46a4419be80859957ae4c643a9bca61cf4988c4d968",
+        "selectedPlanSha256": "32a2b491bba22d1f7671377cd0841850f005c348fb319d0c84da298ad6935835"
+      },
+      "reference": "push/main",
+      "requestSha256": "6051ac1af4987675075792cfbdd9a09c4b6fb39047b65786cb0b7f7037d4e42d",
+      "retained": {
+        "actionsSha256": "32db08cf2235e491a21024354f44920061f2b0c98e84d7592cf18f8f0fb96db6",
+        "canonicalRequestSha256": "739b9152fdb7866111a768b10db75c978e2581c4420fc226399e4338a0269e28",
+        "limitsSha256": "fa15d2b31d5107692d325d413a7ddb0c5683bcb0e35b5e8edf86d3e09ef5f469",
+        "literalSha256": "c9c3b7bb01557af3888eb9e2d6e0637d9c76e13748814e03ac012468d1dbc583",
+        "privateBudgetSha256": "1c51143305ed6cfe5e66a46a4419be80859957ae4c643a9bca61cf4988c4d968",
+        "referenceSha256": "85f59dee9314283ce6d2d6075d936d6b50d004e3b2f351b5ec108fc004c39742",
+        "selectedPlanSha256": "da7b5c82b38314565dbd2fc2f9e0ef980f306d24b8141ed541c0175670953491"
+      }
+    }
+  },
+  "schema": "employee-successor-method-review-132-v1",
+  "shared": {
+    "authority": {
+      "admissionGranted": false,
+      "deploymentGranted": false,
+      "executionGranted": false,
+      "mergeGranted": false,
+      "originalFocusedGateSatisfied": false,
+      "runtimeQualified": false,
+      "sdkGranted": false
+    },
+    "decisions": {
+      "acceptedPolicyDigest": null,
+      "approvalRequested": false,
+      "approvedRunner": null,
+      "equivalenceApproved": false,
+      "executionEvent": null,
+      "finalOwnerApproval": null,
+      "implementingController": null,
+      "independentAcceptance": null,
+      "launch": false,
+      "literalSuccessRequired": "stop-with-original-refusal",
+      "liveRulesChecked": false,
+      "originalGateSatisfied": false,
+      "resultsReceived": 0,
+      "runtimeEvidence": null,
+      "validationAuthorization": null,
+      "workflowIdentity": null
+    },
+    "dependencies": {
+      "compilerTarget": {
+        "productSha256": "cf597f46bceb2635ec50c7f440a1a58f8cfa768b9db78bc678aa8ec69a573b4d",
+        "project": "Legacy.Maliev.EmployeeService.Api/Legacy.Maliev.EmployeeService.Api.csproj",
+        "protectedSha256": "f7a7d3398be14bf9dc09a58df776c985e8089ce43f63748d3ec21daca40ee365",
+        "requirementsSha256": "14aa7c6f3a9c3c2f2edbe4cffcec9473b28fb1bc940028e0b4c610e18b65d319",
+        "targetName": "PreserveHostedCompilerEvidence",
+        "targetXmlSha256": "42863b79c2021539234c4a76b438db4800729b93a8f7e766c832f70a88f6f6e3"
+      },
+      "currentInput": {
+        "commit": "171216e3da31fdc552d749108272ff3c39440574",
+        "files": 277,
+        "ledger": "028e7f01c91fd2a8083e7b264fe08c262daa6ca28624097a49de4816dd981dc4",
+        "tree": "7c67749cabe81e24ab6a3925500a753d6e3247e3"
+      },
+      "freshRestoreObserved": false,
+      "historical": 140,
+      "historicalBaselinesSha256": "66e62988fa9ae4ea029e9aaff31298131fd5ae95421246dc41b6c768760f605b",
+      "hostedGraphObserved": false,
+      "observedGraphsSha256": "2d0db1956ec46c11731c8240c9dbea0968a59f0299427b8d1a561c303f739b7c",
+      "product": 156,
+      "productArchivesSha256": "e9839c89d7c26bfa0148036a4eb331f94156f807efd33fbbbe1edd578c0cbaca",
+      "productTargetsSha256": "6ee500d30e6f482d71a5f0428b2a150a2c7058f7f4ee85cfefb56731cbf125c2",
+      "protected": 155,
+      "protectedArchivesSha256": "3a2514aecc5ea66744d24a017a33d91990f6667a6df75ec1e3b0a229efa15f06",
+      "resolvedPackageHashesSha256": "34ac174035d481e63d806de87528d64774fa68a1104ed917b3b61a05d94097d8",
+      "retainedContractSha256": "49adf690d2b86aaa5ded54d3fee18172f9a0cafa97a16f470f0bc1a6207f28a4",
+      "sdkProfilesSha256": "b16004d87f450a797187bef1d7f263485eb1b7546f0392871765de4dca656417",
+      "sdks": {
+        "current": "11.0.100",
+        "historical": "10.0.403"
+      },
+      "sharedArchives": 72
+    },
+    "exclusions": {
+      "authenticateAndExtendBeforeUse": true,
+      "collections": {
+        "add": 4,
+        "addedSha256": "8de2f5ebf56e21cc0a6e5bbb3251d4136c2f3b1f9bdf87a4ec13bdea422d2722",
+        "total": 52023,
+        "unionSha256": "1a493d51c54fba4a23bac8de5a2ea2135a5809a942fbd63892339bd1e464b7c5"
+      },
+      "focused": {
+        "add": 1715,
+        "addedSha256": "f1324608d1204078beb958880a352433e5e4ea046bdcb6cf5dca757569e5f9b6",
+        "total": 50981,
+        "unionSha256": "4ac026178fe7eaa3efc29017fa7924d668e7050176ad6d250c37a27d4d8a1545"
+      },
+      "historical": {
+        "add": 1038,
+        "addedSha256": "44947f8793b507002af1282b72a00f94433f0a8b738489cc25f64a9988229c30",
+        "total": 52019,
+        "unionSha256": "3bce56a99f9fca26ffc1e7523fd5e3985ce9d08497ae3cf5625c41c2180dd5c0"
+      },
+      "rejectEveryPriorIdentity": true,
+      "v1": {
+        "total": 36111,
+        "unionSha256": "1d2a138d91f94570a46aff747a31e5c4cdc8b54a0b0067ab436b6e00469cc05d"
+      },
+      "v4": {
+        "total": 49266,
+        "unionSha256": "a5c0d63bcfe2487e6422c262847802f5ae1c7df510fa6e8332b51bf8cc8e6f8d"
+      }
+    },
+    "failures": {
+      "conflicts": [
+        "Directory.Build.props",
+        "Legacy.Maliev.EmployeeService.Api/Legacy.Maliev.EmployeeService.Api.csproj",
+        "Legacy.Maliev.EmployeeService.Data/Legacy.Maliev.EmployeeService.Data.csproj",
+        "Legacy.Maliev.EmployeeService.Tests/EmployeeScaffoldRuntimeProof.cs",
+        "Legacy.Maliev.EmployeeService.Tests/Workflows/WorkflowContractTests.cs"
+      ],
+      "main": [
+        159074749559,
+        159074749598,
+        159074750146
+      ],
+      "mainRecordSha256": "975d4f95d03ed2272201bd221ef26b84e51e9221a7a8d30e34162f1c3eabf941",
+      "prObservationSha256": "d1bbf2e6a1f4bc7c15664e78916fff300562bc7e8382500cfa578b551c3b1903",
+      "pullRequest": {
+        "address": 164435335837,
+        "metadata": 164435335954,
+        "pagination": 164435336196,
+        "signature": 164435336081
+      }
+    },
+    "identities": {
+      "control": "c0b3ae0a8eb91cdfa35173934cd26b18f6c22420",
+      "currentTemplate": "58d817aa6c0ab56ca97e17f50c7246281fdb8f8b",
+      "historicalServicing": "ea6458fc377a09a09b2d942586ec78f0e4cf551f",
+      "product": {
+        "commit": "171216e3da31fdc552d749108272ff3c39440574",
+        "parent": "e37f7fae012edb0e6c9fce8cfc0da945c44746a9",
+        "rawCommitSha256": "7ad13a35b3cfeb7f1dc44e1e63a15826798dce8ed0ffca80a6cc7207917cac4f",
+        "tree": "7c67749cabe81e24ab6a3925500a753d6e3247e3"
+      },
+      "protected": {
+        "commit": "e37f7fae012edb0e6c9fce8cfc0da945c44746a9",
+        "materializedInventorySha256": "86b55240776bb0aeb36f12f1c2e85c8000bf39a165493250af021f9a00802223",
+        "parent": "c0b3ae0a8eb91cdfa35173934cd26b18f6c22420",
+        "rawCommitSha256": "01586bd509d0ad737e4d3b66915c2d8fc8d6de8a8ae543387e37817800a4e459",
+        "tree": "045c6e9cfd3ebb23a98368bccc9bd93402623c9d"
+      },
+      "recordedTestMerge": {
+        "commit": "0b358aa869d5d2d86b38fa867836415e592749db",
+        "parents": [
+          "e37f7fae012edb0e6c9fce8cfc0da945c44746a9",
+          "171216e3da31fdc552d749108272ff3c39440574"
+        ],
+        "rawCommitSha256": "f6a0f8847d572c560924392d97955d39b10fd9f75d158b9e51a58e0f3a971c34",
+        "tree": "7c67749cabe81e24ab6a3925500a753d6e3247e3"
+      },
+      "v1Compiler": "b85164709945083ac80b30789ea69eee1c0bb6ad",
+      "v4Reader": {
+        "commit": "25268fe90163b68fb62cbfa622f9421cf2de0ba0",
+        "parent": "e48336200dfda9bca5b26dc010b455c208df6873",
+        "rawCommitSha256": "d68a7cfaecbd39668ff1582ce4f31dafd6b594d1e57b1e8fde3f16083c3cab66",
+        "tree": "de944edb026a5141a7d318ece77f78ea9ed60e01"
+      }
+    },
+    "pagination": {
+      "bindings": 88,
+      "candidateSource": "171216e3da31fdc552d749108272ff3c39440574",
+      "comparisonRowsSha256": "b9d1c1b0e39834c191c32c2bd1441db6d8e3a046fec1caabf49353d866944f10",
+      "controlToParent": 13,
+      "controlToProduct": 21,
+      "inputOrderSha256": "f4a4294fe66c2e3fb0997644f68a2e5fe57b3e5def2be356d652f510ab4e677e",
+      "manifestSha256": "82124d3ae700708894025f950e01463c2f5a34b288f653c0c584067e79375790",
+      "originalFieldsRequired": 13,
+      "parentToProduct": 9,
+      "parserSource": "c0b3ae0a8eb91cdfa35173934cd26b18f6c22420",
+      "productRowsSha256": "79284bd8ad9ef6deed0f5ee2fb5b9d1a9179969d17be03a26266f57eac1181c1",
+      "splitViewEquivalenceApproved": false
+    },
+    "records": {
+      "comparisonNotesSha256": "51f33d2a6210504c74293e72f7a246ccd847e130871e49e08a26a3e9719c2e5e",
+      "fourReferenceReviewSha256": "0364d66093206a26072fe31a660d46bad23f988e2cb736be1cba3f3faa2f7121",
+      "privateV4PacketSha256": "cca2f1159af0885bc17b7d44fd6537d7d6b5c801beed9f85da3f31b202c1e084",
+      "successorIndexSha256": "9fe756bad16f4295f814ee1f3eb11d6c82f0e6e411eb6fede44a546e65158a3c"
+    },
+    "repository": "MALIEV-Co-Ltd/Legacy.Maliev.EmployeeService",
+    "repositoryId": 1301197078,
+    "retainedV1": {
+      "custodyRequirementsSha256": "533bbccd1ed795f561e465352a077554e0a1ecc2d651555b76dd4260c5792433",
+      "decisionOrderSha256": "29008d05313b0f9ed1de7ac7e89e491458e94aaac975bb8399510e4b2207bfdd",
+      "holdSha256": "363f0d1f51addb83fb238f1be4dc6bb4bcbc00f168d26853e7c3c4ff5de95eef",
+      "methodSha256": "417c5223d5f680ff59f300ede54e10636a207ff5fa27f95a88c2e3b524e6c90a",
+      "originalObligationsSha256": "83e65c10aab8af741a24c1d4cd1eee73522e03e5cf79e202442882aecb57a120",
+      "packetIndexSha256": "7b5db0304d3b75571268d06c7cfa9c69063393270e105b27eb178dfe236e6e02",
+      "priorContractSha256": "aca4274ba42e2e1e0ee88e01e9ca8b2b45d4ec3d07b21aafc7ca6ade1b0a2ac5",
+      "projectionSha256": "75def5cc32952686156eeda623d871b00a4985a314bdf13c0b6045f5ac6958c3",
+      "referenceContextsSha256": "86a5809461e9b910a8c331e0057bce9eff8eb0d9162d56dca895c939d3dfd2e0",
+      "requirementsSha256": "2da63d474796e6b4329f849118324840b82216927ed1ad84f0db9999bce9d495",
+      "retainedManifestSha256": "f6fe8e1b6e54baa256a75212ce8510e1e17850daf658417a35911c8ea9fbc0aa",
+      "retainedPolicySha256": "3b95367e168c681d8aa1f5a9a42ce0df057c96d963cbdcd67eff448154f3a3e2",
+      "reviewMethodSha256": "5b0273119c48ccab6fd1d2373d9446df287b85c1340984160ba3e720090ec8e1",
+      "sourceSha256": "77e372a2fc0c3b90363ade999be3561cbfd767816bea10dcc04c90a3bb21afba"
+    },
+    "roleBindings": {
+      "current/address": {
+        "build": "171216e3da31fdc552d749108272ff3c39440574",
+        "parser": "171216e3da31fdc552d749108272ff3c39440574",
+        "phases": [
+          "current/address/candidate"
+        ],
+        "proposedJobSha256": "7a5b46c52116a794c4ab33c0a17cdef449b033c646d069a5de34c1c4a2f8ffa5",
+        "template": "58d817aa6c0ab56ca97e17f50c7246281fdb8f8b"
+      },
+      "current/metadata": {
+        "build": "171216e3da31fdc552d749108272ff3c39440574",
+        "parser": "171216e3da31fdc552d749108272ff3c39440574",
+        "phases": [
+          "current/metadata/reader",
+          "current/metadata/candidate"
+        ],
+        "proposedJobSha256": "2c3baa51ed20c0904fa7f202edfcbe532e8c5952f8a34ddc6859bd3e779ca3c6",
+        "template": "58d817aa6c0ab56ca97e17f50c7246281fdb8f8b"
+      },
+      "current/pagination": {
+        "build": "171216e3da31fdc552d749108272ff3c39440574",
+        "parser": "c0b3ae0a8eb91cdfa35173934cd26b18f6c22420",
+        "phases": [
+          "current/pagination/candidate"
+        ],
+        "proposedJobSha256": "4017d3f5331f93289653b0642bffb644ae6c1defd2ead510b76204f7739555f2",
+        "template": "58d817aa6c0ab56ca97e17f50c7246281fdb8f8b"
+      },
+      "current/signature": {
+        "build": "171216e3da31fdc552d749108272ff3c39440574",
+        "parser": "171216e3da31fdc552d749108272ff3c39440574",
+        "phases": [
+          "current/signature/candidate"
+        ],
+        "proposedJobSha256": "cac5dbc11322682ff0c50b79d9439b9a4e33501cc7fd68f40bcafc3faf8f633a",
+        "template": "58d817aa6c0ab56ca97e17f50c7246281fdb8f8b"
+      },
+      "historical/address": {
+        "build": "b34700f3d65b5055bc9991a1fd6656b5e3259e87",
+        "parser": "c0b3ae0a8eb91cdfa35173934cd26b18f6c22420",
+        "phases": [
+          "historical/address/characterizer",
+          "historical/address/baseline"
+        ],
+        "proposedJobSha256": "afa1b18a6d22b7ae727fce9054892dbc986996b4b570c7299c278a67e8fe740d",
+        "template": "ea6458fc377a09a09b2d942586ec78f0e4cf551f"
+      },
+      "historical/metadata": {
+        "build": "972cc8f9a8e0cd8da69642f8423c14443f4236f7",
+        "parser": "c0b3ae0a8eb91cdfa35173934cd26b18f6c22420",
+        "phases": [
+          "historical/metadata/baseline"
+        ],
+        "proposedJobSha256": "4eac6e175892665d9197605ead823ced1c8acd92ce0a6d4a6517808fc0f5ecc8",
+        "template": "ea6458fc377a09a09b2d942586ec78f0e4cf551f"
+      },
+      "historical/signature": {
+        "build": "a8728b1e7d020695680a23f93438f3cf6b9790e9",
+        "parser": "c0b3ae0a8eb91cdfa35173934cd26b18f6c22420",
+        "phases": [
+          "historical/signature/characterizer",
+          "historical/signature/baseline"
+        ],
+        "proposedJobSha256": "9314e11d09110c07f97ea27cf81c852c82298c153541127d3a83fc6fb6cc21ad",
+        "template": "ea6458fc377a09a09b2d942586ec78f0e4cf551f"
+      }
+    },
+    "schema": "employee-successor-method-review-132-v1",
+    "source": {
+      "additions": 9,
+      "checkoutSha256": "4f11d96c0377a27dc7f3b18ee8412ee7a1579520ac3a2b0dda5ecc71041cfef9",
+      "edits": 9,
+      "frozenControls": 58,
+      "frozenControlsSha256": "b2e68c64301e4539c05c15731f848e825e447448b46885996fb64584abe57bf1",
+      "hostedCheckoutObserved": false,
+      "inventorySha256": "744eb07339bea4ea750149d84f4b7ef4133277ba43e0dacd3caf46034e30c17a",
+      "observedGitLfSha256": "b324cdde8c2c244053e092a9a8df0842958c4d33de3427dd02c35fbe98ac153c",
+      "parentDeltaSha256": "79ca5d38934c126401916ed1bfd730b15121867f3294aaa2d80eaa51148b6bc3",
+      "parentFiles": 268,
+      "predictedTwoPs1CrlfSha256": "595120900db7594cc0b9fc52465e865e8e29ab4792c8496967d8e3a210cb2e3c",
+      "productFiles": 277,
+      "projectionsSha256": "925913e30805dd58ee03afca01ab248258fd0d419e40b8a0e53fcd53108e4f8f",
+      "removals": 0,
+      "stageZeroSha256": "a92c15075448e8ec5f9516b76aa92ee337819f557a156e7c24886d80e6234ac0",
+      "workflows": 14
+    },
+    "status": "HOLD"
+  },
+  "sharedSha256": "13f42333fb38e97fdd87ec0b1fc6a5498989e103ea3fc3a596f484ab0e82abba",
+  "status": "HOLD"
+}
