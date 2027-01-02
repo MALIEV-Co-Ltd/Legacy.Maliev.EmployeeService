@@ -18,6 +18,8 @@ public sealed class SignaturesController(IEmployeeService service) : ControllerB
     [RequirePermission(EmployeePermissions.SignaturesWrite, ResourcePathTemplate = "/employees/{employeeId}")]
     public async Task<ActionResult> CreateSignatureImageFileEntryAsync(int employeeId, [FromQuery] string bucket, [FromQuery] string objectName, CancellationToken cancellationToken)
     {
+        if (string.IsNullOrEmpty(bucket)) return BadRequest($"{nameof(bucket)} is required");
+        if (string.IsNullOrEmpty(objectName)) return BadRequest($"{nameof(objectName)} is required");
         if (string.IsNullOrWhiteSpace(bucket) || string.IsNullOrWhiteSpace(objectName)) return BadRequest();
         var signature = await service.CreateSignatureAsync(employeeId, new UpsertSignatureImageFileRequest(bucket, objectName), cancellationToken);
         return signature is null ? NotFound("Employee not found") : CreatedAtRoute("GetEmployeeSignatureImageFile", new { employeeId }, signature);
@@ -43,6 +45,7 @@ public sealed class SignaturesController(IEmployeeService service) : ControllerB
     [RequirePermission(EmployeePermissions.SignaturesWrite, ResourcePathTemplate = "/employees/{employeeId}/signature")]
     public async Task<ActionResult> UpdateSignatureImageFileAsync(int employeeId, UpsertSignatureImageFileRequest item, CancellationToken cancellationToken)
     {
+        if (item is null) return BadRequest($"{nameof(item)} is required.");
         if (string.IsNullOrEmpty(item.Bucket) || string.IsNullOrEmpty(item.ObjectName)) return BadRequest();
         return await service.UpdateSignatureAsync(employeeId, item, cancellationToken) ? NoContent() : NotFound();
     }

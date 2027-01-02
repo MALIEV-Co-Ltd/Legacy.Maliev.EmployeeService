@@ -126,12 +126,8 @@ public sealed class EmployeeRouteAcceptanceFixture : IAsyncLifetime
 
     /// <summary>Releases the fixture host, signing keys, and containers, then verifies controlled IAM transport evidence.</summary>
     /// <returns>A task that completes after owned resources are disposed and IAM transport contract assertions succeed.</returns>
-    public async Task DisposeAsync()
-    {
-        if (Factory is not null) await Factory.DisposeAsync();
-        key.Dispose(); wrongKey.Dispose(); await redis.DisposeAsync(); await postgres.DisposeAsync();
-        IamTransportEvidence.AssertHealthy();
-    }
+    public Task DisposeAsync() =>
+        EmployeeFixtureCleanup.DisposeAsync(Factory, key, wrongKey, redis, postgres, IamTransportEvidence.AssertHealthy);
 
     private sealed class RouteFactory(EmployeeRouteAcceptanceFixture fixture, bool withIam, string environment = "Production") : WebApplicationFactory<Program>
     {
